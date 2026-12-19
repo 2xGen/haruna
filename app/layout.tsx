@@ -1,13 +1,14 @@
 import type { Metadata } from "next";
-import { DM_Sans } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import JsonLd from "./components/JsonLd";
 import ClientProviders from "./ClientProviders";
 
-const dmSans = DM_Sans({
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700"],
+const dmSans = localFont({
+  src: "./fonts/dm-sans-latin.woff2",
+  weight: "300 700",
   variable: "--font-futura",
+  display: "swap",
 });
 
 export const metadata: Metadata = {
