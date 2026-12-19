@@ -2,16 +2,20 @@ import Link from "next/link";
 import Image from "next/image";
 import NewsletterForm from "./NewsletterForm";
 import CookiePreferenceLink from "./CookiePreferenceLink";
+import TrackedLink from "./TrackedLink";
+import { LeadButton } from "./lead/LeadForm";
 
 const snelNaar = [
-  { label: "Gratis situatiecheck", href: "/situatieschets" },
-  { label: "Contact", href: "/contact" },
   { label: "Hypotheken", href: "/hypotheken" },
+  { label: "Hypotheek berekenen", href: "/hypotheken/hypotheek-berekenen" },
   { label: "Financiering", href: "/financiering" },
   { label: "Pensioen", href: "/pensioen" },
   { label: "Verzekeringen", href: "/verzekeringen" },
+  { label: "Gratis situatiecheck", href: "/situatieschets" },
   { label: "Over ons", href: "/over-ons" },
   { label: "Nieuws", href: "/nieuws" },
+  { label: "Contact", href: "/contact" },
+  { label: "Schade melden", href: "/verzekeringen#schade" },
 ];
 
 const footerDocumenten = [
@@ -29,11 +33,14 @@ const footerDocumenten = [
     label: "Vergelijkingskaart Pensioenvraag Werkgever",
     href: "https://soaacpusdhyxwucjhhpy.supabase.co/storage/v1/object/public/haruna/Vergelijkingskaart%20Pensioenvraag%202026%20werkgever.pdf",
   },
+  { label: "Algemene voorwaarden", href: "/algemene-voorwaarden" },
+  { label: "Privacyverklaring", href: "/privacy" },
+  { label: "Cookiebeleid", href: "/cookiebeleid" },
 ];
 
 const footerLegal = [
   { label: "Algemene voorwaarden", href: "/algemene-voorwaarden" },
-  { label: "Privacy", href: "/privacy" },
+  { label: "Privacyverklaring", href: "/privacy" },
   { label: "Cookiebeleid", href: "/cookiebeleid" },
   { label: "Contact", href: "/contact" },
 ];
@@ -46,7 +53,7 @@ export default function Footer() {
     <footer className="bg-nbg-blue text-white pb-20 max-lg:pb-[max(5rem,calc(5rem+env(safe-area-inset-bottom)))]">
       {/* Sectie 1: Nieuwsbrief, navigatie, contact */}
       <div className="max-w-[1140px] mx-auto px-4 sm:px-6 lg:px-8 pt-12 lg:pt-16 pb-10 lg:pb-12">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-12">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10 lg:gap-12">
           <div>
             <h4 className="text-lg font-semibold mb-4">Op de hoogte blijven?</h4>
             <p className="text-white/90 text-[17px] mb-4">
@@ -68,41 +75,29 @@ export default function Footer() {
           </div>
           <div>
             <h4 className="text-lg font-semibold mb-4">Contact met Haruna</h4>
-            <p className="text-white/90 text-[17px] m-0">
-              Online bereikbaar via e-mail, telefoon of videobellen
-            </p>
+            <p className="text-white/90 text-[17px] m-0">Online financieel advies in Nederland.</p>
             <ul className="mt-3 space-y-1 list-none p-0 m-0 text-[17px]">
               <li>
-                <a href="tel:0786849331" className="text-white/90 hover:text-white transition-colors">
+                <TrackedLink href="tel:0786849331" event="telefoon_click" eventData={{ plek: "footer" }} className="text-white/90 hover:text-white transition-colors">
                   078 684 93 31
-                </a>
+                </TrackedLink>
               </li>
               <li>
-                <a href="mailto:contact@haruna.nl" className="text-white/90 hover:text-white transition-colors">
+                <TrackedLink href="mailto:contact@haruna.nl" event="email_click" eventData={{ plek: "footer" }} className="text-white/90 hover:text-white transition-colors">
                   contact@haruna.nl
-                </a>
+                </TrackedLink>
               </li>
             </ul>
-          </div>
-          <div>
-            <h4 className="text-lg font-semibold mb-4">Bereikbaar</h4>
-            <p className="text-white/90 text-[17px] m-0 mb-4">
-              Videogesprek op afspraak. Ook &apos;s avonds bereikbaar voor vragen.
+            <p className="text-white/90 text-[15px] mt-3 mb-4">
+              Videogesprekken op afspraak. Ook buiten reguliere kantoortijden bereikbaar voor vragen.
             </p>
-            <Link
-              href="/situatieschets"
+            <LeadButton
+              onderwerp="overig"
+              plek="footer"
               className="inline-flex items-center gap-2 rounded-lg bg-nbg-green text-white font-semibold text-[15px] px-5 py-2.5 hover:bg-nbg-green/90 transition-colors"
             >
-              Gratis situatiecheck
-              <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-              </svg>
-            </Link>
-            <p className="mt-3 m-0">
-              <Link href="/contact" className="text-white/85 text-[15px] hover:text-nbg-primary transition-colors underline-offset-2 hover:underline">
-                Liever direct contact? Neem contact op
-              </Link>
-            </p>
+              Neem vrijblijvend contact op
+            </LeadButton>
           </div>
         </div>
       </div>
@@ -157,11 +152,16 @@ export default function Footer() {
             </CookiePreferenceLink>
           </nav>
           <div className="mt-6 pt-6 border-t border-white/10 text-center space-y-1">
-            <p className="text-sm text-white/70 m-0">
-              © {currentYear} | Haruna B.V. is ingeschreven bij de AFM onder vergunningsnummer 12017699.
-            </p>
+            <p className="text-sm text-white/70 m-0">© {currentYear} Haruna B.V. Alle rechten voorbehouden.</p>
             <p className="text-xs text-white/50 m-0">
-              Statutaire naam HARUNA B.V. · KvK 24425182 · Perengaarde 57, 3344 PR Hendrik-Ido-Ambacht
+              Haruna B.V. · Perengaarde 57, 3344 PR Hendrik-Ido-Ambacht · KvK 24425182 ·{" "}
+              <a href="https://www.afm.nl/nl-nl/sector/registers/vergunningenregisters/financiele-dienstverleners" target="_blank" rel="noopener noreferrer" className="hover:text-nbg-primary">
+                AFM 12017699
+              </a>{" "}
+              ·{" "}
+              <a href="https://www.erkendadvies.nl/" target="_blank" rel="noopener noreferrer" className="hover:text-nbg-primary">
+                SEH 18934
+              </a>
             </p>
           </div>
         </div>
@@ -191,28 +191,17 @@ export default function Footer() {
               </p>
             </div>
             <div className="md:flex-1">
-              <h4 className="text-lg font-semibold mb-3">Haruna is SEH Erkend – wat betekent dat voor u?</h4>
-              <p className="text-white/90 text-[15px] mb-4">
-                Haruna B.V. is SEH Erkend Financieel Adviseur (reg.nr. 18934). Dat wil zeggen: wij voldoen aan de eisen voor kwaliteit en deskundigheid van Stichting Erkend Financieel Adviseur en volgen jaarlijks Permanente Educatie. Voor u betekent dat betrouwbaar advies dat aansluit bij de actuele wet- en regelgeving.
+              <h4 className="text-lg font-semibold mb-3">Erkend Financieel Adviseur</h4>
+              <p className="text-white/90 text-[15px] mb-3">
+                Haruna is{" "}
+                <a href="https://www.erkendadvies.nl/" target="_blank" rel="noopener noreferrer" className="text-nbg-primary hover:underline">
+                  SEH Erkend Financieel Adviseur
+                </a>
+                , registratienummer 18934.
               </p>
-              <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2 list-none p-0 m-0 text-white/85 text-[14px]">
-                <li className="flex items-start gap-2">
-                  <span className="text-nbg-green shrink-0 mt-0.5" aria-hidden>✓</span>
-                  <span><strong className="text-white/95">Actueel en deskundig</strong> – Wij blijven bij met PE, zodat uw advies past bij de laatste regels en ontwikkelingen.</span>
-                </li>
-                <li className="flex items-start gap-2">
-                  <span className="text-nbg-green shrink-0 mt-0.5" aria-hidden>✓</span>
-                  <span><strong className="text-white/95">Advies op maat voor u</strong> – Geen standaardoplossingen; wij sluiten aan bij uw situatie, wensen en toekomst.</span>
-                </li>
-                <li className="flex items-start gap-2">
-                  <span className="text-nbg-green shrink-0 mt-0.5" aria-hidden>✓</span>
-                  <span><strong className="text-white/95">Breed inzetbaar</strong> – Van hypotheek tot pensioen, van relatie tot nalatenschap: één aanspreekpunt voor uw financiële vragen.</span>
-                </li>
-                <li className="flex items-start gap-2">
-                  <span className="text-nbg-green shrink-0 mt-0.5" aria-hidden>✓</span>
-                  <span><strong className="text-white/95">Uw belang voorop</strong> – U kunt rekenen op aandacht, kwaliteit en advies waarin uw belang centraal staat.</span>
-                </li>
-              </ul>
+              <p className="text-white/90 text-[15px] m-0">
+                Wij besteden aandacht aan permanente educatie en actuele ontwikkelingen binnen de financiële dienstverlening, zodat ons advies aansluit bij de geldende Nederlandse wet- en regelgeving.
+              </p>
             </div>
           </div>
         </div>

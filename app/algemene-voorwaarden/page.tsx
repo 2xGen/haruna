@@ -6,6 +6,7 @@ export const metadata = {
   title: "Algemene voorwaarden | Haruna Hypotheek- en pensioenadvies",
   description:
     "Algemene voorwaarden van Haruna B.V. voor hypotheek-, pensioen- en verzekeringsadvies en het gebruik van haruna.nl.",
+  alternates: { canonical: "https://haruna.nl/algemene-voorwaarden" },
 };
 
 export default function AlgemeneVoorwaardenPage() {

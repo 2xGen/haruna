@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import Header from "../components/Header";
+import { LeadButton } from "../components/lead/LeadForm";
 import Footer from "../components/Footer";
 
 const PAGE_URL = "https://haruna.nl/hypotheek-checklist";
@@ -195,7 +196,7 @@ export const metadata: Metadata = {
   description:
     "Gratis hypotheek checklist voor 2026. Welke documenten heeft u nodig, wat zijn de stappen en welke fouten moet u vermijden? Volledig overzicht voor kopers en oversluiting.",
   alternates: {
-    canonical: "/hypotheek-checklist",
+    canonical: "https://haruna.nl/hypotheek-checklist",
   },
   openGraph: {
     title: "Hypotheek Checklist 2026 — Alles wat u nodig heeft voor uw aanvraag",
@@ -483,6 +484,14 @@ export default function HypotheekChecklistPage() {
             </div>
           </section>
 
+          <p className="mt-10 mb-0 text-nbg-blue/85 text-[17px] leading-relaxed">
+            Wilt u eerst een indicatie van uw hypotheekbedrag en bruto maandlasten? Gebruik de{" "}
+            <Link href="/hypotheken/hypotheek-berekenen" className="text-nbg-green font-semibold hover:underline">
+              hypotheekcalculator
+            </Link>
+            .
+          </p>
+
           <section className="mt-12 rounded-2xl bg-nbg-blue text-white p-6 sm:p-8 lg:p-10 shadow-[0_8px_30px_rgba(27,49,86,0.2)]">
             <h2 className="text-white text-2xl font-bold m-0 mb-2">Neem contact op met Haruna</h2>
             <p className="text-white/90 text-[17px] leading-relaxed m-0 mb-5">
@@ -501,12 +510,21 @@ export default function HypotheekChecklistPage() {
                 </a>
               </p>
             </div>
-            <Link
-              href="/contact"
-              className="inline-flex items-center justify-center gap-2 rounded-lg bg-nbg-green text-white font-semibold text-[15px] px-6 py-3.5 hover:bg-nbg-green/90 transition-colors w-full sm:w-auto"
-            >
-              Plan een gesprek
-            </Link>
+            <div className="flex flex-col sm:flex-row flex-wrap gap-3">
+              <LeadButton
+                onderwerp="hypotheek"
+                plek="checklist"
+                className="inline-flex items-center justify-center gap-2 rounded-lg bg-nbg-green text-white font-semibold text-[15px] px-6 py-3.5 hover:bg-nbg-green/90 transition-colors"
+              >
+                Neem vrijblijvend contact op
+              </LeadButton>
+              <Link
+                href="/situatieschets"
+                className="inline-flex items-center justify-center rounded-lg border-2 border-white text-white font-semibold text-[15px] px-6 py-3.5 hover:bg-white hover:text-nbg-blue transition-colors"
+              >
+                Gratis situatiecheck
+              </Link>
+            </div>
           </section>
         </article>
       </main>

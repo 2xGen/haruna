@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Header from "../components/Header";
+import { LeadButton } from "../components/lead/LeadForm";
 import Footer from "../components/Footer";
 import NewsletterForm from "../components/NewsletterForm";
 import ArticleCard from "./ArticleCard";
@@ -14,6 +15,7 @@ export const metadata = {
   title: "Nieuws & artikelen | Haruna Hypotheek- en pensioenadvies",
   description:
     "Artikelen en gidsen over hypotheken, verzekeringen en pensioen. Blijf op de hoogte met tips en uitleg van Haruna.",
+  alternates: { canonical: "https://haruna.nl/nieuws" },
 };
 
 export default function NieuwsPage() {
@@ -100,18 +102,19 @@ export default function NieuwsPage() {
               <div className="flex-1">
                 <h2 className="text-nbg-blue text-2xl lg:text-3xl font-bold mb-4">
                   Wilt u weten wat dit betekent voor uw situatie?<br />
-                  Start met de gratis situatiecheck — of neem contact op voor gericht advies over de vervolgstap.
+                  Neem vrijblijvend contact op. Wij nemen persoonlijk contact met u op.
                 </h2>
                 <div className="flex flex-wrap gap-3 mb-3 items-center">
-                  <Link
-                    href="/contact"
-                    className="inline-flex items-center gap-2 text-nbg-primary font-semibold text-[15px] px-2 py-3 hover:underline"
+                  <LeadButton
+                    onderwerp="overig"
+                    plek="nieuws"
+                    className="inline-flex items-center gap-2 rounded-lg bg-nbg-green text-white font-semibold text-[15px] px-6 py-3.5 hover:bg-nbg-green/90 transition-colors shadow-[0_4px_14px_rgba(118,163,72,0.3)]"
                   >
-                    Contact
-                  </Link>
+                    Neem vrijblijvend contact op
+                  </LeadButton>
                   <Link
                     href="/situatieschets"
-                    className="inline-flex items-center gap-2 rounded-lg bg-nbg-green text-white font-semibold text-[15px] px-6 py-3.5 hover:bg-nbg-green/90 transition-colors shadow-[0_4px_14px_rgba(118,163,72,0.3)]"
+                    className="inline-flex items-center gap-2 rounded-lg border-2 border-nbg-primary text-nbg-primary font-semibold text-[15px] px-6 py-3.5 hover:bg-nbg-primary hover:text-white transition-colors"
                   >
                     Gratis situatiecheck
                   </Link>

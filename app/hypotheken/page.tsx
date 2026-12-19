@@ -1,367 +1,915 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import Header from "../components/Header";
+import { LeadButton } from "../components/lead/LeadForm";
 import Footer from "../components/Footer";
 import HeroHypotheekCalculator from "../components/HeroHypotheekCalculator";
-import RenteBerekenen from "../components/RenteBerekenen";
 import BankLogosCarousel from "../components/BankLogosCarousel";
-import AfspraakMakenForm from "../components/AfspraakMakenForm";
-import FaqSection from "../components/FaqSection";
 
-export const metadata = {
-  title: "Hypotheken | Haruna Hypotheek- en pensioenadvies",
-  description:
-    "Hypotheekadvies op maat. Bereken uw maximale hypotheek, vergelijk rentestanden en check uw hypotheekmogelijkheden. Online via videobellen.",
+const TITLE = "Onafhankelijk hypotheekadvies in Nederland | Haruna";
+const DESCRIPTION =
+  "Onafhankelijk hypotheekadvies voor starters, doorstromers, ondernemers en senioren. Online in heel Nederland. Vraag vrijblijvend hypotheekadvies aan.";
+const PAGE_URL = "https://haruna.nl/hypotheken";
+const VERGELIJKINGSKAART_HYPOTHEEK =
+  "https://soaacpusdhyxwucjhhpy.supabase.co/storage/v1/object/public/haruna/Vergelijkingskaart%202026%20Hypotheek.pdf";
+
+export const metadata: Metadata = {
+  title: { absolute: TITLE },
+  description: DESCRIPTION,
+  alternates: { canonical: PAGE_URL },
+  openGraph: {
+    title: TITLE,
+    description: DESCRIPTION,
+    url: PAGE_URL,
+    type: "website",
+    locale: "nl_NL",
+  },
 };
 
-const HYPOTHEEK_GUIDES = [
+const primaryClass =
+  "inline-flex items-center justify-center gap-2 rounded-lg bg-nbg-green text-white font-semibold text-[15px] px-6 py-3.5 hover:bg-nbg-green/90 transition-colors shadow-[0_4px_14px_rgba(118,163,72,0.3)]";
+const secondaryClass =
+  "inline-flex items-center justify-center gap-2 rounded-lg border-2 border-nbg-primary text-nbg-primary font-semibold text-[15px] px-6 py-3.5 hover:bg-nbg-primary hover:text-white transition-colors";
+const textLinkClass = "text-nbg-green font-medium hover:underline";
+
+const SITUATIONS = [
   {
-    title: "Aflossingsvrije hypotheek — nieuwe regels 2026",
-    description:
-      "Rabobank, ABN AMRO en ASN: maximaal 30% aflossingsvrijs per mei/juni 2026. Wanneer geldt het voor u?",
-    href: "/nieuws/aflossingsvrije-hypotheek-nieuwe-regels-2026",
-    image:
-      "https://soaacpusdhyxwucjhhpy.supabase.co/storage/v1/object/public/haruna/Aflossingsvrije%20hypotheek.jpg",
+    title: "Uw eerste huis kopen",
+    paragraphs: [
+      "Hoeveel kunt u lenen, hoeveel eigen geld heeft u nodig en welke hypotheekvorm past bij u?",
+      "Wij brengen uw hypotheekmogelijkheden in kaart en begeleiden u bij het vergelijken en aanvragen van een passende hypotheek voor uw eerste koopwoning.",
+    ],
+    cta: "Bespreek uw eerste hypotheek",
+    plek: "hypotheken-eerste-woning",
   },
   {
-    title: "Samenwonen: wat moet u regelen?",
-    description: "Woont u al samen of gaat dit binnenkort? Lees wat u moet regelen rond hypotheek en vermogen.",
-    href: "/nieuws/samenwonen-wat-moet-u-regelen",
-    image: "https://soaacpusdhyxwucjhhpy.supabase.co/storage/v1/object/public/haruna/samen%20wonen.jpg",
+    title: "Verhuizen naar een andere woning",
+    paragraphs: [
+      "Wilt u verhuizen naar een grotere, kleinere of andere woning? Uw bestaande hypotheek, overwaarde en rentevoorwaarden spelen hierbij een belangrijke rol.",
+      "Wij onderzoeken uw financieringsmogelijkheden en bekijken of u bestaande hypotheekvoorwaarden kunt meenemen naar uw volgende woning.",
+    ],
+    cta: "Bespreek uw verhuizing",
+    plek: "hypotheken-verhuizen",
   },
   {
-    title: "Een huis kopen als 56-plusser",
-    description: "ABN Amro past voorwaarden aan – senioren kunnen weer makkelijker een hypotheek afsluiten.",
-    href: "/nieuws/huis-kopen-56-plusser",
-    image: "https://soaacpusdhyxwucjhhpy.supabase.co/storage/v1/object/public/haruna/huis%20kopen.jpg",
+    title: "Uw hypotheek oversluiten",
+    paragraphs: [
+      "Wilt u uw maandlasten verlagen of uw hypotheek aanpassen aan uw huidige financiële situatie? Dan kan oversluiten interessant zijn.",
+      "Wij vergelijken de mogelijkheden en kijken naar de hypotheekrente, eventuele oversluitkosten en voorwaarden, zodat u een weloverwogen beslissing kunt nemen.",
+    ],
+    cta: "Vraag advies over oversluiten",
+    plek: "hypotheken-oversluiten",
   },
   {
-    title: "Annuïtair vs. lineair aflossen",
-    description: "Het verschil tussen annuïtair en lineair aflossen. Welke hypotheekvorm past bij uw situatie? Voor- en nadelen op een rij.",
-    href: "/nieuws/annuitair-vs-lineair-aflossen",
-    image:
-      "https://soaacpusdhyxwucjhhpy.supabase.co/storage/v1/object/public/haruna/Het%20verschil%20tussen%20annuitair%20en%20lineair%20aflossen..png",
+    title: "Hypotheek voor ondernemers en zzp'ers",
+    paragraphs: [
+      "Als ondernemer of zzp'er heeft u vaak een wisselend inkomen. Geldverstrekkers hanteren verschillende voorwaarden voor het beoordelen van ondernemersinkomen.",
+      "Wij onderzoeken uw hypotheekmogelijkheden op basis van uw ondernemingsvorm, financiële resultaten en persoonlijke situatie en begeleiden u bij de aanvraag.",
+    ],
+    cta: "Vraag hypotheekadvies aan",
+    plek: "hypotheken-ondernemers",
+  },
+  {
+    title: "Hypotheek voor senioren en 57-plussers",
+    paragraphs: [
+      "Ook richting uw pensioen kunt u een woning kopen, verhuizen of uw hypotheek aanpassen.",
+    ],
+    extra: (
+      <>
+        Wij kijken naar uw toekomstige pensioeninkomen, overwaarde en financieringsmogelijkheden. Lees meer over een{" "}
+        <Link href="/nieuws/huis-kopen-56-plusser" className={textLinkClass}>
+          hypotheek als 57-plusser
+        </Link>{" "}
+        of bekijk ons{" "}
+        <Link href="/pensioen" className={textLinkClass}>
+          pensioenadvies
+        </Link>
+        .
+      </>
+    ),
+    cta: "Bespreek uw mogelijkheden",
+    plek: "hypotheken-senioren",
+  },
+  {
+    title: "Overwaarde benutten",
+    paragraphs: [
+      "Wilt u de overwaarde van uw woning gebruiken voor een verbouwing, verduurzaming of andere financiële doelen?",
+      "Wij onderzoeken of u uw hypotheek kunt verhogen of een aanvullende hypotheek kunt afsluiten, rekening houdend met uw inkomen, maandlasten en financiële toekomst.",
+    ],
+    cta: "Vraag advies over overwaarde",
+    plek: "hypotheken-overwaarde",
   },
 ];
+
+const INDEPENDENT_POINTS = [
+  "Uw inkomen en financiële verplichtingen",
+  "Uw huidige en toekomstige maandlasten",
+  "Verschillende Nederlandse geldverstrekkers",
+  "Hypotheekrente en rentevaste perioden",
+  "Hypotheekvormen en aflossingsmogelijkheden",
+  "Uw eigen geld en eventuele overwaarde",
+  "Veranderingen in uw persoonlijke situatie",
+  "Uw financiële situatie na pensionering",
+];
+
+const COST_POINTS = [
+  "Het kopen van een eerste of volgende woning",
+  "Het oversluiten of aanpassen van een bestaande hypotheek",
+  "Uw situatie als particulier of ondernemer",
+  "De complexiteit van uw financiële situatie",
+  "Of u advies, bemiddeling of beide nodig heeft",
+];
+
+const STEPS = [
+  {
+    title: "Vrijblijvend kennismakingsgesprek",
+    text: "Tijdens een eerste gesprek bespreken wij uw woonwensen, financiële situatie en vragen. U krijgt inzicht in wat wij voor u kunnen betekenen.",
+  },
+  {
+    title: "Uw hypotheekmogelijkheden onderzoeken",
+    text: "Wij brengen uw inkomen, financiële verplichtingen, eigen middelen en toekomstplannen in kaart. Ook bespreken wij de kosten van onze dienstverlening.",
+  },
+  {
+    title: "Persoonlijk hypotheekadvies",
+    text: "Wij onderzoeken verschillende hypotheekmogelijkheden en bespreken de voorwaarden, maandlasten en aandachtspunten met u.",
+  },
+  {
+    title: "Uw hypotheek aanvragen",
+    text: "Besluit u verder te gaan? Dan begeleiden wij u bij de hypotheekaanvraag en het aanleveren van de benodigde documenten.",
+  },
+  {
+    title: "Begeleiding tijdens het traject",
+    text: "Wij houden u op de hoogte van de voortgang en helpen u bij vragen tijdens het hypotheektraject.",
+  },
+];
+
+const ADVISOR_POINTS = [
+  "Persoonlijk en onafhankelijk hypotheekadvies",
+  "Ervaring met uiteenlopende financiële situaties",
+  "SEH Erkend Financieel Adviseur",
+  "Financiële dienstverlening onder AFM-vergunning",
+  "Online advies in heel Nederland",
+];
+
+const ONLINE_BENEFITS = [
+  "Geen reistijd of kantoorbezoek nodig",
+  "Rechtstreeks contact met uw hypotheekadviseur",
+  "Flexibele afspraken",
+  "Documenten digitaal aanleveren",
+  "Persoonlijke begeleiding tijdens het hypotheektraject",
+];
+
+const CHECKLIST_POINTS = [
+  "Inkomensgegevens en werkgeversdocumenten",
+  "Gegevens over bestaande financiële verplichtingen",
+  "Documenten over uw huidige of toekomstige woning",
+  "Aanvullende documenten voor ondernemers",
+  "Praktische voorbereiding op uw hypotheekgesprek",
+];
+
+const GUIDES = [
+  {
+    title: "Hypotheek berekenen",
+    text: "Bereken een indicatief hypotheekbedrag en ontdek wat verschillende hypotheekbedragen betekenen voor uw bruto maandlasten.",
+    href: "/hypotheken/hypotheek-berekenen",
+    cta: "Bereken uw hypotheek →",
+  },
+  {
+    title: "Hypotheek als 56- of 57-plusser",
+    text: "Ontdek welke hypotheekmogelijkheden u heeft wanneer uw pensioenleeftijd dichterbij komt.",
+    href: "/nieuws/huis-kopen-56-plusser",
+    cta: "Lees meer →",
+  },
+  {
+    title: "Aflossingsvrije hypotheek",
+    text: "Lees meer over de voorwaarden, risico's en ontwikkelingen rondom aflossingsvrije hypotheken.",
+    href: "/nieuws/aflossingsvrije-hypotheek-nieuwe-regels-2026",
+    cta: "Lees meer →",
+  },
+  {
+    title: "Annuïtair of lineair aflossen",
+    text: "Vergelijk beide hypotheekvormen en ontdek de belangrijkste verschillen in aflossing en maandlasten.",
+    href: "/nieuws/annuitair-vs-lineair-aflossen",
+    cta: "Lees meer →",
+  },
+  {
+    title: "Samenwonen en een huis kopen",
+    text: "Ontdek welke financiële en juridische aandachtspunten belangrijk zijn wanneer u samen een woning koopt.",
+    href: "/nieuws/samenwonen-wat-moet-u-regelen",
+    cta: "Lees meer →",
+  },
+  {
+    title: "Verzekeringen bij uw hypotheek",
+    text: "Ontdek welke verzekeringen bij een hypotheek horen en welke dekking bij uw persoonlijke situatie past.",
+    href: "/nieuws/verzekeringen-bij-uw-hypotheek",
+    cta: "Lees meer →",
+  },
+];
+
+const FAQS: {
+  question: string;
+  answer: string;
+  links?: { href: string; label: string; external?: boolean }[];
+}[] = [
+  {
+    question: "Wat doet een hypotheekadviseur?",
+    answer:
+      "Een hypotheekadviseur helpt u bij het onderzoeken, vergelijken en aanvragen van een hypotheek. Daarbij wordt gekeken naar uw inkomen, financiële verplichtingen, woonwensen en toekomstige financiële situatie.",
+  },
+  {
+    question: "Wat is onafhankelijk hypotheekadvies?",
+    answer:
+      "Bij onafhankelijk hypotheekadvies worden de mogelijkheden bij verschillende geldverstrekkers onderzocht. Uw persoonlijke situatie en wensen staan centraal bij het advies.",
+  },
+  {
+    question: "Is een onafhankelijke hypotheekadviseur beter dan een bank?",
+    answer:
+      "Een bank adviseert doorgaans over haar eigen hypotheekproducten. Een onafhankelijk hypotheekadviseur kan mogelijkheden bij verschillende geldverstrekkers onderzoeken. Welke aanpak het beste bij u past, hangt af van uw situatie en wensen.",
+  },
+  {
+    question: "Hoeveel kost een hypotheekadviseur?",
+    answer:
+      "De kosten zijn afhankelijk van uw situatie en de gewenste dienstverlening. Bij Haruna bespreken wij vooraf welke kosten bij uw adviestraject horen. Raadpleeg onze vergelijkingskaart voor meer informatie.",
+    links: [{ href: VERGELIJKINGSKAART_HYPOTHEEK, label: "Vergelijkingskaart hypotheek", external: true }],
+  },
+  {
+    question: "Is het eerste hypotheekgesprek gratis?",
+    answer:
+      "Het eerste kennismakingsgesprek bij Haruna is gratis en vrijblijvend. Tijdens dit gesprek bespreken wij uw vragen en leggen wij uit wat wij voor u kunnen betekenen.",
+  },
+  {
+    question: "Kan ik volledig online hypotheekadvies krijgen?",
+    answer:
+      "Ja. Bij Haruna ontvangt u persoonlijk hypotheekadvies via videobellen. Documenten kunnen digitaal worden aangeleverd en u wordt begeleid tijdens het hypotheektraject.",
+  },
+  {
+    question: "Hoeveel hypotheek kan ik krijgen?",
+    answer:
+      "Uw maximale hypotheek is onder andere afhankelijk van uw inkomen, financiële verplichtingen, hypotheekrente en de geldende financieringsnormen. Gebruik onze hypotheekcalculator voor een eerste indicatie of vraag een persoonlijke berekening aan.",
+    links: [{ href: "/hypotheken/hypotheek-berekenen", label: "Hypotheek berekenen" }],
+  },
+  {
+    question: "Kan ik als zzp'er een hypotheek krijgen?",
+    answer:
+      "Ja, ook ondernemers en zzp'ers kunnen in aanmerking komen voor een hypotheek. Geldverstrekkers hanteren verschillende voorwaarden voor het beoordelen van ondernemersinkomen. Wij helpen u uw mogelijkheden te onderzoeken.",
+  },
+  {
+    question: "Kan ik na mijn 57e nog een hypotheek afsluiten?",
+    answer:
+      "Ja. Ook wanneer uw pensioenleeftijd dichterbij komt, kunt u hypotheekmogelijkheden hebben. Uw toekomstige pensioeninkomen kan een belangrijke rol spelen bij de beoordeling van uw aanvraag.",
+    links: [{ href: "/nieuws/huis-kopen-56-plusser", label: "Hypotheek voor senioren" }],
+  },
+  {
+    question: "Kan ik mijn bestaande hypotheek meenemen naar een andere woning?",
+    answer:
+      "Sommige hypotheken bieden een verhuisregeling waarmee u bepaalde bestaande rentevoorwaarden kunt meenemen. Dit hangt af van uw hypotheekvoorwaarden, geldverstrekker en nieuwe financiële situatie.",
+  },
+  {
+    question: "Kan ik mijn overwaarde gebruiken voor een verbouwing?",
+    answer:
+      "Mogelijk kunt u uw overwaarde benutten door uw bestaande hypotheek te verhogen of een aanvullende hypotheek af te sluiten. Uw inkomen, woningwaarde en hypotheekvoorwaarden bepalen mede welke mogelijkheden u heeft.",
+  },
+  {
+    question: "Helpt Haruna ook bij het oversluiten van een hypotheek?",
+    answer:
+      "Ja. Wij onderzoeken of het oversluiten of aanpassen van uw hypotheek aansluit bij uw financiële situatie. Daarbij houden wij rekening met eventuele vergoedingen, advieskosten en andere bijkomende kosten.",
+  },
+  {
+    question: "Met welke geldverstrekkers werkt Haruna?",
+    answer:
+      "Wij onderzoeken hypotheekmogelijkheden bij verschillende Nederlandse geldverstrekkers. Tijdens het adviestraject bespreken wij welke aanbieders en voorwaarden aansluiten bij uw situatie.",
+  },
+  {
+    question: "Adviseert Haruna over woningen in het buitenland?",
+    answer: "Onze hypotheekdienstverlening is gericht op woningen in Nederland en de Nederlandse hypotheekmarkt.",
+  },
+  {
+    question: "Moet ik eerst de gratis situatiecheck invullen?",
+    answer:
+      "Nee. U kunt rechtstreeks een vrijblijvend hypotheekgesprek aanvragen. De situatiecheck is een aanvullende mogelijkheid om zelf uw financiële situatie in kaart te brengen.",
+    links: [{ href: "/situatieschets", label: "Gratis situatiecheck" }],
+  },
+];
+
+const structuredData = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "@id": `${PAGE_URL}#breadcrumb`,
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Home", item: "https://haruna.nl" },
+        { "@type": "ListItem", position: 2, name: "Hypotheken", item: PAGE_URL },
+      ],
+    },
+    {
+      "@type": "Service",
+      "@id": `${PAGE_URL}#service`,
+      name: "Onafhankelijk hypotheekadvies",
+      serviceType: "Hypotheekadvies",
+      description: DESCRIPTION,
+      provider: { "@id": "https://haruna.nl/#organization" },
+      areaServed: { "@type": "Country", name: "Netherlands" },
+      url: PAGE_URL,
+    },
+    {
+      "@type": "FAQPage",
+      "@id": `${PAGE_URL}#faq`,
+      mainEntity: FAQS.map((item) => ({
+        "@type": "Question",
+        name: item.question,
+        acceptedAnswer: { "@type": "Answer", text: item.answer },
+      })),
+    },
+  ],
+};
+
+function BulletList({ items }: { items: string[] }) {
+  return (
+    <ul className="mt-4 space-y-2 list-none p-0 m-0">
+      {items.map((item) => (
+        <li key={item} className="flex items-start gap-3 text-nbg-blue/85 text-[16px]">
+          <span className="w-1.5 h-1.5 rounded-full bg-nbg-green shrink-0 mt-2.5" aria-hidden />
+          <span>{item}</span>
+        </li>
+      ))}
+    </ul>
+  );
+}
 
 export default function HypothekenPage() {
   return (
     <>
       <Header />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
 
       <main>
-        {/* Hero – headline + form */}
-        <section className="bg-nbg-lighter-green pt-12 lg:pt-20 pb-14 lg:pb-20">
+        <section className="bg-nbg-lighter-green pt-5 sm:pt-6 lg:pt-7 pb-10 lg:pb-12">
           <div className="max-w-[1140px] mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="grid grid-cols-1 lg:grid-cols-[1fr_420px] gap-10 lg:gap-14 items-start">
+            <nav aria-label="Breadcrumb" className="mb-3 text-sm text-nbg-blue/70">
+              <ol className="flex flex-wrap items-center gap-2 list-none p-0 m-0">
+                <li>
+                  <Link href="/" className="hover:underline">
+                    Home
+                  </Link>
+                </li>
+                <li aria-hidden>/</li>
+                <li className="text-nbg-blue font-medium">Hypotheken</li>
+              </ol>
+            </nav>
+            <div className="grid grid-cols-1 lg:grid-cols-[3fr_2fr] gap-8 lg:gap-10 items-start">
               <div>
-                <p className="text-nbg-primary font-semibold text-sm uppercase tracking-wider mb-3">Hypotheekadvies</p>
-                <h1 className="text-nbg-blue text-3xl sm:text-4xl lg:text-5xl xl:text-[3rem] font-bold tracking-tight max-w-2xl">
-                  Hypotheken – persoonlijk advies op maat
-                </h1>
-                <p className="mt-5 text-nbg-blue/80 text-[17px] lg:text-lg leading-relaxed max-w-xl">
-                  Bereken uw maximale hypotheek, vergelijk rentestanden en check uw hypotheekmogelijkheden. Onafhankelijk adviseur, vergunninghouder AFM – online via videobellen – persoonlijk, makkelijk en snel.
+                <p className="text-nbg-primary font-semibold text-sm uppercase tracking-wider mb-2">
+                  Onafhankelijk · Persoonlijk · Deskundig
                 </p>
-                <div className="mt-8 flex flex-wrap gap-4">
+                <h1 className="text-nbg-blue text-[1.85rem] sm:text-4xl lg:text-[2.5rem] font-bold tracking-tight leading-[1.15] max-w-2xl">
+                  Onafhankelijk hypotheekadvies in Nederland
+                </h1>
+                <p className="mt-3 text-nbg-blue/80 text-[17px] leading-relaxed max-w-xl">
+                  Een woning kopen, verhuizen, uw hypotheek oversluiten of overwaarde benutten? Wij vergelijken verschillende
+                  geldverstrekkers en begeleiden u bij het vinden van een passende hypotheek.
+                </p>
+                <p className="mt-2 text-nbg-blue/80 text-[17px] leading-relaxed max-w-xl">
+                  Persoonlijk hypotheekadvies via videobellen, in heel Nederland.
+                </p>
+                <div className="mt-5 flex flex-wrap lg:flex-nowrap gap-3">
+                  <LeadButton
+                    onderwerp="hypotheek"
+                    plek="hypotheken-hero"
+                    className="inline-flex items-center justify-center gap-2 rounded-lg bg-nbg-green text-white font-semibold text-[15px] px-5 py-3 hover:bg-nbg-green/90 transition-colors shadow-[0_4px_14px_rgba(118,163,72,0.3)]"
+                  >
+                    Vraag vrijblijvend hypotheekadvies aan
+                  </LeadButton>
                   <Link
                     href="/hypotheken/hypotheek-berekenen"
-                    className="inline-flex items-center gap-2 rounded-lg bg-nbg-green text-white font-semibold text-[15px] px-6 py-3.5 hover:bg-nbg-green/90 transition-colors shadow-[0_4px_14px_rgba(118,163,72,0.3)]"
+                    className="inline-flex items-center justify-center gap-2 rounded-lg border-2 border-nbg-primary text-nbg-primary font-semibold text-[15px] px-5 py-3 hover:bg-nbg-primary hover:text-white transition-colors"
                   >
-                    Hypotheek berekenen
-                    <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" /></svg>
-                  </Link>
-                  <Link
-                    href="/situatieschets"
-                    className="inline-flex items-center gap-2 rounded-lg border-2 border-nbg-primary text-nbg-primary font-semibold text-[15px] px-6 py-3.5 hover:bg-nbg-primary hover:text-white transition-colors"
-                  >
-                    Gratis situatieschets (PDF)
-                  </Link>
-                  <Link
-                    href="/contact"
-                    className="inline-flex items-center gap-2 rounded-lg border-2 border-nbg-light-gray text-nbg-blue font-semibold text-[15px] px-6 py-3.5 hover:border-nbg-primary hover:text-nbg-primary transition-colors"
-                  >
-                    Check mijn hypotheekmogelijkheden
+                    Bereken uw hypotheek
                   </Link>
                 </div>
-                <p className="mt-8 text-nbg-blue/70 text-sm">
-                  <Link href="/nieuws" className="text-nbg-green font-medium hover:underline">Nieuws & artikelen</Link>
-                  {" · "}
-                  <Link href="/over-ons" className="text-nbg-green font-medium hover:underline">Over Haruna</Link>
-                </p>
+                <p className="mt-2 text-nbg-blue/70 text-sm">Het eerste kennismakingsgesprek is vrijblijvend.</p>
               </div>
-              <div className="p-6 sm:p-7 rounded-2xl bg-white border border-nbg-light-gray/60 shadow-[0_4px_20px_rgba(0,0,0,0.08)]">
-                <h3 className="text-nbg-blue font-bold text-lg m-0 mb-2">Hypotheek checklist 2026</h3>
-                <p className="text-nbg-blue/80 text-[15px] m-0 mb-4">
-                  Bekijk direct de handige checklist met alles wat u nodig heeft bij uw hypotheekaanvraag.
-                </p>
-                <ul className="space-y-1.5 mb-5 text-nbg-blue/85 text-sm">
-                  <li className="flex items-center gap-2">
-                    <span className="w-1.5 h-1.5 rounded-full bg-nbg-green shrink-0" aria-hidden />
-                    Benodigde documenten op een rij
-                  </li>
-                  <li className="flex items-center gap-2">
-                    <span className="w-1.5 h-1.5 rounded-full bg-nbg-green shrink-0" aria-hidden />
-                    Stappen voor uw hypotheekaanvraag
-                  </li>
-                  <li className="flex items-center gap-2">
-                    <span className="w-1.5 h-1.5 rounded-full bg-nbg-green shrink-0" aria-hidden />
-                    Veelgemaakte fouten om te vermijden
-                  </li>
-                </ul>
-                <Link
-                  href="/hypotheek-checklist"
-                  className="w-full inline-flex items-center justify-center gap-2 rounded-lg bg-nbg-green text-white font-semibold text-sm py-3 hover:bg-nbg-green/90 transition-colors"
-                >
-                  Naar de checklist
-                  <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-                  </svg>
-                </Link>
-                <p className="text-nbg-blue/60 text-xs m-0 mt-3">Gratis en direct beschikbaar.</p>
+              <div id="bereken" className="scroll-mt-24 min-w-0 lg:pt-0">
+                <HeroHypotheekCalculator embedded variant="lead" />
               </div>
             </div>
           </div>
         </section>
 
-        {/* USP strip */}
         <section className="bg-nbg-green text-white py-4 px-4">
           <div className="max-w-[1140px] mx-auto">
             <div className="flex flex-wrap justify-evenly items-center gap-y-3 gap-x-2">
-              <p className="text-[17px] m-0">Onafhankelijk hypotheekadvies</p>
-              <span className="w-1.5 h-1.5 rounded-full bg-white/70 shrink-0 hidden sm:block" aria-hidden />
-              <p className="text-[17px] m-0">Groot aantal geldverstrekkers</p>
-              <span className="w-1.5 h-1.5 rounded-full bg-white/70 shrink-0 hidden sm:block" aria-hidden />
-              <p className="text-[17px] m-0">Vergunninghouder AFM</p>
-              <span className="w-1.5 h-1.5 rounded-full bg-white/70 shrink-0 hidden sm:block" aria-hidden />
-              <p className="text-[17px] m-0">Online videobellen</p>
-              <span className="w-1.5 h-1.5 rounded-full bg-white/70 shrink-0 hidden sm:block" aria-hidden />
-              <p className="text-[17px] m-0">Volledige transparantie over kosten.</p>
+              {[
+                "Onafhankelijk hypotheekadvies",
+                "SEH Erkend Financieel Adviseur",
+                "AFM-vergunninghouder",
+                "Duidelijkheid over kosten",
+              ].map((item, index) => (
+                <span key={item} className="contents">
+                  {index > 0 ? <span className="w-1.5 h-1.5 rounded-full bg-white/70 shrink-0 hidden sm:block" aria-hidden /> : null}
+                  <p className="text-[17px] m-0">{item}</p>
+                </span>
+              ))}
             </div>
           </div>
         </section>
 
-        {/* Berekeningshulpmiddelen – beide cards side by side */}
-        <section className="py-14 lg:py-20 bg-white">
+        <section className="bg-white py-16 lg:py-20">
           <div className="max-w-[1140px] mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="text-center mb-10">
-              <h2 className="text-nbg-blue text-2xl lg:text-3xl font-bold m-0">Bereken uw hypotheek</h2>
-              <p className="mt-3 text-nbg-blue/80 text-[17px] max-w-2xl mx-auto m-0">
-                Gebruik onze hulpmiddelen voor een snelle indicatie. Wilt u weten wat klopt voor uw situatie? Laat uw berekening checken.
+            <div className="max-w-3xl mb-10">
+              <h2 className="text-nbg-blue text-2xl lg:text-3xl font-bold m-0 mb-4">Hypotheekadvies voor iedere levensfase</h2>
+              <p className="text-nbg-blue/85 text-[17px] leading-relaxed m-0">
+                Of u nu uw eerste woning koopt, wilt verhuizen, ondernemer bent of binnenkort met pensioen gaat: bij Haruna
+                krijgt u onafhankelijk hypotheekadvies dat aansluit bij uw inkomen, wensen en toekomstplannen.
               </p>
             </div>
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-10 items-stretch">
-              <div className="flex justify-center lg:justify-end">
-                <HeroHypotheekCalculator embedded />
-              </div>
-              <div className="flex justify-center lg:justify-start">
-                <RenteBerekenen />
-              </div>
-            </div>
-            <div className="mt-8 text-center">
-              <Link
-                href="/hypotheken/hypotheek-berekenen"
-                className="inline-flex items-center gap-2 text-nbg-green font-semibold hover:underline"
-              >
-                Volledige hypotheekberekening met maandlasten
-                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" /></svg>
-              </Link>
-            </div>
-          </div>
-        </section>
-
-        {/* Banken */}
-        <BankLogosCarousel />
-
-        {/* Erkend & gecertificeerd */}
-        <section className="bg-white py-6 border-b border-nbg-light-gray">
-          <div className="max-w-[1140px] mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="flex flex-wrap justify-center items-center gap-3">
-              <span className="inline-flex items-center gap-2 py-2 px-4 rounded-full bg-nbg-lighter-green/80 text-nbg-blue text-[14px] font-medium">
-                <svg className="w-4 h-4 text-nbg-green" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M5 13l4 4L19 7" /></svg>
-                SEH Erkend Financieel Adviseur
-              </span>
-              <span className="inline-flex items-center gap-2 py-2 px-4 rounded-full bg-nbg-lighter-green/80 text-nbg-blue text-[14px] font-medium">
-                <svg className="w-4 h-4 text-nbg-green" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M5 13l4 4L19 7" /></svg>
-                Vergunninghouder AFM
-              </span>
-              <span className="inline-flex items-center gap-2 py-2 px-4 rounded-full bg-nbg-lighter-green/80 text-nbg-blue text-[14px] font-medium">
-                <svg className="w-4 h-4 text-nbg-green" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M5 13l4 4L19 7" /></svg>
-                Lid NVB
-              </span>
-              <span className="inline-flex items-center gap-2 py-2 px-4 rounded-full bg-nbg-lighter-green/80 text-nbg-blue text-[14px] font-medium">
-                <svg className="w-4 h-4 text-nbg-green" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M5 13l4 4L19 7" /></svg>
-                Gecertificeerd hypotheekadviseur
-              </span>
-            </div>
-          </div>
-        </section>
-
-        {/* Handige gidsen */}
-        <section className="bg-nbg-lighter-green py-12 lg:py-16">
-          <div className="max-w-[1140px] mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="flex flex-wrap justify-between items-end gap-4 mb-8">
-              <h2 className="text-nbg-blue text-2xl font-bold m-0">Handige gidsen over hypotheken</h2>
-              <Link href="/nieuws" className="text-nbg-primary font-medium text-[17px] hover:underline inline-flex items-center gap-1">
-                Meer artikelen
-                <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 320 512"><path d="M305 239c9.4 9.4 9.4 24.6 0 33.9L113 465c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9l175-175L79 81c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0L305 239z" /></svg>
-              </Link>
-            </div>
-            <ul className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-6 list-none p-0 m-0 items-stretch">
-              {HYPOTHEEK_GUIDES.map((guide) => (
-                <li key={guide.href} className="flex">
-                  <article className="bg-white rounded-2xl overflow-hidden shadow-[0_4px_20px_rgba(0,0,0,0.06)] border border-nbg-light-gray/50 hover:shadow-[0_6px_24px_rgba(0,0,0,0.08)] transition-shadow flex flex-col w-full">
-                    <div className="aspect-[2/1] shrink-0 overflow-hidden bg-nbg-lighter-green/80">
-                      {guide.image ? (
-                        <img src={guide.image} alt="" className="w-full h-full object-cover" />
-                      ) : (
-                        <div className="w-full h-full flex items-center justify-center">
-                          <svg className="w-12 h-12 text-nbg-green/50" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" /></svg>
-                        </div>
-                      )}
-                    </div>
-                    <div className="p-6 flex flex-col flex-1">
-                      <h3 className="text-nbg-blue text-lg font-bold leading-snug">
-                        <Link href={guide.href} className="text-nbg-blue hover:text-nbg-green">
-                          {guide.title}
-                        </Link>
-                      </h3>
-                      <p className="mt-2 text-nbg-blue/80 text-[15px] line-clamp-2 flex-1">{guide.description}</p>
-                      <Link href={guide.href} className="inline-block mt-3 text-nbg-green font-medium text-[15px] hover:underline shrink-0">
-                        Lees meer →
-                      </Link>
-                    </div>
-                  </article>
-                </li>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch">
+              {SITUATIONS.map((situation) => (
+                <article
+                  key={situation.title}
+                  className="rounded-2xl p-6 sm:p-7 flex flex-col h-full shadow-[0_4px_20px_rgba(0,0,0,0.06)] border border-nbg-light-gray/50 bg-white"
+                >
+                  <h3 className="text-nbg-blue text-xl font-bold m-0 mb-3">{situation.title}</h3>
+                  {situation.paragraphs.map((paragraph) => (
+                    <p key={paragraph} className="text-nbg-blue/85 text-[16px] leading-relaxed m-0 mb-3">
+                      {paragraph}
+                    </p>
+                  ))}
+                  {situation.extra ? <p className="text-nbg-blue/85 text-[16px] leading-relaxed m-0 mb-3">{situation.extra}</p> : null}
+                  <div className="mt-auto pt-4">
+                    <LeadButton onderwerp="hypotheek" plek={situation.plek} className={`${primaryClass} w-full sm:w-auto`}>
+                      {situation.cta}
+                    </LeadButton>
+                  </div>
+                </article>
               ))}
-            </ul>
+            </div>
           </div>
         </section>
 
-        <FaqSection />
-
-        {/* Contact – Harm Jan Schouwstra */}
-        <section className="pt-12 pb-6 lg:pt-14 lg:pb-8 bg-white">
+        <section className="bg-nbg-lighter-green py-16 lg:py-20">
           <div className="max-w-[1140px] mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="flex flex-col lg:flex-row gap-6 lg:gap-10 items-center">
-              <div className="flex flex-shrink-0 flex-col items-center gap-3 lg:items-end">
-                <div className="flex flex-col items-center gap-3">
-                  <div className="w-40 h-40 lg:w-[230px] lg:h-[230px] rounded-full overflow-hidden bg-nbg-light-gray ring-4 ring-nbg-lighter-green/50">
-                    <img
-                      src="https://soaacpusdhyxwucjhhpy.supabase.co/storage/v1/object/public/haruna/harmjan%20schouwstra.png"
-                      alt="Harm Jan Schouwstra – hypotheekadviseur"
-                      width={230}
-                      height={230}
-                      className="w-full h-full object-cover"
-                    />
-                  </div>
-                  <span className="text-nbg-blue font-medium text-[17px]">Harm Jan Schouwstra</span>
-                </div>
-              </div>
-              <div className="flex-1">
-                <h2 className="text-nbg-blue text-2xl lg:text-3xl font-bold mb-4">
-                  Wilt u weten wat dit betekent voor uw hypotheek?<br />
-                  Doe eerst de gratis situatiecheck — of neem contact op voor persoonlijk advies.
-                </h2>
-                <div className="flex flex-wrap gap-3 mb-3 items-center">
-                  <Link
-                    href="/contact"
-                    className="inline-flex items-center gap-2 text-nbg-primary font-semibold text-[15px] px-2 py-3 hover:underline"
-                  >
-                    Contact
-                  </Link>
-                  <Link
-                    href="/situatieschets"
-                    className="inline-flex items-center gap-2 rounded-lg bg-nbg-green text-white font-semibold text-[15px] px-6 py-3.5 hover:bg-nbg-green/90 transition-colors shadow-[0_4px_14px_rgba(118,163,72,0.3)]"
-                  >
-                    Gratis situatiecheck
-                  </Link>
-                </div>
-                <p className="text-nbg-blue/80 text-[17px] m-0 mb-1">
-                  Videobellen, e-mail of telefoon – kies wat u het prettigst vindt. Ook buiten kantoortijden bereikbaar voor al uw hypotheekvragen.
+            <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1.35fr)_minmax(300px,0.85fr)] gap-8 lg:gap-10 items-stretch">
+              <div>
+                <h2 className="text-nbg-blue text-2xl lg:text-3xl font-bold m-0 mb-4">Waarom onafhankelijk hypotheekadvies?</h2>
+                <p className="text-nbg-blue/85 text-[17px] leading-relaxed m-0 mb-3">
+                  Een hypotheek afsluiten gaat verder dan het vinden van een lage hypotheekrente.
                 </p>
-                <div className="mt-4 pt-4 border-t border-nbg-light-gray flex flex-wrap gap-3">
-                  <span className="inline-flex items-center gap-2 rounded-full bg-nbg-lighter-green/80 text-nbg-blue px-4 py-2 text-[15px] font-medium">
-                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-nbg-green/15 text-nbg-green">
-                      <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" /></svg>
-                    </span>
-                    Veilig & vertrouwd
-                  </span>
-                  <span className="inline-flex items-center gap-2 rounded-full bg-nbg-lighter-green/80 text-nbg-blue px-4 py-2 text-[15px] font-medium">
-                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-nbg-green/15 text-nbg-green">
-                      <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" /></svg>
-                    </span>
-                    Uw gegevens worden vertrouwelijk behandeld
-                  </span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* Visual break – trust strip */}
-        <section className="bg-nbg-lighter-green py-8 lg:py-10">
-          <div className="max-w-[1140px] mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="flex flex-wrap justify-center items-center gap-6 lg:gap-10 text-nbg-blue/90">
-              <span className="inline-flex items-center gap-2 text-[15px] font-medium">
-                <svg className="w-5 h-5 text-nbg-green shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" /></svg>
-                Intakegesprek van 20 minuten
-              </span>
-              <span className="inline-flex items-center gap-2 text-[15px] font-medium">
-                <svg className="w-5 h-5 text-nbg-green shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" /></svg>
-                Online via videobellen
-              </span>
-              <span className="inline-flex items-center gap-2 text-[15px] font-medium">
-                <svg className="w-5 h-5 text-nbg-green shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
-                Ook &apos;s avonds mogelijk
-              </span>
-            </div>
-          </div>
-        </section>
-
-        {/* Contact / Afspraak maken */}
-        <section className="py-12 lg:py-16 bg-white">
-          <div className="max-w-[1140px] mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
-              <div className="lg:col-span-7">
-                <div className="bg-nbg-lighter-green/60 rounded-2xl p-6 sm:p-8 lg:p-10 border border-nbg-light-gray/50">
-                  <div className="border-l-4 border-nbg-green pl-5 mb-6">
-                    <h2 className="text-nbg-blue text-xl font-bold m-0">Contact of afspraak</h2>
-                  </div>
-                  <p className="text-nbg-blue/80 text-[17px] mb-6">
-                    Liever eerst zelf een PDF met uw situatie? Start de{" "}
-                    <Link href="/situatieschets" className="text-nbg-primary font-semibold hover:underline">
-                      gratis situatiecheck
-                    </Link>
-                    . Heeft u direct vragen over uw hypotheek? Vul het formulier in — wij nemen zo snel mogelijk contact met u op.
-                  </p>
-                  <AfspraakMakenForm presetOnderwerp="hypotheek" />
-                </div>
-              </div>
-              <aside className="lg:col-span-5 space-y-6">
-                <div className="bg-nbg-blue text-white rounded-2xl p-6 lg:p-8">
-                  <h3 className="text-lg font-bold m-0">Direct contact</h3>
-                  <p className="mt-3 text-white/85 text-[15px] leading-relaxed m-0">
-                    Ook bereikbaar via telefoon of e-mail voor spoedvragen.
-                  </p>
-                  <ul className="mt-6 space-y-4 list-none p-0 m-0">
-                    <li>
-                      <a href="tel:0786849331" className="flex items-center gap-3 text-white/95 hover:text-white transition-colors">
-                        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white/15 text-nbg-green">
-                          <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
-                        </span>
-                        <span className="font-medium">078 684 93 31</span>
-                      </a>
+                <p className="text-nbg-blue/85 text-[17px] leading-relaxed m-0 mb-3">
+                  Ook de voorwaarden, rentevaste periode, aflossingsmogelijkheden en flexibiliteit kunnen grote invloed hebben op
+                  uw financiële situatie.
+                </p>
+                <p className="text-nbg-blue/85 text-[17px] leading-relaxed m-0">Bij Haruna kijken wij naar het totaalplaatje:</p>
+                <ul className="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2 list-none p-0 m-0">
+                  {INDEPENDENT_POINTS.map((item) => (
+                    <li key={item} className="flex items-start gap-3 text-nbg-blue/85 text-[16px]">
+                      <span className="w-1.5 h-1.5 rounded-full bg-nbg-green shrink-0 mt-2.5" aria-hidden />
+                      <span>{item}</span>
                     </li>
-                    <li>
-                      <a href="mailto:contact@haruna.nl" className="flex items-center gap-3 text-white/95 hover:text-white transition-colors">
-                        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white/15 text-nbg-green">
-                          <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" /></svg>
-                        </span>
-                        <span className="font-medium">contact@haruna.nl</span>
-                      </a>
-                    </li>
-                  </ul>
+                  ))}
+                </ul>
+                <p className="text-nbg-blue/85 text-[17px] leading-relaxed m-0 mt-4">
+                  Zo krijgt u inzicht in welke hypotheekmogelijkheden aansluiten bij uw wensen en financiële omstandigheden.
+                </p>
+              </div>
+              <aside className="rounded-2xl bg-white p-6 sm:p-8 border border-nbg-light-gray/50 shadow-[0_4px_20px_rgba(0,0,0,0.06)] flex flex-col h-full">
+                <h3 className="text-nbg-blue text-xl font-bold m-0 mb-3">Wij vergelijken verschillende Nederlandse geldverstrekkers</h3>
+                <p className="text-nbg-blue/85 text-[17px] leading-relaxed m-0 mb-6">
+                  Wij onderzoeken de hypotheekmogelijkheden en voorwaarden bij verschillende geldverstrekkers. Daarbij kijken wij
+                  verder dan alleen de rente.
+                </p>
+                <div className="mt-auto">
+                  <LeadButton onderwerp="hypotheek" plek="hypotheken-vergelijken" className={`${primaryClass} w-full text-center`}>
+                    Ontdek welke hypotheek bij u past
+                  </LeadButton>
                 </div>
               </aside>
+            </div>
+          </div>
+        </section>
+
+        <BankLogosCarousel />
+
+        <section className="bg-white py-16 lg:py-20">
+          <div className="max-w-[1140px] mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="max-w-3xl mb-10">
+              <h2 className="text-nbg-blue text-2xl lg:text-3xl font-bold m-0 mb-4">Bereken uw hypotheek en maandlasten</h2>
+              <p className="text-nbg-blue/85 text-[17px] leading-relaxed m-0 mb-3">
+                Wilt u eerst zelf een indicatie krijgen van uw hypotheekmogelijkheden?
+              </p>
+              <p className="text-nbg-blue/85 text-[17px] leading-relaxed m-0">
+                Met onze gratis hypotheekcalculator krijgt u inzicht in een indicatief hypotheekbedrag en de bijbehorende bruto
+                maandlasten.
+              </p>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <article className="rounded-2xl bg-nbg-lighter-green p-6 sm:p-8 flex flex-col h-full">
+                <h3 className="text-nbg-blue text-xl font-bold m-0 mb-3">Hoeveel hypotheek kunt u krijgen?</h3>
+                <p className="text-nbg-blue/85 text-[17px] leading-relaxed m-0 mb-3">
+                  Uw inkomen, financiële verplichtingen en persoonlijke omstandigheden bepalen mede hoeveel u daadwerkelijk kunt
+                  lenen.
+                </p>
+                <p className="text-nbg-blue/85 text-[17px] leading-relaxed m-0 mb-6">
+                  Gebruik onze calculator voor een eerste indicatie of vraag een persoonlijke hypotheekberekening aan.
+                </p>
+                <div className="mt-auto">
+                  <Link href="/hypotheken/hypotheek-berekenen" className={primaryClass}>
+                    Bereken uw hypotheek en maandlasten
+                  </Link>
+                </div>
+              </article>
+              <article className="rounded-2xl bg-white p-6 sm:p-8 flex flex-col h-full border border-nbg-light-gray/50 shadow-[0_4px_20px_rgba(0,0,0,0.06)]">
+                <h3 className="text-nbg-blue text-xl font-bold m-0 mb-3">Wat worden uw maandlasten?</h3>
+                <p className="text-nbg-blue/85 text-[17px] leading-relaxed m-0 mb-3">
+                  De hoogte van uw hypotheek, rente, looptijd en hypotheekvorm bepalen hoeveel u maandelijks betaalt.
+                </p>
+                <p className="text-nbg-blue/85 text-[17px] leading-relaxed m-0 mb-6">
+                  Met onze hypotheekcalculator kunt u verschillende bedragen, rentepercentages en looptijden vergelijken.
+                </p>
+                <div className="mt-auto">
+                  <LeadButton onderwerp="hypotheekberekening" plek="hypotheken-maandlasten" className={secondaryClass}>
+                    Vraag een persoonlijke hypotheekberekening aan
+                  </LeadButton>
+                </div>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <section className="bg-nbg-lighter-green py-16 lg:py-20">
+          <div className="max-w-[1140px] mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="max-w-3xl mb-10">
+              <h2 className="text-nbg-blue text-2xl lg:text-3xl font-bold m-0 mb-4">Welke hypotheekvorm past bij u?</h2>
+              <p className="text-nbg-blue/85 text-[17px] leading-relaxed m-0">
+                Er zijn verschillende hypotheekvormen, elk met eigen kenmerken en financiële gevolgen.
+              </p>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              <article className="rounded-2xl bg-white p-6 border border-nbg-light-gray/50">
+                <h3 className="text-nbg-blue text-xl font-bold m-0 mb-3">Annuïteitenhypotheek</h3>
+                <p className="text-nbg-blue/85 text-[16px] leading-relaxed m-0">
+                  Bij een annuïteitenhypotheek betaalt u gedurende een rentevaste periode in beginsel hetzelfde bruto
+                  maandbedrag. In het begin bestaat een groter deel van uw betaling uit rente. Naarmate u meer aflost, verandert
+                  deze verhouding.
+                </p>
+              </article>
+              <article className="rounded-2xl bg-white p-6 border border-nbg-light-gray/50">
+                <h3 className="text-nbg-blue text-xl font-bold m-0 mb-3">Lineaire hypotheek</h3>
+                <p className="text-nbg-blue/85 text-[16px] leading-relaxed m-0">
+                  Bij een lineaire hypotheek lost u iedere maand een vast bedrag af. Uw rentelasten nemen af naarmate uw
+                  hypotheekschuld daalt. Hierdoor worden uw bruto maandlasten gedurende de looptijd doorgaans lager.
+                </p>
+              </article>
+              <article className="rounded-2xl bg-white p-6 border border-nbg-light-gray/50">
+                <h3 className="text-nbg-blue text-xl font-bold m-0 mb-3">Aflossingsvrije hypotheek</h3>
+                <p className="text-nbg-blue/85 text-[16px] leading-relaxed m-0 mb-3">
+                  Bij een aflossingsvrije hypotheek lost u tijdens de looptijd niet verplicht periodiek af op het aflossingsvrije
+                  deel. De schuld blijft bestaan en moet uiteindelijk worden terugbetaald.
+                </p>
+                <p className="text-nbg-blue/85 text-[16px] leading-relaxed m-0">
+                  De mogelijkheden zijn afhankelijk van uw bestaande hypotheek, persoonlijke omstandigheden en de voorwaarden van
+                  de geldverstrekker.
+                </p>
+              </article>
+            </div>
+            <p className="text-nbg-blue/85 text-[17px] leading-relaxed m-0 mt-8">
+              Lees meer over de verschillen tussen{" "}
+              <Link href="/nieuws/annuitair-vs-lineair-aflossen" className={textLinkClass}>
+                annuïtair en lineair aflossen
+              </Link>{" "}
+              en de ontwikkelingen rondom{" "}
+              <Link href="/nieuws/aflossingsvrije-hypotheek-nieuwe-regels-2026" className={textLinkClass}>
+                aflossingsvrije hypotheken
+              </Link>
+              .
+            </p>
+            <div className="mt-6">
+              <LeadButton onderwerp="hypotheek" plek="hypotheken-vorm" className={primaryClass}>
+                Ontvang persoonlijk advies over uw hypotheekvorm
+              </LeadButton>
+            </div>
+          </div>
+        </section>
+
+        <section className="bg-nbg-blue py-16 lg:py-20">
+          <div className="max-w-[1140px] mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="max-w-3xl mb-10">
+              <h2 className="text-white text-2xl lg:text-3xl font-bold m-0 mb-4">Hoe werkt online hypotheekadvies?</h2>
+              <p className="text-white/80 text-[17px] leading-relaxed m-0">
+                Bij Haruna kunt u hypotheekadvies ontvangen via videobellen. U hoeft hiervoor niet naar een fysiek kantoor te
+                komen.
+              </p>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 items-stretch">
+              <ol className="contents list-none p-0 m-0">
+                {STEPS.map((step, index) => (
+                  <li
+                    key={step.title}
+                    className={`rounded-2xl p-6 shadow-[0_4px_20px_rgba(0,0,0,0.08)] h-full ${
+                      index % 2 === 0 ? "bg-white" : "bg-nbg-lighter-green"
+                    }`}
+                  >
+                    <p className="text-nbg-green font-bold text-sm m-0 mb-2">{index + 1}</p>
+                    <h3 className="text-nbg-blue text-lg font-bold m-0 mb-2">{step.title}</h3>
+                    <p className="text-nbg-blue/80 text-[16px] leading-relaxed m-0">{step.text}</p>
+                  </li>
+                ))}
+              </ol>
+              <article className="rounded-2xl p-6 shadow-[0_4px_20px_rgba(0,0,0,0.08)] bg-nbg-lighter-green h-full flex flex-col">
+                <h3 className="text-nbg-blue text-lg font-bold m-0 mb-2">Neem contact met ons op</h3>
+                <p className="text-nbg-blue/80 text-[16px] leading-relaxed m-0 mb-5">
+                  Wilt u weten welke hypotheekmogelijkheden bij u passen? Plan een vrijblijvend kennismakingsgesprek via
+                  videobellen.
+                </p>
+                <div className="mt-auto">
+                  <LeadButton onderwerp="hypotheek" plek="hypotheken-stappen" className={`${primaryClass} w-full text-center`}>
+                    Plan een kennismakingsgesprek
+                  </LeadButton>
+                </div>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <section className="bg-white py-16 lg:py-20">
+          <div className="max-w-[1140px] mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="rounded-2xl bg-nbg-lighter-green/70 border border-nbg-light-gray/50 p-6 sm:p-8 lg:p-10">
+              <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1.15fr)_minmax(280px,0.85fr)] gap-8 lg:gap-10 items-stretch">
+                <div>
+                  <h2 className="text-nbg-blue text-2xl lg:text-3xl font-bold m-0 mb-4">Wat kost hypotheekadvies?</h2>
+                  <p className="text-nbg-blue/85 text-[17px] leading-relaxed m-0 mb-3">
+                    De kosten van hypotheekadvies zijn afhankelijk van uw persoonlijke situatie en de dienstverlening die u nodig
+                    heeft.
+                  </p>
+                  <p className="text-nbg-blue/85 text-[17px] leading-relaxed m-0 mt-1">
+                    Tijdens het vrijblijvende kennismakingsgesprek bespreken wij welke dienstverlening bij u past en welke kosten
+                    hieraan verbonden zijn.
+                  </p>
+                  <p className="text-nbg-blue/85 text-[17px] leading-relaxed m-0 mt-3">
+                    In onze vergelijkingskaart vindt u meer informatie over onze dienstverlening en gemiddelde advieskosten.
+                  </p>
+                </div>
+                <aside className="rounded-2xl bg-white p-6 sm:p-7 border border-nbg-light-gray/50 shadow-[0_4px_20px_rgba(0,0,0,0.06)] h-full">
+                  <h3 className="text-nbg-blue text-lg font-bold m-0">De kosten kunnen onder andere afhangen van:</h3>
+                  <BulletList items={COST_POINTS} />
+                </aside>
+              </div>
+              <div className="mt-6 flex flex-wrap gap-4">
+                <a href={VERGELIJKINGSKAART_HYPOTHEEK} target="_blank" rel="noopener noreferrer" className={secondaryClass}>
+                  Bekijk de vergelijkingskaart hypotheek
+                </a>
+                <LeadButton onderwerp="hypotheek" plek="hypotheken-kosten" className={primaryClass}>
+                  Vraag vrijblijvend hypotheekadvies aan
+                </LeadButton>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section className="bg-nbg-lighter-green py-16 lg:py-20">
+          <div className="max-w-[1140px] mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="grid grid-cols-1 lg:grid-cols-[280px_1fr] gap-10 items-center">
+              <div className="flex flex-col items-center">
+                <div className="w-40 h-40 lg:w-[230px] lg:h-[230px] rounded-full overflow-hidden bg-nbg-light-gray ring-4 ring-white">
+                  <img
+                    src="https://soaacpusdhyxwucjhhpy.supabase.co/storage/v1/object/public/haruna/harmjan%20schouwstra.png"
+                    alt="Harm Jan Schouwstra, hypotheekadviseur bij Haruna"
+                    width={230}
+                    height={230}
+                    className="w-full h-full object-cover"
+                  />
+                </div>
+              </div>
+              <div>
+                <h2 className="text-nbg-blue text-2xl lg:text-3xl font-bold m-0 mb-4">Maak kennis met uw hypotheekadviseur</h2>
+                <h3 className="text-nbg-blue text-xl font-bold m-0 mb-4">
+                  <Link href="/over-ons" className="hover:underline">
+                    Harm Jan Schouwstra
+                  </Link>
+                </h3>
+                <p className="text-nbg-blue/85 text-[17px] leading-relaxed m-0 mb-3">
+                  Bij het afsluiten van een hypotheek wilt u kunnen vertrouwen op deskundig en persoonlijk advies.
+                </p>
+                <p className="text-nbg-blue/85 text-[17px] leading-relaxed m-0 mb-3">
+                  <Link href="/over-ons" className={textLinkClass}>
+                    Harm Jan Schouwstra
+                  </Link>{" "}
+                  helpt particulieren en ondernemers met uiteenlopende hypotheekvraagstukken, van het kopen van een eerste woning
+                  tot het aanpassen van een hypotheek richting pensionering.
+                </p>
+                <p className="text-nbg-blue/85 text-[17px] leading-relaxed m-0 mb-3">
+                  Bij Haruna heeft u rechtstreeks contact met uw financieel adviseur. U krijgt duidelijke uitleg over uw
+                  mogelijkheden, voorwaarden en de financiële gevolgen van uw keuzes.
+                </p>
+                <BulletList items={ADVISOR_POINTS} />
+                <div className="mt-6 flex flex-wrap gap-4">
+                  <LeadButton onderwerp="hypotheek" plek="hypotheken-harmjan" className={primaryClass}>
+                    Maak vrijblijvend kennis met Harm Jan
+                  </LeadButton>
+                  <Link href="/over-ons" className={secondaryClass}>
+                    Meer over Haruna
+                  </Link>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section className="bg-white py-16 lg:py-20">
+          <div className="max-w-[1140px] mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-10 items-stretch">
+              <div className="bg-nbg-lighter-green/60 rounded-2xl p-6 sm:p-8 lg:p-10 border border-nbg-light-gray/50 flex flex-col h-full">
+                <h2 className="text-nbg-blue text-2xl lg:text-3xl font-bold m-0 mb-4">Online hypotheekadvies in heel Nederland</h2>
+                <p className="text-nbg-blue/85 text-[17px] leading-relaxed m-0 mb-3">
+                  Een hypotheekadviseur hoeft niet bij u in de buurt gevestigd te zijn om u persoonlijk te kunnen begeleiden.
+                </p>
+                <p className="text-nbg-blue/85 text-[17px] leading-relaxed m-0 mb-3">
+                  Via videobellen ontvangt u bij Haruna deskundig hypotheekadvies, kunt u uw vragen bespreken en samen met uw
+                  adviseur uw mogelijkheden onderzoeken.
+                </p>
+                <p className="text-nbg-blue/85 text-[17px] leading-relaxed m-0">
+                  Onze dienstverlening is gericht op woningen in Nederland en de Nederlandse hypotheekmarkt.
+                </p>
+                <h3 className="text-nbg-blue text-lg font-bold m-0 mt-6">De voordelen van online hypotheekadvies</h3>
+                <BulletList items={ONLINE_BENEFITS} />
+                <div className="mt-auto pt-6">
+                  <LeadButton onderwerp="hypotheek" plek="hypotheken-online" className={primaryClass}>
+                    Neem vrijblijvend contact op
+                  </LeadButton>
+                </div>
+              </div>
+              <div className="bg-white rounded-2xl p-6 sm:p-8 lg:p-10 shadow-[0_4px_20px_rgba(0,0,0,0.08)] border border-nbg-light-gray/50 flex flex-col h-full">
+                <h2 className="text-nbg-blue text-2xl lg:text-3xl font-bold m-0 mb-4">Goed voorbereid op uw hypotheekaanvraag</h2>
+                <p className="text-nbg-blue/85 text-[17px] leading-relaxed m-0 mb-3">
+                  Met onze gratis hypotheekchecklist krijgt u inzicht in welke documenten u mogelijk nodig heeft voor uw
+                  hypotheekaanvraag.
+                </p>
+                <p className="text-nbg-blue/85 text-[17px] leading-relaxed m-0 mb-3">
+                  Een goede voorbereiding helpt u om het hypotheekgesprek gerichter te voeren en voorkomt onnodige vertraging
+                  tijdens de aanvraag.
+                </p>
+                <p className="text-nbg-blue/85 text-[17px] leading-relaxed m-0">
+                  Welke stukken u nodig heeft, hangt af van uw inkomen, woonsituatie en of u als ondernemer een hypotheek
+                  aanvraagt.
+                </p>
+                <h3 className="text-nbg-blue text-lg font-bold m-0 mt-6">Wat u mogelijk nodig heeft</h3>
+                <BulletList items={CHECKLIST_POINTS} />
+                <div className="mt-auto pt-6">
+                  <Link href="/hypotheek-checklist" className={secondaryClass}>
+                    Bekijk de gratis hypotheekchecklist
+                  </Link>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section className="bg-nbg-lighter-green py-16 lg:py-20">
+          <div className="max-w-[1140px] mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="max-w-3xl">
+              <h2 className="text-nbg-blue text-2xl lg:text-3xl font-bold m-0 mb-4">
+                Liever eerst zelf uw financiële situatie onderzoeken?
+              </h2>
+              <p className="text-nbg-blue/85 text-[17px] leading-relaxed m-0 mb-3">
+                Met de gratis situatiecheck van Haruna brengt u stap voor stap uw financiële situatie in kaart.
+              </p>
+              <p className="text-nbg-blue/85 text-[17px] leading-relaxed m-0 mb-3">
+                Na het invullen ontvangt u een PDF met indicaties en mogelijke vervolgstappen.
+              </p>
+              <p className="text-nbg-blue/85 text-[17px] leading-relaxed m-0 mb-3">
+                De situatiecheck is gratis en vrijblijvend en duurt ongeveer 20 minuten.
+              </p>
+              <p className="text-nbg-blue/85 text-[17px] leading-relaxed m-0 mb-6">
+                U hoeft de situatiecheck niet in te vullen om hypotheekadvies aan te vragen.
+              </p>
+              <Link href="/situatieschets" className={secondaryClass}>
+                Start de gratis situatiecheck
+              </Link>
+            </div>
+          </div>
+        </section>
+
+        <section className="bg-white py-16 lg:py-20">
+          <div className="max-w-[1140px] mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="max-w-3xl mb-10">
+              <h2 className="text-nbg-blue text-2xl lg:text-3xl font-bold m-0 mb-4">Alles wat u moet weten over hypotheken</h2>
+              <p className="text-nbg-blue/85 text-[17px] leading-relaxed m-0">
+                Ontdek onze praktische gidsen over hypotheken, woningfinanciering en financiële planning.
+              </p>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {GUIDES.map((guide) => (
+                <article
+                  key={guide.href}
+                  className="rounded-2xl bg-white p-6 border border-nbg-light-gray/50 shadow-[0_4px_20px_rgba(0,0,0,0.06)] flex flex-col h-full"
+                >
+                  <h3 className="text-nbg-blue text-lg font-bold m-0 mb-3">
+                    <Link href={guide.href} className="hover:text-nbg-green">
+                      {guide.title}
+                    </Link>
+                  </h3>
+                  <p className="text-nbg-blue/80 text-[16px] leading-relaxed m-0 flex-1">{guide.text}</p>
+                  <Link href={guide.href} className="mt-4 text-nbg-green font-semibold text-[15px] hover:underline">
+                    {guide.cta}
+                  </Link>
+                </article>
+              ))}
+            </div>
+            <div className="mt-8">
+              <Link href="/nieuws" className={secondaryClass}>
+                Bekijk alle financiële artikelen
+              </Link>
+            </div>
+          </div>
+        </section>
+
+        <section className="bg-nbg-lighter-green py-12 lg:py-16" aria-labelledby="faq-heading">
+          <div className="max-w-[800px] mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 id="faq-heading" className="text-nbg-blue text-2xl font-bold mb-6">
+              Veelgestelde vragen over hypotheekadvies
+            </h2>
+            <div className="border-t border-nbg-light-gray">
+              {FAQS.map((item) => (
+                <details key={item.question} className="group border-b border-nbg-light-gray">
+                  <summary className="flex items-center justify-between gap-4 cursor-pointer list-none py-4 text-nbg-blue font-semibold text-[17px] [&::-webkit-details-marker]:hidden">
+                    <span>{item.question}</span>
+                    <span className="text-nbg-green text-xl leading-none group-open:rotate-45 transition-transform" aria-hidden>
+                      +
+                    </span>
+                  </summary>
+                  <div className="pb-4 text-nbg-blue/85 text-[17px] leading-relaxed">
+                    <p className="m-0">{item.answer}</p>
+                    {item.links?.length ? (
+                      <ul className="mt-3 mb-0 pl-0 list-none space-y-1">
+                        {item.links.map((link) => (
+                          <li key={link.href}>
+                            {link.external ? (
+                              <a href={link.href} target="_blank" rel="noopener noreferrer" className={textLinkClass}>
+                                {link.label} →
+                              </a>
+                            ) : (
+                              <Link href={link.href} className={textLinkClass}>
+                                {link.label} →
+                              </Link>
+                            )}
+                          </li>
+                        ))}
+                      </ul>
+                    ) : null}
+                  </div>
+                </details>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section className="bg-nbg-green text-white py-12 lg:py-14">
+          <div className="max-w-[1140px] mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 className="text-white text-2xl lg:text-3xl font-bold m-0 mb-4">Ontdek uw persoonlijke hypotheekmogelijkheden</h2>
+            <p className="text-white/90 text-[17px] leading-relaxed m-0 mb-3">
+              Wilt u een woning kopen, verhuizen, uw hypotheek oversluiten of weten hoeveel u kunt lenen?
+            </p>
+            <p className="text-white/90 text-[17px] leading-relaxed m-0 mb-6">
+              Bespreek uw mogelijkheden met Harm Jan Schouwstra. Samen kijken wij welke vervolgstappen aansluiten bij uw
+              persoonlijke situatie.
+            </p>
+            <div className="flex flex-wrap gap-4 mb-6">
+              <LeadButton
+                onderwerp="hypotheek"
+                plek="hypotheken-slot"
+                className="inline-flex items-center justify-center gap-2 rounded-lg bg-white text-nbg-green font-semibold text-[15px] px-6 py-3 hover:bg-white/95 transition-colors"
+              >
+                Vraag vrijblijvend hypotheekadvies aan
+              </LeadButton>
+              <a
+                href="tel:0786849331"
+                className="inline-flex items-center justify-center gap-2 rounded-lg border-2 border-white text-white font-semibold text-[15px] px-6 py-3 hover:bg-white hover:text-nbg-green transition-colors"
+              >
+                Bel 078 684 93 31
+              </a>
+            </div>
+            <p className="m-0 mb-2">
+              <a href="mailto:contact@haruna.nl" className="text-white font-medium hover:underline">
+                contact@haruna.nl
+              </a>
+            </p>
+            <p className="text-white/85 text-[15px] m-0">Persoonlijk · Deskundig · Vertrouwelijk</p>
+            <p className="text-white/85 text-[15px] m-0 mt-1">Online hypotheekadvies in heel Nederland.</p>
+          </div>
+        </section>
+
+        <section className="bg-white py-16 lg:py-20">
+          <div className="max-w-[1140px] mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="max-w-5xl mx-auto rounded-2xl bg-nbg-lighter-green/60 border border-nbg-light-gray/50 p-6 sm:p-8 lg:p-10">
+              <h2 className="text-nbg-blue text-2xl lg:text-3xl font-bold m-0 mb-4">Vraag een vrijblijvend hypotheekgesprek aan</h2>
+              <p className="text-nbg-blue/85 text-[17px] leading-relaxed m-0 mb-6">
+                Laat uw gegevens achter. Wij nemen contact met u op om uw hypotheekvragen te bespreken.
+              </p>
+              <LeadButton onderwerp="hypotheek" plek="hypotheken-formulier" className={primaryClass}>
+                Neem vrijblijvend contact met mij op
+              </LeadButton>
+              <p className="text-nbg-blue/70 text-sm m-0 mt-4">Uw gegevens worden vertrouwelijk behandeld.</p>
+              <p className="text-nbg-blue/70 text-sm m-0 mt-1">Het eerste kennismakingsgesprek is gratis en vrijblijvend.</p>
             </div>
           </div>
         </section>

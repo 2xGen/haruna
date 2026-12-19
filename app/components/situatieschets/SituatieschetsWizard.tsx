@@ -9,6 +9,7 @@ import { submitSituatieschetsAdviseur } from "@/app/situatieschets/actions";
 import { HARUNA_LOGO_URL } from "@/lib/situatieschets/branding";
 import { createEmptySituatieschetsState, type SituatieschetsFormState } from "@/lib/situatieschets/types";
 import { validateAdviseurContact, validateWizardStep } from "@/lib/situatieschets/wizard-validation";
+import { trackHarunaEvent } from "@/app/lib/track-event";
 
 const inputClass =
   "w-full rounded-lg border border-nbg-light-gray px-4 py-3 text-nbg-blue placeholder:text-nbg-blue/50 focus:border-nbg-green focus:ring-2 focus:ring-nbg-green/20 outline-none transition-colors";
@@ -135,6 +136,7 @@ export default function SituatieschetsWizard() {
   useEffect(() => {
     if (adviseurState.success && !downloadedAfterMail.current) {
       downloadedAfterMail.current = true;
+      trackHarunaEvent("situatiecheck_completed", { methode: "adviseur" });
       void (async () => {
         try {
           await downloadSituatieschetsPdf(data, logoDataUrl);
@@ -873,6 +875,7 @@ export default function SituatieschetsWizard() {
                 try {
                   await downloadSituatieschetsPdf(data, logoDataUrl);
                   setPdfOnlyDone(true);
+                  trackHarunaEvent("situatiecheck_completed", { methode: "pdf" });
                 } catch (err) {
                   console.error("[situatieschets] PDF download", err);
                   setStepError(

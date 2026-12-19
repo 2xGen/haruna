@@ -6,6 +6,7 @@ export const metadata = {
   title: "Cookiebeleid | Haruna Hypotheek- en pensioenadvies",
   description:
     "Uitleg over het gebruik van cookies op haruna.nl. Noodzakelijke en optionele cookies, uw keuze en hoe u voorkeuren kunt wijzigen.",
+  alternates: { canonical: "https://haruna.nl/cookiebeleid" },
 };
 
 export default function CookiebeleidPage() {

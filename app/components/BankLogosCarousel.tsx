@@ -17,7 +17,7 @@ export default function BankLogosCarousel() {
   const items = [...BANKS, ...BANKS]; // duplicate for seamless loop
 
   return (
-    <section className="bg-white py-14 lg:py-16 border-t border-nbg-light-gray" aria-label="Banken waarmee wij samenwerken">
+    <section className="bg-white pt-14 pb-4 lg:pt-16 lg:pb-5 border-t border-nbg-light-gray" aria-label="Banken waarmee wij samenwerken">
       <div className="max-w-[1140px] mx-auto px-4 sm:px-6 lg:px-8 mb-10">
         <h2 className="text-center text-base font-semibold tracking-wide text-nbg-blue/90 m-0">
           Wij vergelijken hypotheken van vrijwel alle geldverstrekkers in Nederland.

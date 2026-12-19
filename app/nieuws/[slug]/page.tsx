@@ -6,6 +6,10 @@ import Footer from "../../components/Footer";
 import ArticleAuthorDisclaimer from "../../components/ArticleAuthorDisclaimer";
 import ArticleCard from "../ArticleCard";
 import ArticleFaqAccordion from "../ArticleFaqAccordion";
+import HuisKopen56Article from "../HuisKopen56Article";
+import AnnuitairLineairArticle from "../AnnuitairLineairArticle";
+import SamenwonenArticle from "../SamenwonenArticle";
+import { ArticleLeadPair } from "../../components/lead/LeadForm";
 import {
   type Article,
   type Pillar,
@@ -15,72 +19,6 @@ import {
   ARCHIVE_PER_PAGE,
   ARTICLES,
 } from "../articles-data";
-
-const SAMENWONEN_FAQS = [
-  {
-    question: "Moet u getrouwd zijn om samen een huis te kopen?",
-    answer:
-      "Nee. Samenwonende stellen kunnen samen een woning kopen en een gezamenlijke hypotheek aanvragen. Het is wel belangrijk om de eigendomsverhouding bij de notaris vast te leggen en duidelijke afspraken te maken over wat er gebeurt bij overlijden of uit elkaar gaan.",
-  },
-  {
-    question: "Is een samenlevingscontract verplicht?",
-    answer:
-      "Nee — maar zonder contract heeft u geen juridisch vastgelegde afspraken. Veel banken en pensioenfondsen vragen om een notarieel samenlevingscontract bij een hypotheekaanvraag of aanmelding als nabestaande. Kosten liggen tussen de €320 en €1.075 afhankelijk van de notaris en uw wensen.",
-  },
-  {
-    question: "Erft uw partner automatisch als u samenwoont?",
-    answer:
-      "Nee. Zonder testament gaat uw nalatenschap naar wettelijke erfgenamen zoals ouders of broers en zussen. Met een samenlevingscontract kunt u na zes maanden wel als partners voor de erfbelasting worden aangemerkt — maar voor persoonlijke bezittingen heeft u ook een testament nodig.",
-  },
-  {
-    question: "Hebben samenwonende partners recht op elkaars pensioen?",
-    answer:
-      "Niet automatisch. U moet uw partner in veel gevallen officieel aanmelden bij uw pensioenfonds of verzekeraar. Sommige regelingen vereisen een notarieel samenlevingscontract voor erkenning als nabestaande.",
-  },
-  {
-    question: "Wanneer bent u fiscaal partner als u samenwoont?",
-    answer:
-      "U kunt fiscaal partner zijn als u samen een woning bezit, een notarieel samenlevingscontract heeft of samen een kind heeft. De exacte voorwaarden zijn terug te vinden via belastingdienst.nl. Als fiscaal partner kunt u aftrekposten verdelen in de belastingaangifte.",
-  },
-  {
-    question: "Wat gebeurt er met de hypotheek als u uit elkaar gaat?",
-    answer:
-      "Beiden zijn hoofdelijk aansprakelijk voor de volledige hypotheekschuld. Bij uit elkaar gaan moet worden besloten wie de woning overneemt en of diegene de hypotheek alleen kan dragen. Maak dit van tevoren helder in een samenlevingscontract om discussies te voorkomen.",
-  },
-];
-
-const ANNUITAIR_LINEAIR_FAQS = [
-  {
-    question: "Wat is het verschil tussen annuïtair en lineair aflossen?",
-    answer:
-      "Bij een annuïteitenhypotheek betaalt u een vast bruto maandbedrag dat bestaat uit rente en aflossing — de verhouding verandert maar het totale bedrag blijft gelijk. Bij een lineaire hypotheek lost u elke maand een vast bedrag af waardoor de maandlasten elke maand dalen.",
-  },
-  {
-    question: "Welke hypotheekvorm heeft lagere maandlasten?",
-    answer:
-      "De annuïteitenhypotheek heeft lagere maandlasten aan het begin van de looptijd. De lineaire hypotheek start hoger maar daalt gedurende de looptijd — op enig moment worden de maandlasten van een lineaire hypotheek lager dan die van een annuïteitenhypotheek.",
-  },
-  {
-    question: "Welke hypotheek is goedkoper over de hele looptijd?",
-    answer:
-      "Bij een lineaire hypotheek betaalt u over de totale looptijd minder rente omdat u sneller aflost. Of dit in uw situatie ook netto voordeliger is hangt mede af van inflatie en uw belastingsituatie. Laat dit berekenen door een adviseur voor uw specifieke situatie.",
-  },
-  {
-    question: "Kan ik later van hypotheekvorm veranderen?",
-    answer:
-      "In principe wel — maar dit heeft fiscale en administratieve gevolgen en is niet altijd mogelijk zonder oversluiting. Bespreek dit met een hypotheekadviseur voordat u een beslissing neemt.",
-  },
-  {
-    question: "Is een annuïteitenhypotheek geschikt voor starters?",
-    answer:
-      "Ja — de lagere maandlasten aan het begin maken de annuïteitenhypotheek populair bij starters die nog aan het begin van hun carrière staan en verwachten dat hun inkomen de komende jaren stijgt. De hogere beginlasten van een lineaire hypotheek zijn voor veel starters niet haalbaar.",
-  },
-  {
-    question: "Krijg ik hypotheekrenteaftrek bij beide vormen?",
-    answer:
-      "Ja — zowel de annuïteitenhypotheek als de lineaire hypotheek geven recht op hypotheekrenteaftrek voor nieuwe hypotheken, mits u de lening in maximaal 30 jaar volledig aflost.",
-  },
-];
 
 const AFLOSSINGSVRIJE_HYPOTHEEK_2026_FAQS = [
   {
@@ -140,39 +78,6 @@ const ZAKELIJKE_VERZEKERINGEN_FAQS = [
     question: "Hoe bepaal ik welke verzekeringen mijn onderneming nodig heeft?",
     answer:
       "Begin met het in kaart brengen van uw risico's — wat zijn de grootste bedreigingen voor uw inkomen en bedrijf? Een adviseur kan helpen om uw situatie te analyseren en de meest relevante verzekeringen te identificeren. Bij Haruna kijken we graag met u mee.",
-  },
-];
-
-const HUIS_KOPEN_56_FAQS = [
-  {
-    question: "Kan ik als 56-plusser nog een hypotheek krijgen?",
-    answer:
-      "Ja — maar de voorwaarden veranderen. Vanaf uw 57e gaan hypotheekaanbieders rekenen met uw pensioeninkomen, dat lager uitvalt dan uw gebruikelijke inkomen. Daardoor kan uw maximale hypotheek lager zijn. Via NHG-seniorenregeling, overwaarde of maatwerk zijn er vaak toch mogelijkheden.",
-  },
-  {
-    question: "Wat is de 57-regel bij hypotheken?",
-    answer:
-      "Vanaf uw 57e — tien jaar vóór de AOW-gerechtigde leeftijd — gaan geldverstrekkers rekenen met uw toekomstige pensioeninkomen naast uw huidige inkomen. Dit kan de maximale hypotheek aanzienlijk verlagen. Vóór uw 57e telt alleen uw huidige inkomen.",
-  },
-  {
-    question: "Wordt mijn pensioeninkomen meegenomen bij een hypotheekaanvraag?",
-    answer:
-      "Ja — vanaf uw 57e. Geldverstrekkers kijken naar uw AOW, aanvullend pensioen en in sommige gevallen lijfrente-uitkeringen of vermogensinkomsten. Inkomen uit doorwerken na pensionering telt bij de meeste geldverstrekkers niet mee.",
-  },
-  {
-    question: "Kan ik mijn overwaarde gebruiken zonder te verhuizen?",
-    answer:
-      "Dat kan in sommige gevallen via een hypotheekverhoging of een opeethypotheek. Of dit mogelijk is hangt af van uw inkomen, de waarde van uw woning en de voorwaarden van uw geldverstrekker. Een opeethypotheek vergroot uw hypotheekschuld — bespreek de gevolgen voor uw erfenis en toeslagen met een adviseur.",
-  },
-  {
-    question: "Is verhuizen op latere leeftijd nog mogelijk met een hypotheek?",
-    answer:
-      "Ja — en de NHG-seniorenregeling maakt dit voor veel 57-plussers mogelijk. Als uw nieuwe woonlasten gelijk zijn aan of lager zijn dan uw huidige woonlasten, mag de geldverstrekker toetsen op werkelijke lasten. Dit geeft vaak meer leenruimte dan de standaard pensioentoets.",
-  },
-  {
-    question: "Is het verstandig om nu actie te ondernemen als ik 56 ben?",
-    answer:
-      "Als u verhuisplannen heeft of uw hypotheek wilt aanpassen, is het verstandig om dit vóór uw 57e te bespreken met een adviseur. Vóór die leeftijd telt alleen uw huidige inkomen — wat de mogelijkheden groter maakt. Wacht u tot na uw 57e dan veranderen de toetsingsregels.",
   },
 ];
 
@@ -534,6 +439,19 @@ export async function generateMetadata({
 }: {
   params: Promise<{ slug: string }>;
 }) {
+  const metadata = await buildNieuwsMetadata({ params });
+  const { slug } = await params;
+  return {
+    ...metadata,
+    alternates: metadata.alternates ?? { canonical: `https://haruna.nl/nieuws/${slug}` },
+  };
+}
+
+async function buildNieuwsMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
   const { slug } = await params;
   if (isValidPillar(slug)) {
     const config = PILLAR_CONFIG[slug as Pillar];
@@ -543,30 +461,52 @@ export async function generateMetadata({
     };
   }
   if (slug === "samenwonen-wat-moet-u-regelen") {
-    const article = ARTICLES.find((a) => a.slug === slug);
     return {
-      title: `${article?.title ?? "Samenwonen: wat moet u regelen?"} | Haruna Hypotheek- en pensioenadvies`,
+      title: { absolute: "Samenwonen in 2027: Checklist, Hypotheek & Samenlevingscontract" },
       description:
-        article?.description ??
-        "Gaat u samenwonen of woont u al samen? Lees wat u financieel en juridisch moet regelen rond hypotheek, vermogen en elkaar.",
+        "Gaat u samenwonen in 2027? Bekijk de checklist en ontdek wat u moet regelen voor uw hypotheek, samenlevingscontract, verzekeringen, pensioen en belasting.",
+      alternates: { canonical: "https://haruna.nl/nieuws/samenwonen-wat-moet-u-regelen" },
+      openGraph: {
+        title: "Samenwonen in 2027: Checklist, Hypotheek & Samenlevingscontract",
+        description:
+          "Gaat u samenwonen in 2027? Bekijk de checklist en ontdek wat u moet regelen voor uw hypotheek, samenlevingscontract, verzekeringen, pensioen en belasting.",
+        url: "https://haruna.nl/nieuws/samenwonen-wat-moet-u-regelen",
+        type: "article",
+        locale: "nl_NL",
+      },
     };
   }
   if (slug === "huis-kopen-56-plusser") {
-    const article = ARTICLES.find((a) => a.slug === slug);
     return {
-      title: `${article?.title ?? "Een huis kopen als 56-plusser"} | Haruna Hypotheek- en pensioenadvies`,
+      title: { absolute: "Hypotheek vanaf 57 jaar in 2027 | NHG & Seniorenregeling" },
       description:
-        article?.description ??
-        "Hypotheekmogelijkheden voor 56-plussers. Lees over pensioeninkomen, overwaarde en verhuizen op latere leeftijd.",
+        "Bijna 57 jaar of met pensioen? Ontdek uw hypotheekmogelijkheden in 2027, de 57-regel, NHG-seniorenregeling, overwaarde en lenen met AOW en pensioen.",
+      alternates: { canonical: "https://haruna.nl/nieuws/huis-kopen-56-plusser" },
+      robots: { index: true, follow: true },
+      openGraph: {
+        title: "Hypotheek vanaf 57 jaar in 2027 | NHG & Seniorenregeling",
+        description:
+          "Bijna 57 jaar of met pensioen? Ontdek uw hypotheekmogelijkheden in 2027, de 57-regel, NHG-seniorenregeling, overwaarde en lenen met AOW en pensioen.",
+        url: "https://haruna.nl/nieuws/huis-kopen-56-plusser",
+        type: "article",
+        locale: "nl_NL",
+      },
     };
   }
   if (slug === "annuitair-vs-lineair-aflossen") {
-    const article = ARTICLES.find((a) => a.slug === slug);
     return {
-      title: `${article?.title ?? "Annuïtair vs. lineair aflossen"} | Haruna Hypotheek- en pensioenadvies`,
+      title: { absolute: "Annuïtair of lineair aflossen 2027: Verschil & Berekenen" },
       description:
-        article?.description ??
-        "Het verschil tussen annuïtair en lineair aflossen. Welke hypotheekvorm past bij uw situatie? Voor- en nadelen op een rij.",
+        "Annuïteitenhypotheek of lineaire hypotheek in 2027? Vergelijk maandlasten, totale rente, voor- en nadelen en bereken welke hypotheekvorm bij u past.",
+      alternates: { canonical: "https://haruna.nl/nieuws/annuitair-vs-lineair-aflossen" },
+      openGraph: {
+        title: "Annuïtair of lineair aflossen 2027: Verschil & Berekenen",
+        description:
+          "Annuïteitenhypotheek of lineaire hypotheek in 2027? Vergelijk maandlasten, totale rente, voor- en nadelen en bereken welke hypotheekvorm bij u past.",
+        url: "https://haruna.nl/nieuws/annuitair-vs-lineair-aflossen",
+        type: "article",
+        locale: "nl_NL",
+      },
     };
   }
   if (slug === "aflossingsvrije-hypotheek-nieuwe-regels-2026") {
@@ -755,972 +695,19 @@ export default async function NieuwsSlugPage({
   // Article page: /nieuws/<article-slug>
   if (slug === "samenwonen-wat-moet-u-regelen") {
     const article = ARTICLES.find((a) => a.slug === slug);
-
-    const listItem = (children: ReactNode) => (
-      <li className="flex items-start gap-3">
-        <span className="w-1.5 h-1.5 rounded-full bg-nbg-green shrink-0 mt-2" aria-hidden />
-        <span className="text-nbg-blue/85 text-[17px] leading-relaxed">{children}</span>
-      </li>
-    );
-
-    const samenwonenFaqSchema = {
-      "@context": "https://schema.org",
-      "@type": "FAQPage",
-      mainEntity: SAMENWONEN_FAQS.map((item) => ({
-        "@type": "Question",
-        name: item.question,
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: item.answer,
-        },
-      })),
-    };
-
-    return (
-      <>
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(samenwonenFaqSchema) }}
-        />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(getArticleSchema(article, slug)) }}
-        />
-        <Header />
-        <main className="pb-24 md:pb-20">
-          {/* Hero */}
-          <section className="bg-nbg-lighter-green pt-10 lg:pt-14 pb-8 lg:pb-10 border-b border-nbg-light-gray/40">
-            <div className="max-w-[720px] mx-auto px-4 sm:px-6 lg:px-8">
-              <nav className="text-[15px] text-nbg-blue/70 mb-4" aria-label="Breadcrumb">
-                <Link href="/nieuws" className="hover:text-nbg-green">Nieuws</Link>
-                <span className="mx-2">/</span>
-                <span className="text-nbg-blue font-medium">Samenwonen: wat moet u regelen?</span>
-              </nav>
-              <p className="text-nbg-primary font-semibold text-sm uppercase tracking-wider mb-2">Hypotheken</p>
-              <h1 className="text-nbg-blue text-3xl sm:text-4xl lg:text-[2.25rem] font-bold tracking-tight leading-tight mb-3">
-                Samenwonen: wat moet u regelen?
-              </h1>
-              <div className="flex flex-wrap items-center gap-3 text-[15px] text-nbg-blue/70">
-                {article?.date && <time>{article.date}</time>}
-                <span className="w-1.5 h-1.5 rounded-full bg-nbg-light-gray" aria-hidden />
-                <span>Samenwonen & hypotheek</span>
-              </div>
-            </div>
-          </section>
-
-          <article className="max-w-[720px] mx-auto px-4 sm:px-6 lg:px-8 py-10 lg:py-14">
-            <div className="mb-6 rounded-2xl bg-nbg-lighter-green/60 border border-nbg-light-gray/50 p-5 sm:p-6 shadow-[0_2px_12px_rgba(0,0,0,0.04)]">
-              <p className="text-nbg-blue text-[17px] leading-relaxed font-medium m-0">
-                Gaat u binnenkort samenwonen of woont u al samen? Dan is het verstandig om een aantal zaken goed te regelen. Samenwonen heeft gevolgen voor uw hypotheek, vermogen en uw rechten ten opzichte van elkaar — maar zonder afspraken op papier verandert er juridisch niets.
-              </p>
-            </div>
-
-            {article?.image && (
-              <div className="mb-10 rounded-2xl overflow-hidden bg-nbg-light-gray shadow-[0_4px_20px_rgba(0,0,0,0.06)] border border-nbg-light-gray/50">
-                <img
-                  src={article.image}
-                  alt="Samenwonend stel dat financiële zaken bespreekt"
-                  className="w-full h-full max-h-[380px] object-cover"
-                />
-              </div>
-            )}
-
-            <div className="space-y-6 text-nbg-blue/85 text-[17px] leading-relaxed">
-              <p>
-                Veel stellen denken dat samenwonen automatisch dezelfde rechten geeft als trouwen. In de praktijk is dat niet zo. Zonder afspraken blijft u en uw partner voor de wet twee afzonderlijke personen — met elk hun eigen bezittingen, schulden en erfrecht.
-              </p>
-              <p>
-                De vijf belangrijkste zaken om te regelen bij samenwonen:
-              </p>
-              <ul className="space-y-2 list-none p-0 m-0">
-                {listItem("Samenlevingscontract")}
-                {listItem("Eigendomsverhouding bij een gezamenlijke woning")}
-                {listItem("Testament")}
-                {listItem("Aanmelding bij pensioenuitvoerder")}
-                {listItem("Fiscaal partnerschap")}
-              </ul>
-            </div>
-
-            {/* Callout */}
-            <div className="mt-8 rounded-xl border-l-4 border-nbg-primary bg-nbg-lighter-green/50 py-4 px-5">
-              <p className="text-nbg-blue text-[17px] font-medium m-0">
-                Zonder afspraken op papier verandert er juridisch niets: u en uw partner blijven voor de wet twee afzonderlijke personen.
-              </p>
-            </div>
-
-            <p className="mt-6 text-nbg-blue/85 text-[17px] leading-relaxed">
-              Hieronder leest u wat elk punt inhoudt. De informatie is gebaseerd op de regelgeving zoals die geldt in maart 2026. Wet- en regelgeving kan veranderen; laat u daarom goed en actueel informeren door een adviseur of notaris. Bij Haruna kijken we graag met u mee naar uw situatie.
-            </p>
-
-            {/* In het kort – key points card */}
-            <div className="mt-10 rounded-2xl bg-white border border-nbg-light-gray/60 shadow-[0_4px_20px_rgba(0,0,0,0.06)] p-6 sm:p-7">
-              <h3 className="text-nbg-blue font-bold text-lg m-0 mb-4">Wat komt in dit artikel?</h3>
-              <ul className="space-y-2.5 list-none p-0 m-0 text-nbg-blue/85 text-[15px]">
-                <li className="flex items-start gap-2">
-                  <span className="w-1.5 h-1.5 rounded-full bg-nbg-green shrink-0 mt-1.5" aria-hidden />
-                  Samenlevingscontract
-                </li>
-                <li className="flex items-start gap-2">
-                  <span className="w-1.5 h-1.5 rounded-full bg-nbg-green shrink-0 mt-1.5" aria-hidden />
-                  Eigendomsverhouding bij een gezamenlijke woning
-                </li>
-                <li className="flex items-start gap-2">
-                  <span className="w-1.5 h-1.5 rounded-full bg-nbg-green shrink-0 mt-1.5" aria-hidden />
-                  Testament
-                </li>
-                <li className="flex items-start gap-2">
-                  <span className="w-1.5 h-1.5 rounded-full bg-nbg-green shrink-0 mt-1.5" aria-hidden />
-                  Aanmelding bij pensioenuitvoerder
-                </li>
-                <li className="flex items-start gap-2">
-                  <span className="w-1.5 h-1.5 rounded-full bg-nbg-green shrink-0 mt-1.5" aria-hidden />
-                  Fiscaal partnerschap
-                </li>
-              </ul>
-            </div>
-
-            {/* Section block – card */}
-            <section className="mt-8 rounded-2xl bg-nbg-lighter-green/40 border border-nbg-light-gray/50 p-6 sm:p-8 shadow-[0_2px_12px_rgba(0,0,0,0.04)]">
-              <h2 className="text-nbg-blue text-xl lg:text-2xl font-bold mb-4">1. Samenlevingscontract</h2>
-              <p className="text-nbg-blue/85 text-[17px] leading-relaxed mb-4">
-                Een samenlevingscontract is een notariële overeenkomst waarin u afspraken vastlegt over uw samenwonen. U bent niet verplicht om een samenlevingscontract te hebben — maar zonder contract heeft u geen juridisch vastgelegde afspraken over bijvoorbeeld de verdeling van bezittingen of wat er gebeurt bij overlijden.
-              </p>
-              <p className="text-nbg-blue/85 text-[17px] leading-relaxed mb-4">
-                Wat legt u vast in een samenlevingscontract:
-              </p>
-              <ul className="space-y-2 list-none p-0 m-0 mb-4">
-                {listItem("Hoe u de kosten van het huishouden verdeelt")}
-                {listItem("Wie eigenaar is van welke bezittingen")}
-                {listItem("Wat er gebeurt met de woning als u of uw partner overlijdt (verblijvingsbeding)")}
-                {listItem("Hoe spaargeld of investeringen worden verdeeld bij beëindiging van de relatie")}
-                {listItem("Hoeveel ieder heeft ingebracht bij aankoop van een gezamenlijke woning")}
-              </ul>
-              <p className="text-nbg-blue/85 text-[17px] leading-relaxed mb-4">
-                Soms vraagt een bank of een pensioenfonds om een notarieel samenlevingscontract — bijvoorbeeld als u samen een hypotheek wilt of als u de ander als partner wil aanmelden voor uw ouderdomspensioen.
-              </p>
-              <p className="text-nbg-blue/85 text-[17px] leading-relaxed m-0">
-                Wat kost een samenlevingscontract? Een samenlevingscontract kost tussen de €449 en €1.075. Een op maat gemaakt samenlevingscontract via een traditioneel notariskantoor begint gemiddeld rond de €700 inclusief btw. Notaris.nl Online notarisdiensten zijn goedkoper. De kosten lopen uiteen van €320 tot meer dan €1.000 afhankelijk van de notaris, uw wensen en de complexiteit. Vergelijk notarissen op prijs — tarieven verschillen aanzienlijk per kantoor en regio.
-              </p>
-            </section>
-
-            <section className="mt-8 rounded-2xl bg-white border border-nbg-light-gray/50 p-6 sm:p-8 shadow-[0_4px_20px_rgba(0,0,0,0.06)]">
-              <h2 className="text-nbg-blue text-xl lg:text-2xl font-bold mb-4">2. Hypotheek bij samenwonen</h2>
-              <p className="text-nbg-blue/85 text-[17px] leading-relaxed mb-4">
-                U hoeft niet getrouwd te zijn om samen een huis te kopen. Samenwonende stellen kopen regelmatig samen een woning. Er zijn wel een aantal zaken die u goed moet regelen.
-              </p>
-              <ul className="space-y-2 list-none p-0 m-0 mb-4">
-                {listItem("Beide inkomens: bij een gezamenlijke hypotheekaanvraag kunnen beide inkomens worden meegeteld voor de maximale hypotheek. Dit vergroot vaak de leencapaciteit.")}
-                {listItem("Hoofdelijke aansprakelijkheid: beide partners zijn hoofdelijk aansprakelijk voor de gehele hypotheekschuld. Dat betekent dat de bank elk van u beiden kan aanspreken voor het volledige bedrag — ook als u uit elkaar gaat.")}
-                {listItem("Eigendomsverhouding: de eigendomsverhouding (wie welk percentage van de woning bezit) legt u vast bij de notaris in de akte van levering.")}
-              </ul>
-              <p className="text-nbg-blue/85 text-[17px] leading-relaxed mb-4">
-                Bij overlijden: zonder testament en samenlevingscontract erft uw partner niet automatisch uw aandeel in de woning. Met een verblijvingsbeding in uw samenlevingscontract regelt u dat de andere partner in de woning mag blijven wonen.
-              </p>
-              <p className="text-nbg-blue/85 text-[17px] leading-relaxed mb-4">
-                Overlijdensrisicoverzekering: bij een gezamenlijke hypotheek is het verstandig om na te denken over een overlijdensrisicoverzekering. Als één van u beiden overlijdt, kan de ander de hypotheeklasten mogelijk niet alleen dragen. Bij Haruna bespreken we graag met u of en hoe dit passend kan zijn voor uw situatie.
-              </p>
-              <p className="text-nbg-blue/85 text-[17px] leading-relaxed m-0">
-                Bij uit elkaar gaan: stel vooraf vast wat er gebeurt als u uit elkaar gaat. Wie neemt de woning over? Kan diegene de hypotheek alleen dragen? Moet de ander worden uitgekocht? Dit vastleggen in een samenlevingscontract voorkomt veel discussies achteraf.
-              </p>
-            </section>
-
-            <section className="mt-8 rounded-2xl bg-nbg-lighter-green/40 border border-nbg-light-gray/50 p-6 sm:p-8 shadow-[0_2px_12px_rgba(0,0,0,0.04)]">
-              <h2 className="text-nbg-blue text-xl lg:text-2xl font-bold mb-4">3. Erfenis en testament</h2>
-              <p className="text-nbg-blue/85 text-[17px] leading-relaxed mb-4">
-                Als u samenwoont zonder huwelijk of geregistreerd partnerschap, erft uw partner niet automatisch van u. Zonder testament gaat een nalatenschap naar wettelijke erfgenamen — doorgaans ouders, broers of zussen.
-              </p>
-              <p className="text-nbg-blue/85 text-[17px] leading-relaxed mb-4">
-                Met een samenlevingscontract regelt u dat u na zes maanden automatisch als partners voor de erfbelasting wordt aangemerkt door de fiscus. Als partners voor de erfbelasting kunt u gebruikmaken van de fiscale partnervrijstelling van ruim €795.000. Zonder dit bent u slechts vrijgesteld tot iets meer dan €2.658 en betaalt u tot 40% erfbelasting in plaats van maximaal 20%.
-              </p>
-              <p className="text-nbg-blue/85 text-[17px] leading-relaxed m-0">
-                Een samenlevingscontract regelt echter niet alles rond erfenis. Voor persoonlijke bezittingen heeft u ook een testament nodig. Een notaris kan u adviseren over de combinatie van samenlevingscontract en testament.
-              </p>
-            </section>
-
-            <section className="mt-8 rounded-2xl bg-white border border-nbg-light-gray/50 p-6 sm:p-8 shadow-[0_4px_20px_rgba(0,0,0,0.06)]">
-              <h2 className="text-nbg-blue text-xl lg:text-2xl font-bold mb-4">4. Pensioen en nabestaandenpensioen</h2>
-              <p className="text-nbg-blue/85 text-[17px] leading-relaxed mb-4">
-                Als u samenwoont, heeft uw partner niet automatisch recht op uw nabestaandenpensioen. In veel pensioenregelingen moet u uw partner eerst officieel aanmelden bij de pensioenuitvoerder. Soms vraagt een pensioenfonds om een notarieel samenlevingscontract voordat het uw partner erkent als nabestaande.
-              </p>
-              <p className="text-nbg-blue/85 text-[17px] leading-relaxed mb-4">
-                Controleer bij uw pensioenfonds of verzekeraar:
-              </p>
-              <ul className="space-y-2 list-none p-0 m-0 mb-4">
-                {listItem("Of er nabestaandenpensioen is en wat de voorwaarden zijn")}
-                {listItem("Of uw partner aangemeld moet worden en hoe")}
-                {listItem("Of een samenlevingscontract verplicht is voor erkenning als partner")}
-              </ul>
-            </section>
-
-            <section className="mt-8 rounded-2xl bg-nbg-lighter-green/40 border border-nbg-light-gray/50 p-6 sm:p-8 shadow-[0_2px_12px_rgba(0,0,0,0.04)]">
-              <h2 className="text-nbg-blue text-xl lg:text-2xl font-bold mb-4">5. Fiscaal partnerschap</h2>
-              <p className="text-nbg-blue/85 text-[17px] leading-relaxed mb-4">
-                Wanneer u niets vastlegt, bent u niet automatisch fiscaal partner. Daardoor kunt u bepaalde fiscale voordelen niet benutten — zoals het verdelen van aftrekposten in de belastingaangifte of het optimaal benutten van de hypotheekrenteaftrek.
-              </p>
-              <p className="text-nbg-blue/85 text-[17px] leading-relaxed mb-4">
-                U kunt in aanmerking komen voor fiscaal partnerschap als u:
-              </p>
-              <ul className="space-y-2 list-none p-0 m-0 mb-4">
-                {listItem("Samen een woning bezit")}
-                {listItem("Een notarieel samenlevingscontract heeft")}
-                {listItem("Samen een kind heeft of een kind van de ander heeft erkend")}
-              </ul>
-              <p className="text-nbg-blue/85 text-[17px] leading-relaxed m-0">
-                De exacte voorwaarden worden bepaald door de Belastingdienst. Controleer via belastingdienst.nl of u als fiscaal partner kwalificeert.
-              </p>
-            </section>
-
-            <section className="mt-8 rounded-2xl bg-white border border-nbg-light-gray/50 p-6 sm:p-8 shadow-[0_4px_20px_rgba(0,0,0,0.06)]">
-              <h2 className="text-nbg-blue text-xl lg:text-2xl font-bold mb-4">Trouwen of geregistreerd partnerschap</h2>
-              <p className="text-nbg-blue/85 text-[17px] leading-relaxed mb-4">
-                Naast samenwonen met een samenlevingscontract kunt u ook kiezen voor een huwelijk of geregistreerd partnerschap. Sinds 2018 geldt standaard beperkte gemeenschap van goederen — alleen het vermogen dat tijdens het huwelijk wordt opgebouwd is gezamenlijk. Vermogen dat u al had vóór het huwelijk blijft van uzelf, tenzij u andere afspraken maakt in huwelijkse voorwaarden.
-              </p>
-              <p className="text-nbg-blue/85 text-[17px] leading-relaxed mb-4">
-                Een geregistreerd partnerschap heeft in grote lijnen dezelfde juridische gevolgen als trouwen maar is gemakkelijker te beëindigen zonder tussenkomst van de rechter.
-              </p>
-              <p className="text-nbg-blue/85 text-[17px] leading-relaxed m-0">
-                Welke vorm het beste past, hangt af van uw persoonlijke situatie. Een notaris kan de verschillen voor u helder in kaart brengen.
-              </p>
-            </section>
-
-            <section className="mt-8 rounded-2xl bg-nbg-lighter-green/40 border border-nbg-light-gray/50 p-6 sm:p-8 shadow-[0_2px_12px_rgba(0,0,0,0.04)]">
-              <h2 className="text-nbg-blue text-xl lg:text-2xl font-bold mb-4">Checklist samenwonen — alles op een rij</h2>
-              <p className="text-nbg-blue/85 text-[17px] leading-relaxed mb-4">
-                Direct regelen:
-              </p>
-              <ul className="space-y-2 list-none p-0 m-0 mb-4">
-                {listItem("Samenlevingscontract opstellen bij notaris")}
-                {listItem("Eigendomsverhouding vastleggen bij aankoop gezamenlijke woning")}
-                {listItem("Testament opstellen")}
-              </ul>
-              <p className="text-nbg-blue/85 text-[17px] leading-relaxed mb-4">
-                Controleren:
-              </p>
-              <ul className="space-y-2 list-none p-0 m-0 mb-4">
-                {listItem("Partner aanmelden bij pensioenuitvoerder")}
-                {listItem("Fiscaal partnerschap checken via Belastingdienst")}
-                {listItem("Overlijdensrisicoverzekering bespreken bij gezamenlijke hypotheek")}
-                {listItem("Toeslagpartnerschap controleren bij huurtoeslag of zorgtoeslag")}
-              </ul>
-              <p className="text-nbg-blue/85 text-[17px] leading-relaxed mb-4">
-                Bij hypotheekaanvraag:
-              </p>
-              <ul className="space-y-2 list-none p-0 m-0">
-                {listItem("Beide inkomens meenemen in de aanvraag")}
-                {listItem("Hoofdelijke aansprakelijkheid begrijpen")}
-                {listItem("Regeling bij overlijden en bij uit elkaar gaan vastleggen")}
-              </ul>
-            </section>
-
-            <section className="mt-8 rounded-2xl bg-white border border-nbg-light-gray/50 p-6 sm:p-8 shadow-[0_4px_20px_rgba(0,0,0,0.06)]">
-              <h2 className="text-nbg-blue text-xl lg:text-2xl font-bold mb-4">Gratis situatiecheck</h2>
-              <p className="text-nbg-blue/85 text-[17px] leading-relaxed mb-4">
-                Gaat u samenwonen en wilt u weten wat dit betekent voor uw hypotheek, maandlasten en financiële situatie? Bij Haruna kijken we graag met u mee.
-              </p>
-              <p className="text-nbg-blue/85 text-[17px] leading-relaxed m-0">
-                Voor juridische documenten zoals een testament of samenlevingscontract verwijzen wij u door naar een notaris.
-              </p>
-            </section>
-
-            {/* CTA block – prominent card */}
-            <section className="mt-12 rounded-2xl bg-nbg-blue text-white p-6 sm:p-8 lg:p-10 shadow-[0_8px_30px_rgba(27,49,86,0.2)]">
-              <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-6">
-                <div>
-                  <h2 className="text-white text-xl lg:text-2xl font-bold mb-2">Samenwonen: wat betekent het voor uw situatie?</h2>
-                  <p className="text-white/90 text-[17px] m-0">
-                    Gaat u samenwonen en wilt u weten wat dit betekent voor uw hypotheek, maandlasten en financiële situatie? Bij Haruna kijken we graag met u mee. Voor juridische documenten zoals een testament of samenlevingscontract verwijzen wij u door naar een notaris.
-                  </p>
-                </div>
-                <Link
-                  href="/situatieschets"
-                  className="inline-flex items-center justify-center gap-2 rounded-lg bg-nbg-green text-white font-semibold text-[15px] px-6 py-3.5 hover:bg-nbg-green/90 transition-colors shadow-[0_4px_14px_rgba(118,163,72,0.4)] shrink-0"
-                >
-                  Gratis situatiecheck
-                  <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" /></svg>
-                </Link>
-              </div>
-            </section>
-
-            {/* FAQ – accordion */}
-            <section className="mt-12" aria-labelledby="samenwonen-faq-heading">
-              <h2 id="samenwonen-faq-heading" className="text-nbg-blue text-xl lg:text-2xl font-bold mb-6">
-                Veelgestelde vragen over samenwonen
-              </h2>
-              <ArticleFaqAccordion items={SAMENWONEN_FAQS} />
-            </section>
-
-            {/* Related link card */}
-            <div className="mt-10 rounded-2xl bg-nbg-lighter-green/60 border border-nbg-light-gray/50 p-5 sm:p-6">
-              <p className="text-nbg-blue font-semibold text-[15px] m-0 mb-2">Meer over hypotheken</p>
-              <p className="text-nbg-blue/80 text-[15px] m-0 mb-3">
-                Bereken uw maximale hypotheek, vergelijk rentestanden en plan een vrijblijvend gesprek.
-              </p>
-              <Link href="/hypotheken" className="inline-flex items-center gap-2 text-nbg-green font-semibold text-[15px] hover:underline">
-                Naar hypotheken
-                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" /></svg>
-              </Link>
-            </div>
-
-            <ArticleAuthorDisclaimer className="mt-8" />
-            <div className="mt-4">
-              <p className="m-0 mb-3 text-nbg-blue/75 text-[14px]">
-                Gaat u samenwonen en wilt u weten wat dit betekent voor uw hypotheek en financiële situatie? Bij Haruna kijken we graag met u mee. Voor juridische documenten zoals een testament of samenlevingscontract verwijzen wij u door naar een notaris.
-              </p>
-              <Link
-                href="/situatieschets"
-                className="w-full inline-flex items-center justify-center gap-2 rounded-lg border-2 border-nbg-primary text-nbg-primary font-semibold text-[15px] px-5 py-2.5 hover:bg-nbg-primary hover:text-white transition-colors"
-              >
-                Gratis situatiecheck
-              </Link>
-            </div>
-
-            <div className="mt-10 pt-6 border-t border-nbg-light-gray">
-              <Link href="/nieuws" className="inline-flex items-center gap-2 text-nbg-green font-semibold text-[15px] hover:underline">
-                <span className="rotate-180 inline-block">
-                  <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 320 512"><path d="M305 239c9.4 9.4 9.4 24.6 0 33.9L113 465c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9l175-175L79 81c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0L305 239z" /></svg>
-                </span>
-                Terug naar nieuws
-              </Link>
-            </div>
-          </article>
-        </main>
-        <Footer />
-      </>
-    );
+    return <SamenwonenArticle article={article} />;
   }
 
   // Article: Een huis kopen als 56-plusser
   if (slug === "huis-kopen-56-plusser") {
     const article = ARTICLES.find((a) => a.slug === slug);
-    const listItem56 = (children: ReactNode) => (
-      <li className="flex items-start gap-3">
-        <span className="w-1.5 h-1.5 rounded-full bg-nbg-green shrink-0 mt-2" aria-hidden />
-        <span className="text-nbg-blue/85 text-[17px] leading-relaxed">{children}</span>
-      </li>
-    );
-
-    const huisKopen56FaqSchema = {
-      "@context": "https://schema.org",
-      "@type": "FAQPage",
-      mainEntity: HUIS_KOPEN_56_FAQS.map((item) => ({
-        "@type": "Question",
-        name: item.question,
-        acceptedAnswer: { "@type": "Answer", text: item.answer },
-      })),
-    };
-
-    return (
-      <>
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(huisKopen56FaqSchema) }}
-        />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(getArticleSchema(article, slug)) }}
-        />
-        <Header />
-        <main className="pb-24 md:pb-20">
-          <section className="bg-nbg-lighter-green pt-10 lg:pt-14 pb-8 lg:pb-10 border-b border-nbg-light-gray/40">
-            <div className="max-w-[720px] mx-auto px-4 sm:px-6 lg:px-8">
-              <nav className="text-[15px] text-nbg-blue/70 mb-4" aria-label="Breadcrumb">
-                <Link href="/nieuws" className="hover:text-nbg-green">Nieuws</Link>
-                <span className="mx-2">/</span>
-                <span className="text-nbg-blue font-medium">Hypotheek als 56-plusser 2026</span>
-              </nav>
-              <p className="text-nbg-primary font-semibold text-sm uppercase tracking-wider mb-2">Hypotheken</p>
-              <h1 className="text-nbg-blue text-3xl sm:text-4xl lg:text-[2.25rem] font-bold tracking-tight leading-tight mb-3">
-                Hypotheek als 56-plusser 2026 — Mogelijkheden, de 57-regel en NHG-seniorenregeling
-              </h1>
-              <div className="flex flex-wrap items-center gap-3 text-[15px] text-nbg-blue/70">
-                {article?.date && <time>{article.date}</time>}
-                <span className="w-1.5 h-1.5 rounded-full bg-nbg-light-gray" aria-hidden />
-                <span>Senioren en hypotheek</span>
-              </div>
-            </div>
-          </section>
-
-          <article className="max-w-[720px] mx-auto px-4 sm:px-6 lg:px-8 py-10 lg:py-14">
-            <div className="mb-6 rounded-2xl bg-nbg-lighter-green/60 border border-nbg-light-gray/50 p-5 sm:p-6 shadow-[0_2px_12px_rgba(0,0,0,0.04)]">
-              <p className="text-nbg-blue text-[17px] leading-relaxed font-medium m-0">
-                Wilt u op latere leeftijd verhuizen, een andere woning kopen of uw hypotheek aanpassen? Dan veranderen de spelregels naarmate u ouder wordt. Vanaf uw 57e — tien jaar vóór de AOW-gerechtigde leeftijd — gaan hypotheekaanbieders rekenen met uw toekomstige pensioeninkomen. Dat inkomen valt in veel gevallen lager uit dan uw huidige salaris, waardoor u mogelijk minder kunt lenen. Dat betekent niet dat een hypotheek niet mogelijk is. Er zijn specifieke regelingen voor senioren en steeds meer geldverstrekkers kijken naar de totale financiële situatie — inclusief overwaarde en vermogen. Maar timing is belangrijk: er zijn stappen die u beter vóór uw 57e kunt zetten.
-              </p>
-            </div>
-
-            {article?.image && (
-              <div className="mb-10 rounded-2xl overflow-hidden bg-nbg-light-gray shadow-[0_4px_20px_rgba(0,0,0,0.06)] border border-nbg-light-gray/50">
-                <img
-                  src={article.image}
-                  alt="56-plusser die nadenkt over een nieuwe woning of hypotheek"
-                  className="w-full h-full max-h-[380px] object-cover"
-                />
-              </div>
-            )}
-
-            <div className="space-y-6 text-nbg-blue/85 text-[17px] leading-relaxed">
-              <p>
-                De 57-regel — voor hypotheekaanbieders is 57 jaar een belangrijk moment. Vanaf die leeftijd gaan zij rekenen met uw inkomen uit loondienst tot de AOW-gerechtigde leeftijd en met uw pensioeninkomen vanaf die leeftijd.
-              </p>
-              <p>
-                In een vereenvoudigd rekenvoorbeeld kan het verschil door die toetsing tienduizenden euro’s maken. Belangrijk: dit geldt niet alleen bij een nieuwe woning. Ook als u uw bestaande hypotheek wilt verhogen, oversluiten of overwaarde wilt opnemen, kijkt de bank vanaf uw 57e naar uw toekomstige inkomen.
-              </p>
-              <p>
-                Goed nieuws: daardoor zijn er ook gerichte mogelijkheden. Zo kunt u soms méér lenen via NHG voor senioren, overwaarde benutten of met een strategische planning eerder actie ondernemen.
-              </p>
-              <Link
-                href="/situatieschets"
-                className="mt-2 inline-flex items-center gap-1.5 rounded-lg border border-nbg-primary text-nbg-primary font-medium text-[14px] px-4 py-2 hover:bg-nbg-primary hover:text-white transition-colors"
-              >
-                Gratis situatiecheck
-              </Link>
-            </div>
-
-            <div className="mt-10 rounded-2xl bg-white border border-nbg-light-gray/60 shadow-[0_4px_20px_rgba(0,0,0,0.06)] p-6 sm:p-7">
-              <h3 className="text-nbg-blue font-bold text-lg m-0 mb-4">Wat komt in dit artikel?</h3>
-              <ul className="space-y-2.5 list-none p-0 m-0 text-nbg-blue/85 text-[15px]">
-                <li className="flex items-start gap-2">
-                  <span className="w-1.5 h-1.5 rounded-full bg-nbg-green shrink-0 mt-1.5" aria-hidden />
-                  De 57-regel in de praktijk
-                </li>
-                <li className="flex items-start gap-2">
-                  <span className="w-1.5 h-1.5 rounded-full bg-nbg-green shrink-0 mt-1.5" aria-hidden />
-                  NHG-seniorenregeling (2026) en nieuwe NHG-regel
-                </li>
-                <li className="flex items-start gap-2">
-                  <span className="w-1.5 h-1.5 rounded-full bg-nbg-green shrink-0 mt-1.5" aria-hidden />
-                  Overwaarde gebruiken
-                </li>
-                <li className="flex items-start gap-2">
-                  <span className="w-1.5 h-1.5 rounded-full bg-nbg-green shrink-0 mt-1.5" aria-hidden />
-                  Welk inkomen telt mee bij de hypotheektoets
-                </li>
-                <li className="flex items-start gap-2">
-                  <span className="w-1.5 h-1.5 rounded-full bg-nbg-green shrink-0 mt-1.5" aria-hidden />
-                  Verhuizen naar een passende woning
-                </li>
-              </ul>
-            </div>
-
-            <section className="mt-8 rounded-2xl bg-nbg-lighter-green/40 border border-nbg-light-gray/50 p-6 sm:p-8 shadow-[0_2px_12px_rgba(0,0,0,0.04)]">
-              <h2 className="text-nbg-blue text-xl lg:text-2xl font-bold mb-4">De 57-regel — wat verandert er precies?</h2>
-              <p className="text-nbg-blue/85 text-[17px] leading-relaxed mb-4">
-                Voor hypotheekaanbieders is 57 jaar een belangrijke leeftijd. Vanaf die leeftijd gaan zij rekenen met uw inkomen uit loondienst tot de AOW-gerechtigde leeftijd en met uw pensioeninkomen vanaf die leeftijd.
-              </p>
-              <p className="text-nbg-blue/85 text-[17px] leading-relaxed mb-4">
-                Een rekenvoorbeeld ter illustratie: U bent 55 jaar en heeft een jaarsalaris van €60.000. Vanaf 67 jaar krijgt u jaarlijks een pensioen van €35.000. U kunt nu maximaal circa €272.000 lenen. Op uw 57e kunt u nog maximaal €209.000 lenen.
-              </p>
-              <p className="text-nbg-blue/85 text-[17px] leading-relaxed m-0">
-                Dat verschil — puur door de toetsing op pensioeninkomen — kan tienduizenden euro's zijn. Belangrijk: dit geldt niet alleen bij een nieuwe woning. Ook als u uw bestaande hypotheek wilt verhogen, oversluiten of uw overwaarde wilt opnemen, kijkt de bank vanaf uw 57e naar uw toekomstige inkomen.
-              </p>
-            </section>
-
-            <section className="mt-8 rounded-2xl bg-white border border-nbg-light-gray/50 p-6 sm:p-8 shadow-[0_4px_20px_rgba(0,0,0,0.06)]">
-              <h2 className="text-nbg-blue text-xl lg:text-2xl font-bold mb-4">Wat betekent dit praktisch?</h2>
-              <p className="text-nbg-blue/85 text-[17px] leading-relaxed mb-4">
-                Vanaf uw 57e verandert de manier waarop uw inkomen wordt meegewogen. Praktisch betekent dit:
-              </p>
-              <p className="text-nbg-blue/85 text-[17px] leading-relaxed mb-4">
-                Vóór uw 57e kunt u nog op basis van uw huidige inkomen toetsen. Na uw 57e wordt een gewogen berekening gemaakt met huidig én toekomstig pensioeninkomen. De maximale hypotheek kan daardoor aanzienlijk lager uitvallen.
-              </p>
-              <p className="text-nbg-blue/85 text-[17px] leading-relaxed m-0">
-                Tip: actie vóór uw 57e verjaardag. Overweegt u te verhuizen, uw hypotheek over te sluiten naar een lagere rente of uw woning te verbouwen? Dan kan het financieel gunstig zijn om dit vóór uw 57e te regelen — wanneer alleen uw huidige inkomen telt voor de toetsing.
-              </p>
-            </section>
-
-            <section className="mt-8 rounded-2xl bg-nbg-lighter-green/40 border border-nbg-light-gray/50 p-6 sm:p-8 shadow-[0_2px_12px_rgba(0,0,0,0.04)]">
-              <h2 className="text-nbg-blue text-xl lg:text-2xl font-bold mb-4">NHG-seniorenregeling — meer mogelijkheden bij verhuizing</h2>
-              <p className="text-nbg-blue/85 text-[17px] leading-relaxed mb-4">
-                Voor 57-plussers die willen verhuizen naar een andere woning bestaat de NHG-seniorenregeling. Is er sprake van gelijkblijvende of lagere woonlasten ná een verhuizing? Dan mag de hypotheekaanbieder bij een hypotheek met NHG rekenen met de werkelijke woonlasten. Hierdoor kunt u vaak meer lenen.
-              </p>
-              <p className="text-nbg-blue/85 text-[17px] leading-relaxed mb-4">
-                In 2026 geldt NHG voor woningen tot €470.000. De eenmalige borgtochtprovisie is 0,4% van het hypotheekbedrag.
-              </p>
-              <p className="text-nbg-blue/85 text-[17px] leading-relaxed m-0">
-                De NHG-seniorenregeling kan uitkomst bieden als:
-              </p>
-              <ul className="space-y-2 list-none p-0 m-0 mt-4">
-                {listItem56("u verhuist naar een kleinere of goedkopere woning")}
-                {listItem56("uw nieuwe woonlasten gelijk zijn aan of lager zijn dan uw huidige woonlasten")}
-                {listItem56("uw inkomen op basis van de standaard pensioentoets te laag uitvalt")}
-              </ul>
-              <p className="text-nbg-blue/85 text-[17px] leading-relaxed m-0 mt-4">
-                Nieuwe NHG-regel 2026 — inkomen tussen AOW en pensioendatum: vanaf 2026 biedt NHG ruimte om het werk- of ondernemersinkomen voor de periode tot de daadwerkelijke pensioendatum mee te nemen bij de toetsing. Inkomen tussen de AOW-leeftijd en de daadwerkelijke start van het pensioen mag worden meegenomen bij de toetsing voor de maximale hypotheek.
-              </p>
-            </section>
-
-            <section className="mt-8 rounded-2xl bg-white border border-nbg-light-gray/50 p-6 sm:p-8 shadow-[0_4px_20px_rgba(0,0,0,0.06)]">
-              <h2 className="text-nbg-blue text-xl lg:text-2xl font-bold mb-4">Overwaarde gebruiken</h2>
-              <p className="text-nbg-blue/85 text-[17px] leading-relaxed mb-4">
-                Veel 56-plussers hebben aanzienlijke overwaarde opgebouwd — de woning is meer waard dan de resterende hypotheekschuld.
-              </p>
-              <p className="text-nbg-blue/85 text-[17px] leading-relaxed mb-4">
-                Die overwaarde kan op verschillende manieren worden ingezet:
-              </p>
-              <ul className="space-y-2 list-none p-0 m-0 mb-4">
-                {listItem56("Bij verhuizing: de overwaarde van de huidige woning kunt u inbrengen bij de aankoop van een nieuwe woning — waardoor u minder hoeft te lenen en de hypotheektoets makkelijker doorkomt.")}
-                {listItem56("Verbouwen of aanpassen: overwaarde kan via een hypotheekverhoging worden benut voor woningaanpassingen — gelijkvloers maken, slaapkamer beneden, aanpassingen voor mobiliteit.")}
-                {listItem56("Opeethypotheek: wilt u uw overwaarde gebruiken maar heeft u weinig pensioeninkomen? Dan kan een opeethypotheek uitkomst bieden. U krijgt een bedrag of maandelijkse uitkering zonder dat u hoeft af te lossen — de rente wordt opgeteld bij uw hypotheekschuld. Let op: uw hypotheekschuld groeit en dat kan gevolgen hebben voor uw erfenis of toeslagen. Laat u hierover goed adviseren.")}
-              </ul>
-            </section>
-
-            <section className="mt-8 rounded-2xl bg-nbg-lighter-green/40 border border-nbg-light-gray/50 p-6 sm:p-8 shadow-[0_2px_12px_rgba(0,0,0,0.04)]">
-              <h2 className="text-nbg-blue text-xl lg:text-2xl font-bold mb-4">Verhuizen naar een passende woning</h2>
-              <p className="text-nbg-blue/85 text-[17px] leading-relaxed mb-4">
-                Veel 56-plussers overwegen te verhuizen naar een woning die beter past bij de volgende levensfase. Denk aan:
-              </p>
-              <ul className="space-y-2 list-none p-0 m-0 mb-4">
-                {listItem56("een gelijkvloerse woning")}
-                {listItem56("een kleinere woning met lagere lasten")}
-                {listItem56("een woning dichter bij voorzieningen of familie")}
-              </ul>
-              <p className="text-nbg-blue/85 text-[17px] leading-relaxed m-0">
-                Een kleinere of goedkopere woning kan de hypotheektoets juist vergemakkelijken — omdat de benodigde lening lager is en de woonlasten dalen. Aandachtspunt: hoewel u uw bestaande hypotheek mag houden ook na uw pensioen, kan het afsluiten van een nieuwe hypotheek lastiger zijn door de lagere inkomenstoets. U kunt soms vastlopen in uw huidige woning.
-                Bespreek uw plannen daarom tijdig met een adviseur — liefst ruim vóór uw 57e.
-              </p>
-            </section>
-
-            <section className="mt-8 rounded-2xl bg-white border border-nbg-light-gray/50 p-6 sm:p-8 shadow-[0_4px_20px_rgba(0,0,0,0.06)]">
-              <h2 className="text-nbg-blue text-xl lg:text-2xl font-bold mb-4">Welk inkomen telt mee bij de hypotheektoets?</h2>
-              <p className="text-nbg-blue/85 text-[17px] leading-relaxed mb-4">
-                Geldverstrekkers kijken bij 57-plussers naar meerdere inkomstenbronnen:
-              </p>
-              <ul className="space-y-2 list-none p-0 m-0 mb-4">
-                {listItem56("Inkomen uit loondienst tot de AOW-leeftijd")}
-                {listItem56("AOW-uitkering")}
-                {listItem56("Aanvullend pensioen uit pensioenfonds of verzekeraar")}
-                {listItem56("Inkomen uit een eigen pensioenvoorziening zoals een uitkerende lijfrenteverzekering of bankspaarrekening — bij veel aanbieders kan dit worden meegenomen")}
-                {listItem56("Inkomen uit vrij vermogen zoals spaargeld of beleggingen — bij zo'n 55% van de hypotheekverstrekkers wordt hier rekening mee gehouden.")}
-              </ul>
-              <p className="text-nbg-blue/85 text-[17px] leading-relaxed m-0">
-                Inkomen uit werk na uw pensioen telt meestal niet mee in de berekening — zelfs als u doorwerkt.
-              </p>
-            </section>
-
-            <section className="mt-8 rounded-2xl bg-nbg-lighter-green/40 border border-nbg-light-gray/50 p-6 sm:p-8 shadow-[0_2px_12px_rgba(0,0,0,0.04)]">
-              <h2 className="text-nbg-blue text-xl lg:text-2xl font-bold mb-4">Gratis situatiecheck</h2>
-              <p className="text-nbg-blue/85 text-[17px] leading-relaxed mb-4">
-                Bent u 56 jaar of ouder en denkt u na over een nieuwe woning, verhuizing of aanpassing van uw hypotheek? Bij Haruna brengen we uw mogelijkheden in kaart — inclusief de impact van de pensioentoets op uw specifieke situatie.
-              </p>
-              <p className="text-nbg-blue/85 text-[17px] leading-relaxed mb-4">
-                Houd er rekening mee dat het voor 57-plussers vaak duur is om een overlijdensrisicoverzekering af te sluiten. De premie wordt hoger naarmate u ouder wordt. Ook is de kans groter dat u door een medische geschiedenis te maken krijgt met een hogere premie of dat een verzekeraar u niet wil verzekeren.
-              </p>
-            </section>
-
-            <section className="mt-12 rounded-2xl bg-nbg-blue text-white p-6 sm:p-8 lg:p-10 shadow-[0_8px_30px_rgba(27,49,86,0.2)]">
-              <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-6">
-                <div>
-                  <h2 className="text-white text-xl lg:text-2xl font-bold mb-2">Gratis situatiecheck</h2>
-                  <p className="text-white/90 text-[17px] m-0">
-                    Bent u 56 jaar of ouder en denkt u na over een nieuwe woning, verhuizing of aanpassing van uw hypotheek? Bij Haruna brengen we uw mogelijkheden in kaart — inclusief de impact van de pensioentoets op uw specifieke situatie.
-                  </p>
-                </div>
-                <Link
-                  href="/situatieschets"
-                  className="inline-flex items-center justify-center gap-2 rounded-lg bg-nbg-green text-white font-semibold text-[15px] px-6 py-3.5 hover:bg-nbg-green/90 transition-colors shadow-[0_4px_14px_rgba(118,163,72,0.4)] shrink-0"
-                >
-                  Gratis situatiecheck
-                  <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" /></svg>
-                </Link>
-              </div>
-            </section>
-
-            <section className="mt-12" aria-labelledby="faq-56-heading">
-              <h2 id="faq-56-heading" className="text-nbg-blue text-xl lg:text-2xl font-bold mb-6">
-                Veelgestelde vragen over een hypotheek voor 56-plussers
-              </h2>
-              <ArticleFaqAccordion items={HUIS_KOPEN_56_FAQS} />
-            </section>
-
-            <div className="mt-10 rounded-2xl bg-nbg-lighter-green/60 border border-nbg-light-gray/50 p-5 sm:p-6">
-              <p className="text-nbg-blue font-semibold text-[15px] m-0 mb-2">Meer over hypotheken</p>
-              <p className="text-nbg-blue/80 text-[15px] m-0 mb-3">
-                Bereken uw maximale hypotheek, vergelijk rentestanden en plan een vrijblijvend gesprek.
-              </p>
-              <Link href="/hypotheken" className="inline-flex items-center gap-2 text-nbg-green font-semibold text-[15px] hover:underline">
-                Naar hypotheken
-                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" /></svg>
-              </Link>
-            </div>
-
-            <ArticleAuthorDisclaimer className="mt-8" />
-            <div className="mt-4">
-              <p className="m-0 mb-3 text-nbg-blue/75 text-[14px]">
-                Bent u 56 jaar of ouder en denkt u na over een nieuwe woning, verhuizing of aanpassing van uw hypotheek? Bij Haruna brengen we uw mogelijkheden in kaart — inclusief de impact van de pensioentoets op uw specifieke situatie.
-              </p>
-              <Link
-                href="/situatieschets"
-                className="w-full inline-flex items-center justify-center gap-2 rounded-lg border-2 border-nbg-primary text-nbg-primary font-semibold text-[15px] px-5 py-2.5 hover:bg-nbg-primary hover:text-white transition-colors"
-              >
-                Gratis situatiecheck
-              </Link>
-            </div>
-
-            <div className="mt-10 pt-6 border-t border-nbg-light-gray">
-              <Link href="/nieuws" className="inline-flex items-center gap-2 text-nbg-green font-semibold text-[15px] hover:underline">
-                <span className="rotate-180 inline-block">
-                  <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 320 512"><path d="M305 239c9.4 9.4 9.4 24.6 0 33.9L113 465c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9l175-175L79 81c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0L305 239z" /></svg>
-                </span>
-                Terug naar nieuws
-              </Link>
-            </div>
-          </article>
-        </main>
-        <Footer />
-      </>
-    );
+    return <HuisKopen56Article article={article} />;
   }
 
   // Article: Annuïtair vs. lineair aflossen
   if (slug === "annuitair-vs-lineair-aflossen") {
     const article = ARTICLES.find((a) => a.slug === slug);
-    const listItemAL = (children: ReactNode) => (
-      <li className="flex items-start gap-3">
-        <span className="w-1.5 h-1.5 rounded-full bg-nbg-green shrink-0 mt-2" aria-hidden />
-        <span className="text-nbg-blue/85 text-[17px] leading-relaxed">{children}</span>
-      </li>
-    );
-
-    const annuitairLineairFaqSchema = {
-      "@context": "https://schema.org",
-      "@type": "FAQPage",
-      mainEntity: ANNUITAIR_LINEAIR_FAQS.map((item) => ({
-        "@type": "Question",
-        name: item.question,
-        acceptedAnswer: { "@type": "Answer", text: item.answer },
-      })),
-    };
-
-    return (
-      <>
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(annuitairLineairFaqSchema) }}
-        />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(getArticleSchema(article, slug)) }}
-        />
-        <Header />
-        <main className="pb-24 md:pb-20">
-          <section className="bg-nbg-lighter-green pt-10 lg:pt-14 pb-8 lg:pb-10 border-b border-nbg-light-gray/40">
-            <div className="max-w-[720px] mx-auto px-4 sm:px-6 lg:px-8">
-              <nav className="text-[15px] text-nbg-blue/70 mb-4" aria-label="Breadcrumb">
-                <Link href="/nieuws" className="hover:text-nbg-green">Nieuws</Link>
-                <span className="mx-2">/</span>
-                <span className="text-nbg-blue font-medium">Annuïtair of lineair aflossen</span>
-              </nav>
-              <p className="text-nbg-primary font-semibold text-sm uppercase tracking-wider mb-2">Hypotheken</p>
-              <h1 className="text-nbg-blue text-3xl sm:text-4xl lg:text-[2.25rem] font-bold tracking-tight leading-tight mb-3">
-                Annuïtair of lineair aflossen 2026 — Verschil, rekenvoorbeeld en welke past bij u
-              </h1>
-              <div className="flex flex-wrap items-center gap-3 text-[15px] text-nbg-blue/70">
-                {article?.date && <time>{article.date}</time>}
-                <span className="w-1.5 h-1.5 rounded-full bg-nbg-light-gray" aria-hidden />
-                <span>Annuïtair of lineair aflossen</span>
-              </div>
-            </div>
-          </section>
-
-          <article className="max-w-[720px] mx-auto px-4 sm:px-6 lg:px-8 py-10 lg:py-14">
-            <div className="mb-6 rounded-2xl bg-nbg-lighter-green/60 border border-nbg-light-gray/50 p-5 sm:p-6 shadow-[0_2px_12px_rgba(0,0,0,0.04)]">
-              <p className="text-nbg-blue text-[17px] leading-relaxed font-medium m-0">
-                Sluit u een hypotheek af dan kiest u bijna altijd tussen twee aflosvormen: de annuïteitenhypotheek en de lineaire hypotheek. Beide lossen uw hypotheek volledig af binnen 30 jaar en geven recht op hypotheekrenteaftrek.
-              </p>
-            </div>
-
-            {article?.image && (
-              <div className="mb-10 rounded-2xl overflow-hidden bg-nbg-light-gray shadow-[0_4px_20px_rgba(0,0,0,0.06)] border border-nbg-light-gray/50">
-                <img
-                  src={article.image}
-                  alt="Het verschil tussen annuïtair en lineair aflossen"
-                  className="w-full h-full max-h-[380px] object-cover"
-                />
-              </div>
-            )}
-
-            <div className="space-y-6 text-nbg-blue/85 text-[17px] leading-relaxed">
-              <p>
-                Het verschil zit in hoe uw maandlasten zich gedurende de looptijd ontwikkelen — en dat verschil heeft grote invloed op uw maandelijkse budget, zowel nu als later.
-              </p>
-            </div>
-
-            <div className="mt-10 rounded-2xl bg-white border border-nbg-light-gray/60 shadow-[0_4px_20px_rgba(0,0,0,0.06)] p-6 sm:p-7">
-              <h3 className="text-nbg-blue font-bold text-lg m-0 mb-4">Wat komt in dit artikel?</h3>
-              <ul className="space-y-2.5 list-none p-0 m-0 text-nbg-blue/85 text-[15px]">
-                <li className="flex items-start gap-2">
-                  <span className="w-1.5 h-1.5 rounded-full bg-nbg-green shrink-0 mt-1.5" aria-hidden />
-                  Hoe werkt een annuïteitenhypotheek?
-                </li>
-                <li className="flex items-start gap-2">
-                  <span className="w-1.5 h-1.5 rounded-full bg-nbg-green shrink-0 mt-1.5" aria-hidden />
-                  Hoe werkt een lineaire hypotheek?
-                </li>
-                <li className="flex items-start gap-2">
-                  <span className="w-1.5 h-1.5 rounded-full bg-nbg-green shrink-0 mt-1.5" aria-hidden />
-                  Rekenvoorbeeld en het verschil
-                </li>
-                <li className="flex items-start gap-2">
-                  <span className="w-1.5 h-1.5 rounded-full bg-nbg-green shrink-0 mt-1.5" aria-hidden />
-                  Hypotheekrenteaftrek bij beide vormen
-                </li>
-                <li className="flex items-start gap-2">
-                  <span className="w-1.5 h-1.5 rounded-full bg-nbg-green shrink-0 mt-1.5" aria-hidden />
-                  Welke hypotheekvorm past bij u
-                </li>
-              </ul>
-            </div>
-
-            <section className="mt-8 rounded-2xl bg-nbg-lighter-green/40 border border-nbg-light-gray/50 p-6 sm:p-8 shadow-[0_2px_12px_rgba(0,0,0,0.04)]">
-              <h2 className="text-nbg-blue text-xl lg:text-2xl font-bold mb-4">Hoe werkt een annuïteitenhypotheek?</h2>
-              <p className="text-nbg-blue/85 text-[17px] leading-relaxed mb-4">
-                Bij een annuïteitenhypotheek betaalt u elke maand een vast bruto bedrag. Dat bedrag bestaat uit rente en aflossing, maar de verhouding verandert gedurende de looptijd.
-              </p>
-              <ul className="space-y-2 list-none p-0 m-0 mb-4">
-                {listItemAL("In het begin betaalt u vooral rente en weinig aflossing")}
-                {listItemAL("Naarmate de hypotheek loopt betaalt u steeds meer aflossing en minder rente")}
-                {listItemAL("Het bruto maandbedrag blijft gedurende de rentevaste periode gelijk")}
-              </ul>
-            </section>
-
-            <section className="mt-8 rounded-2xl bg-white border border-nbg-light-gray/50 p-6 sm:p-8 shadow-[0_4px_20px_rgba(0,0,0,0.06)]">
-              <h2 className="text-nbg-blue text-xl lg:text-2xl font-bold mb-4">Hoe werkt een lineaire hypotheek?</h2>
-              <p className="text-nbg-blue/85 text-[17px] leading-relaxed mb-4">
-                Bij een lineaire hypotheek lost u elke maand een vast bedrag af op de hypotheekschuld. Bovenop die vaste aflossing betaalt u rente over de openstaande schuld.
-              </p>
-              <ul className="space-y-2 list-none p-0 m-0 mb-4">
-                {listItemAL("De aflossing per maand is altijd gelijk")}
-                {listItemAL("Omdat de schuld maandelijks daalt, betaalt u steeds minder rente")}
-                {listItemAL("Zowel uw bruto als netto maandlasten dalen gedurende de looptijd")}
-              </ul>
-            </section>
-
-            <section className="mt-8 rounded-2xl bg-nbg-lighter-green/40 border border-nbg-light-gray/50 p-6 sm:p-8 shadow-[0_2px_12px_rgba(0,0,0,0.04)]">
-              <h2 className="text-nbg-blue text-xl lg:text-2xl font-bold mb-4">Rekenvoorbeeld en het verschil</h2>
-              <p className="text-nbg-blue/85 text-[17px] leading-relaxed mb-4">
-                Rekenvoorbeeld — €300.000 hypotheek, 4% rente, 30 jaar:
-                Dit is een vereenvoudigd rekenvoorbeeld ter illustratie. Actuele rentes en uw persoonlijke situatie bepalen de werkelijke maandlasten.
-              </p>
-
-              <div className="grid gap-4 sm:grid-cols-2 mb-4">
-                <div className="rounded-xl border border-nbg-light-gray/50 bg-white p-5 shadow-[0_2px_8px_rgba(0,0,0,0.04)]">
-                  <h4 className="text-nbg-blue font-semibold text-base m-0 mb-2">Annuïteitenhypotheek</h4>
-                  <ul className="space-y-1.5 list-none p-0 m-0 text-nbg-blue/85 text-[15px]">
-                    <li className="flex items-start gap-2">
-                      <span className="w-1.5 h-1.5 rounded-full bg-nbg-green shrink-0 mt-1.5" aria-hidden />
-                      Vaste bruto maandlast: circa €1.432
-                    </li>
-                    <li className="flex items-start gap-2">
-                      <span className="w-1.5 h-1.5 rounded-full bg-nbg-green shrink-0 mt-1.5" aria-hidden />
-                      Eerste maand: circa €1.000 rente + €432 aflossing
-                    </li>
-                    <li className="flex items-start gap-2">
-                      <span className="w-1.5 h-1.5 rounded-full bg-nbg-green shrink-0 mt-1.5" aria-hidden />
-                      Na 15 jaar: circa €716 rente + €716 aflossing
-                    </li>
-                    <li className="flex items-start gap-2">
-                      <span className="w-1.5 h-1.5 rounded-full bg-nbg-green shrink-0 mt-1.5" aria-hidden />
-                      Bruto maandlast blijft gelijk gedurende de rentevaste periode
-                    </li>
-                  </ul>
-                </div>
-                <div className="rounded-xl border border-nbg-light-gray/50 bg-white p-5 shadow-[0_2px_8px_rgba(0,0,0,0.04)]">
-                  <h4 className="text-nbg-blue font-semibold text-base m-0 mb-2">Lineaire hypotheek</h4>
-                  <ul className="space-y-1.5 list-none p-0 m-0 text-nbg-blue/85 text-[15px]">
-                    <li className="flex items-start gap-2">
-                      <span className="w-1.5 h-1.5 rounded-full bg-nbg-green shrink-0 mt-1.5" aria-hidden />
-                      Vaste maandelijkse aflossing: €833 (€300.000 / 360 maanden)
-                    </li>
-                    <li className="flex items-start gap-2">
-                      <span className="w-1.5 h-1.5 rounded-full bg-nbg-green shrink-0 mt-1.5" aria-hidden />
-                      Eerste maand: €833 aflossing + €1.000 rente = circa €1.833 totaal
-                    </li>
-                    <li className="flex items-start gap-2">
-                      <span className="w-1.5 h-1.5 rounded-full bg-nbg-green shrink-0 mt-1.5" aria-hidden />
-                      Na 15 jaar: €833 aflossing + circa €500 rente = circa €1.333 totaal
-                    </li>
-                    <li className="flex items-start gap-2">
-                      <span className="w-1.5 h-1.5 rounded-full bg-nbg-green shrink-0 mt-1.5" aria-hidden />
-                      Maandlasten dalen elke maand
-                    </li>
-                  </ul>
-                </div>
-              </div>
-
-              <p className="text-nbg-blue/85 text-[17px] leading-relaxed mb-4">
-                Totale rentelasten over 30 jaar:
-                Bij een lineaire hypotheek betaalt u over de gehele looptijd minder rente — omdat u sneller aflost en de schuld dus sneller daalt. Bij een annuïteitenhypotheek betaalt u in totaal meer rente maar heeft u lagere maandlasten in de beginjaren.
-              </p>
-
-              <p className="text-nbg-blue font-semibold text-[15px] m-0 mb-3">Het verschil samengevat:</p>
-              <div className="overflow-hidden rounded-xl border border-nbg-light-gray/50 bg-white">
-                <div className="grid grid-cols-2 gap-0">
-                  <div className="p-4 border-r border-nbg-light-gray/50">
-                    <ul className="space-y-2 list-none p-0 m-0 text-nbg-blue/85 text-[15px]">
-                      <li>Bruto maandlast: gelijk gedurende rentevaste periode</li>
-                      <li>Maandlasten begin: lager</li>
-                      <li>Maandlasten einde: gelijk (bruto)</li>
-                      <li>Totale rentelasten: hoger</li>
-                      <li>Snelheid aflossing: Langzamer in begin</li>
-                    </ul>
-                  </div>
-                  <div className="p-4">
-                    <ul className="space-y-2 list-none p-0 m-0 text-nbg-blue/85 text-[15px]">
-                      <li>Bruto maandlast: daalt elke maand</li>
-                      <li>Maandlasten begin: hoger</li>
-                      <li>Maandlasten einde: aanzienlijk lager</li>
-                      <li>Totale rentelasten: lager</li>
-                      <li>Snelheid aflossing: Sneller vanaf dag één</li>
-                    </ul>
-                  </div>
-                </div>
-              </div>
-            </section>
-
-            <section className="mt-8 rounded-2xl bg-white border border-nbg-light-gray/50 p-6 sm:p-8 shadow-[0_4px_20px_rgba(0,0,0,0.06)]">
-              <h2 className="text-nbg-blue text-xl lg:text-2xl font-bold mb-4">Voor- en nadelen van een annuïteitenhypotheek</h2>
-              <p className="text-nbg-blue/85 text-[17px] leading-relaxed mb-4">
-                Een voordeel van annuïteiten vergeleken met lineair zijn de lagere netto maandlasten aan het begin van de looptijd. Dat komt doordat u in het begin meer rente betaalt en die rente mag u aftrekken van uw inkomen. Later stijgen uw netto maandlasten, omdat u minder renteaftrek heeft. Uw bruto maandlasten blijven wel gelijk.
-              </p>
-              <p className="text-nbg-blue/85 text-[17px] leading-relaxed mb-3 font-medium">Voordelen:</p>
-              <ul className="space-y-2 list-none p-0 m-0 mb-4">
-                {listItemAL("Lagere netto maandlasten aan het begin van de looptijd")}
-                {listItemAL("Bruto maandlasten blijven (globaal) gelijk in de rentevaste periode")}
-              </ul>
-              <p className="text-nbg-blue/85 text-[17px] leading-relaxed mb-3 font-medium">Aandachtspunten:</p>
-              <ul className="space-y-2 list-none p-0 m-0">
-                {listItemAL("Netto maandlasten stijgen later door afnemende renteaftrek")}
-                {listItemAL("In totaal betaalt u meestal meer rente dan bij een lineaire hypotheek")}
-              </ul>
-            </section>
-
-            <section className="mt-8 rounded-2xl bg-nbg-lighter-green/40 border border-nbg-light-gray/50 p-6 sm:p-8 shadow-[0_2px_12px_rgba(0,0,0,0.04)]">
-              <h2 className="text-nbg-blue text-xl lg:text-2xl font-bold mb-4">Voor- en nadelen van een lineaire hypotheek</h2>
-              <p className="text-nbg-blue/85 text-[17px] leading-relaxed mb-4">
-                Bij een lineaire hypotheek betaalt u aan het begin hogere maandlasten. Doordat de hypotheekschuld sneller afneemt, dalen uw maandlasten daarna elke maand.
-              </p>
-              <p className="text-nbg-blue/85 text-[17px] leading-relaxed mb-3 font-medium">Voordelen:</p>
-              <ul className="space-y-2 list-none p-0 m-0 mb-4">
-                {listItemAL("U lost sneller af op uw hypotheek")}
-                {listItemAL("Totale rentelasten zijn vaak lager")}
-                {listItemAL("Maandlasten dalen gedurende de looptijd")}
-              </ul>
-              <p className="text-nbg-blue/85 text-[17px] leading-relaxed mb-3 font-medium">Aandachtspunten:</p>
-              <ul className="space-y-2 list-none p-0 m-0">
-                {listItemAL("Hogere maandlasten aan het begin")}
-                {listItemAL("Niet altijd passend wanneer uw budget in de eerste jaren beperkt is")}
-              </ul>
-            </section>
-
-            <section className="mt-8 rounded-2xl bg-white border border-nbg-light-gray/50 p-6 sm:p-8 shadow-[0_4px_20px_rgba(0,0,0,0.06)]">
-              <h2 className="text-nbg-blue text-xl lg:text-2xl font-bold mb-4">Hypotheekrenteaftrek bij beide vormen</h2>
-              <p className="text-nbg-blue/85 text-[17px] leading-relaxed mb-4">
-                Beide hypotheekvormen geven recht op hypotheekrenteaftrek — maar de werking verschilt.
-              </p>
-              <p className="text-nbg-blue/85 text-[17px] leading-relaxed mb-4">
-                Bij een annuïteitenhypotheek zijn uw netto maandlasten in het begin laag omdat u veel rente betaalt en die volledig kunt aftrekken. Uw bruto maandlasten blijven gelijk, maar uw netto maandlasten stijgen omdat u jaar na jaar minder rente betaalt en dus minder kunt aftrekken.
-              </p>
-              <p className="text-nbg-blue/85 text-[17px] leading-relaxed mb-4">
-                Bij een lineaire hypotheek dalen zowel uw bruto als netto maandlasten gedurende de looptijd — u betaalt steeds minder rente en heeft dus ook steeds minder aftrek.
-              </p>
-              <p className="text-nbg-blue/85 text-[17px] leading-relaxed m-0">
-                Hypotheekrenteaftrek is maximaal 30 jaar van toepassing — voor nieuwe hypotheken alleen bij de annuïteiten- of lineaire hypotheekvorm.
-              </p>
-            </section>
-
-            <section className="mt-8 rounded-2xl bg-nbg-lighter-green/40 border border-nbg-light-gray/50 p-6 sm:p-8 shadow-[0_2px_12px_rgba(0,0,0,0.04)]">
-              <h2 className="text-nbg-blue text-xl lg:text-2xl font-bold mb-4">Welke hypotheekvorm past bij u?</h2>
-              <p className="text-nbg-blue/85 text-[17px] leading-relaxed mb-4">
-                Er is geen objectief beste keuze — het hangt af van uw situatie, inkomen en toekomstplannen.
-              </p>
-              <p className="text-nbg-blue/85 text-[17px] leading-relaxed mb-3 font-medium">Annuïteitenhypotheek kan passen als:</p>
-              <ul className="space-y-2 list-none p-0 m-0 mb-4">
-                {listItemAL("U lagere maandlasten aan het begin belangrijk vindt")}
-                {listItemAL("U starter bent en verwacht dat uw inkomen de komende jaren stijgt")}
-                {listItemAL("U overzichtelijke en voorspelbare bruto maandlasten prettig vindt")}
-                {listItemAL("Uw budget in de eerste jaren beperkt is")}
-              </ul>
-
-              <p className="text-nbg-blue/85 text-[17px] leading-relaxed mb-3 font-medium">Lineaire hypotheek kan passen als:</p>
-              <ul className="space-y-2 list-none p-0 m-0 mb-4">
-                {listItemAL("U de hogere beginlasten comfortabel kunt dragen")}
-                {listItemAL("U sneller wilt aflossen en minder totale rente wilt betalen")}
-                {listItemAL("U over een aantal jaar met pensioen gaat of hogere vaste lasten verwacht, zoals kinderopvang of studiekosten — de dalende maandlast kan dan aantrekkelijk zijn.")}
-                {listItemAL("U later wilt doorstromen naar een groter huis en overwaarde wilt opbouwen")}
-              </ul>
-
-              <p className="text-nbg-blue/85 text-[17px] leading-relaxed mb-3 font-medium">Combinatie mogelijk:</p>
-              <p className="text-nbg-blue/85 text-[17px] leading-relaxed mb-4">
-                Soms is een combinatie van beide vormen een goede oplossing. U kunt bijvoorbeeld een deel annuïtair en een deel lineair aflossen. Dit geeft flexibiliteit in uw maandlasten terwijl u toch sneller aflost op een deel van de schuld.
-              </p>
-
-              <p className="text-nbg-blue/85 text-[17px] leading-relaxed mb-3 font-medium">Een nuance over totale kosten:</p>
-              <p className="text-nbg-blue/85 text-[17px] leading-relaxed m-0">
-                Of de lineaire hypotheek daadwerkelijk voordeliger is over de gehele looptijd hangt ook af van de inflatie. Bij een gemiddelde inflatie van zo'n 3% of hoger is de annuïteitenhypotheek iets voordeliger. Is de inflatie lager dan is de lineaire hypotheek goedkoper. Dit maakt het vergelijken op basis van totale rentelasten alleen onvoldoende — uw persoonlijke situatie en verwachtingen spelen een grotere rol.
-              </p>
-            </section>
-
-            <section className="mt-12 rounded-2xl bg-nbg-blue text-white p-6 sm:p-8 lg:p-10 shadow-[0_8px_30px_rgba(27,49,86,0.2)]">
-              <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-6">
-                <div>
-                  <h2 className="text-white text-xl lg:text-2xl font-bold mb-2">Gratis situatiecheck</h2>
-                  <p className="text-white/90 text-[17px] m-0">
-                    Twijfelt u tussen een annuïteitenhypotheek en een lineaire hypotheek? Bij Haruna berekenen we graag wat de maandlasten in uw specifieke situatie zijn en welke vorm aansluit bij uw inkomen en toekomstplannen.
-                  </p>
-                </div>
-                <Link
-                  href="/situatieschets"
-                  className="inline-flex items-center justify-center gap-2 rounded-lg bg-nbg-green text-white font-semibold text-[15px] px-6 py-3.5 hover:bg-nbg-green/90 transition-colors shadow-[0_4px_14px_rgba(118,163,72,0.4)] shrink-0"
-                >
-                  Gratis situatiecheck
-                  <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" /></svg>
-                </Link>
-              </div>
-            </section>
-
-            <section className="mt-12" aria-labelledby="annuitair-lineair-faq-heading">
-              <h2 id="annuitair-lineair-faq-heading" className="text-nbg-blue text-xl lg:text-2xl font-bold mb-6">
-                Veelgestelde vragen over annuïtair en lineair aflossen
-              </h2>
-              <ArticleFaqAccordion items={ANNUITAIR_LINEAIR_FAQS} />
-            </section>
-
-            <div className="mt-10 rounded-2xl bg-nbg-lighter-green/60 border border-nbg-light-gray/50 p-5 sm:p-6">
-              <p className="text-nbg-blue font-semibold text-[15px] m-0 mb-2">Meer over hypotheken</p>
-              <p className="text-nbg-blue/80 text-[15px] m-0 mb-3">
-                Bereken uw maximale hypotheek, vergelijk rentestanden en plan een vrijblijvend gesprek.
-              </p>
-              <Link href="/hypotheken" className="inline-flex items-center gap-2 text-nbg-green font-semibold text-[15px] hover:underline">
-                Naar hypotheken
-                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" /></svg>
-              </Link>
-            </div>
-
-            <ArticleAuthorDisclaimer className="mt-8" />
-            <div className="mt-4">
-              <p className="m-0 mb-3 text-nbg-blue/75 text-[14px]">
-                Twijfelt u tussen een annuïteitenhypotheek en een lineaire hypotheek? Bij Haruna berekenen we graag wat de maandlasten in uw specifieke situatie zijn en welke vorm aansluit bij uw inkomen en toekomstplannen.
-              </p>
-              <Link
-                href="/situatieschets"
-                className="w-full inline-flex items-center justify-center gap-2 rounded-lg border-2 border-nbg-primary text-nbg-primary font-semibold text-[15px] px-5 py-2.5 hover:bg-nbg-primary hover:text-white transition-colors"
-              >
-                Gratis situatiecheck
-              </Link>
-            </div>
-
-            <div className="mt-10 pt-6 border-t border-nbg-light-gray">
-              <Link href="/nieuws" className="inline-flex items-center gap-2 text-nbg-green font-semibold text-[15px] hover:underline">
-                <span className="rotate-180 inline-block">
-                  <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 320 512"><path d="M305 239c9.4 9.4 9.4 24.6 0 33.9L113 465c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9l175-175L79 81c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0L305 239z" /></svg>
-                </span>
-                Terug naar nieuws
-              </Link>
-            </div>
-          </article>
-        </main>
-        <Footer />
-      </>
-    );
+    return <AnnuitairLineairArticle article={article} />;
   }
 
   // Article: Aflossingsvrije hypotheek — nieuwe regels 2026
@@ -2069,13 +1056,7 @@ export default async function NieuwsSlugPage({
                     uw situatie en mogelijke vervolgstappen.
                   </p>
                 </div>
-                <Link
-                  href="/situatieschets"
-                  className="inline-flex items-center justify-center gap-2 rounded-lg bg-nbg-green text-white font-semibold text-[15px] px-6 py-3.5 hover:bg-nbg-green/90 transition-colors shadow-[0_4px_14px_rgba(118,163,72,0.4)] shrink-0"
-                >
-                  Plan 15-minuten check
-                  <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" /></svg>
-                </Link>
+                <ArticleLeadPair plek="artikel" />
               </div>
             </section>
 
@@ -2091,7 +1072,14 @@ export default async function NieuwsSlugPage({
               <p className="text-nbg-blue/80 text-[15px] m-0 mb-3">
                 Bereken uw maximale hypotheek, vergelijk rentestanden en plan een vrijblijvend gesprek.
               </p>
-              <Link href="/hypotheken" className="inline-flex items-center gap-2 text-nbg-green font-semibold text-[15px] hover:underline">
+              <Link href="/hypotheken/hypotheek-berekenen" className="flex w-fit items-center gap-2 text-nbg-green font-semibold text-[15px] hover:underline">
+                Hypotheek berekenen
+                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" /></svg>
+              </Link>
+              <Link href="/nieuws/huis-kopen-56-plusser" className="mt-2 flex w-fit items-center gap-2 text-nbg-green font-semibold text-[15px] hover:underline">
+                Hypotheek als 56- of 57-plusser
+              </Link>
+              <Link href="/hypotheken" className="mt-2 flex w-fit items-center gap-2 text-nbg-green font-semibold text-[15px] hover:underline">
                 Naar hypotheken
                 <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" /></svg>
               </Link>
@@ -2103,12 +1091,7 @@ export default async function NieuwsSlugPage({
                 Overweegt u verhuizing, oversluiting of verhoging en wilt u weten hoe de nieuwe aflossingsvrije regels
                 voor u uitpakken? Bij Haruna kijken we graag met u mee.
               </p>
-              <Link
-                href="/situatieschets"
-                className="w-full inline-flex items-center justify-center gap-2 rounded-lg border-2 border-nbg-primary text-nbg-primary font-semibold text-[15px] px-5 py-2.5 hover:bg-nbg-primary hover:text-white transition-colors"
-              >
-                Plan 15-minuten check
-              </Link>
+              <ArticleLeadPair plek="artikel" block />
             </div>
 
             <div className="mt-10 pt-6 border-t border-nbg-light-gray">
@@ -2201,12 +1184,7 @@ export default async function NieuwsSlugPage({
               <p>
                 De informatie in dit artikel is gebaseerd op de regelgeving en marktpraktijk zoals die geldt in 2026. Voor uw persoonlijke situatie kunnen andere voorwaarden gelden. Bij Haruna adviseren wij u graag onafhankelijk en deskundig over uw verzekeringen en financiële situatie, zodat u de beste keuzes kunt maken voor uzelf en uw gezin.
               </p>
-              <Link
-                href="/situatieschets"
-                className="mt-2 inline-flex items-center gap-1.5 rounded-lg border border-nbg-primary text-nbg-primary font-medium text-[14px] px-4 py-2 hover:bg-nbg-primary hover:text-white transition-colors"
-              >
-                Gratis situatiecheck
-              </Link>
+              <ArticleLeadPair plek="artikel" />
             </div>
 
             <div className="mt-10 rounded-2xl bg-white border border-nbg-light-gray/60 shadow-[0_4px_20px_rgba(0,0,0,0.06)] p-6 sm:p-7">
@@ -2412,13 +1390,7 @@ export default async function NieuwsSlugPage({
                     Wilt u weten welke risico&apos;s er spelen binnen uw onderneming en welke verzekeringen daarbij mogelijk passen? Tijdens een vrijblijvend gesprek bekijken we samen uw situatie en bespreken we welke aandachtspunten relevant kunnen zijn voor uw bedrijf.
                   </p>
                 </div>
-                <Link
-                  href="/situatieschets"
-                  className="inline-flex items-center justify-center gap-2 rounded-lg bg-nbg-green text-white font-semibold text-[15px] px-6 py-3.5 hover:bg-nbg-green/90 transition-colors shadow-[0_4px_14px_rgba(118,163,72,0.4)] shrink-0"
-                >
-                  Gratis situatiecheck
-                  <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" /></svg>
-                </Link>
+                <ArticleLeadPair plek="artikel" />
               </div>
             </section>
 
@@ -2445,12 +1417,7 @@ export default async function NieuwsSlugPage({
               <p className="m-0 mb-3 text-nbg-blue/75 text-[14px]">
                 Wilt u weten welke zakelijke verzekeringen bij uw onderneming passen? Bij Haruna kijken we graag met u mee en brengen we de opties in beeld.
               </p>
-              <Link
-                href="/situatieschets"
-                className="w-full inline-flex items-center justify-center gap-2 rounded-lg border-2 border-nbg-primary text-nbg-primary font-semibold text-[15px] px-5 py-2.5 hover:bg-nbg-primary hover:text-white transition-colors"
-              >
-                Gratis situatiecheck
-              </Link>
+              <ArticleLeadPair plek="artikel" block />
             </div>
 
             <div className="mt-10 pt-6 border-t border-nbg-light-gray">
@@ -2546,12 +1513,7 @@ export default async function NieuwsSlugPage({
               <p>
                 De informatie in dit artikel is gebaseerd op de regelgeving en marktpraktijk zoals die geldt in 2026. Voor uw persoonlijke situatie kunnen andere voorwaarden gelden. Bij Haruna adviseren wij u graag onafhankelijk en deskundig over uw situatie, zodat u de beste keuzes kunt maken.
               </p>
-              <Link
-                href="/situatieschets"
-                className="mt-2 inline-flex items-center gap-1.5 rounded-lg border border-nbg-primary text-nbg-primary font-medium text-[14px] px-4 py-2 hover:bg-nbg-primary hover:text-white transition-colors"
-              >
-                Gratis situatiecheck
-              </Link>
+              <ArticleLeadPair plek="artikel" />
             </div>
 
             <div className="mt-10 rounded-2xl bg-white border border-nbg-light-gray/60 shadow-[0_4px_20px_rgba(0,0,0,0.06)] p-6 sm:p-7">
@@ -2700,13 +1662,7 @@ export default async function NieuwsSlugPage({
                     Wilt u weten welke verzekeringen bij uw hypotheek passen en of uw bestaande polis nog optimaal aansluit? Tijdens een vrijblijvend gesprek bekijken we samen uw situatie en brengen we uw opties helder in kaart.
                   </p>
                 </div>
-                <Link
-                  href="/situatieschets"
-                  className="inline-flex items-center justify-center gap-2 rounded-lg bg-nbg-green text-white font-semibold text-[15px] px-6 py-3.5 hover:bg-nbg-green/90 transition-colors shadow-[0_4px_14px_rgba(118,163,72,0.4)] shrink-0"
-                >
-                  Gratis situatiecheck
-                  <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" /></svg>
-                </Link>
+                <ArticleLeadPair plek="artikel" />
               </div>
             </section>
 
@@ -2722,7 +1678,11 @@ export default async function NieuwsSlugPage({
               <p className="text-nbg-blue/80 text-[15px] m-0 mb-3">
                 Zakelijk, particulier en verzekeringen bij uw hypotheek.
               </p>
-              <Link href="/verzekeringen" className="inline-flex items-center gap-2 text-nbg-green font-semibold text-[15px] hover:underline">
+              <Link href="/hypotheken/hypotheek-berekenen" className="flex w-fit items-center gap-2 text-nbg-green font-semibold text-[15px] hover:underline">
+                Hypotheek berekenen
+                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" /></svg>
+              </Link>
+              <Link href="/verzekeringen" className="mt-2 flex w-fit items-center gap-2 text-nbg-green font-semibold text-[15px] hover:underline">
                 Naar verzekeringen
                 <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" /></svg>
               </Link>
@@ -2733,12 +1693,7 @@ export default async function NieuwsSlugPage({
               <p className="m-0 mb-3 text-nbg-blue/75 text-[14px]">
                 Wilt u weten welke verzekeringen bij uw hypotheek passen of een bestaande polis periodiek laten doorlichten? Bij Haruna kijken we graag met u mee.
               </p>
-              <Link
-                href="/situatieschets"
-                className="w-full inline-flex items-center justify-center gap-2 rounded-lg border-2 border-nbg-primary text-nbg-primary font-semibold text-[15px] px-5 py-2.5 hover:bg-nbg-primary hover:text-white transition-colors"
-              >
-                Gratis situatiecheck
-              </Link>
+              <ArticleLeadPair plek="artikel" block />
             </div>
 
             <div className="mt-10 pt-6 border-t border-nbg-light-gray">
@@ -2845,12 +1800,7 @@ export default async function NieuwsSlugPage({
                 De informatie is gebaseerd op gangbare polissen en marktpraktijk in 2026. Voorwaarden verschillen per
                 aanbieder; controleer altijd uw polis. Bij Haruna adviseren wij u graag over uw situatie.
               </p>
-              <Link
-                href="/situatieschets"
-                className="mt-2 inline-flex items-center gap-1.5 rounded-lg border border-nbg-primary text-nbg-primary font-medium text-[14px] px-4 py-2 hover:bg-nbg-primary hover:text-white transition-colors"
-              >
-                Gratis situatiecheck
-              </Link>
+              <ArticleLeadPair plek="artikel" />
             </div>
 
             <div className="mt-10 rounded-2xl bg-white border border-nbg-light-gray/60 shadow-[0_4px_20px_rgba(0,0,0,0.06)] p-6 sm:p-7">
@@ -3133,13 +2083,7 @@ export default async function NieuwsSlugPage({
                     kaart.
                   </p>
                 </div>
-                <Link
-                  href="/situatieschets"
-                  className="inline-flex items-center justify-center gap-2 rounded-lg bg-nbg-green text-white font-semibold text-[15px] px-6 py-3.5 hover:bg-nbg-green/90 transition-colors shadow-[0_4px_14px_rgba(118,163,72,0.4)] shrink-0"
-                >
-                  Gratis situatiecheck
-                  <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" /></svg>
-                </Link>
+                <ArticleLeadPair plek="artikel" />
               </div>
             </section>
 
@@ -3167,12 +2111,7 @@ export default async function NieuwsSlugPage({
                 Wilt u uw particuliere verzekeringen vergelijken, aanvullen of periodiek laten doorlichten? Bij Haruna
                 kijken we graag met u mee.
               </p>
-              <Link
-                href="/situatieschets"
-                className="w-full inline-flex items-center justify-center gap-2 rounded-lg border-2 border-nbg-primary text-nbg-primary font-semibold text-[15px] px-5 py-2.5 hover:bg-nbg-primary hover:text-white transition-colors"
-              >
-                Gratis situatiecheck
-              </Link>
+              <ArticleLeadPair plek="artikel" block />
             </div>
 
             <div className="mt-10 pt-6 border-t border-nbg-light-gray">
@@ -3373,7 +2312,7 @@ export default async function NieuwsSlugPage({
             <section className="mt-12 rounded-2xl bg-nbg-blue text-white p-6 sm:p-8 lg:p-10 shadow-[0_8px_30px_rgba(27,49,86,0.2)]">
               <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-6">
                 <div>
-                  <h2 className="text-white text-xl lg:text-2xl font-bold mb-2">Gratis situatiecheck</h2>
+                  <h2 className="text-white text-xl lg:text-2xl font-bold mb-2">Neem vrijblijvend contact op</h2>
                   <p className="text-white/90 text-[17px] m-0">
                     Overweegt u uw pensioen uit te stellen en wilt u weten wat dit betekent voor uw inkomsten, fiscale situatie en toekomstige levensstandaard? Bij Haruna kijken we graag met u mee.
                   </p>
@@ -3390,13 +2329,7 @@ export default async function NieuwsSlugPage({
                     </p>
                   </div>
                 </div>
-                <Link
-                  href="/situatieschets"
-                  className="inline-flex items-center justify-center gap-2 rounded-lg bg-nbg-green text-white font-semibold text-[15px] px-6 py-3.5 hover:bg-nbg-green/90 transition-colors shadow-[0_4px_14px_rgba(118,163,72,0.4)] shrink-0"
-                >
-                  Gratis situatiecheck
-                  <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" /></svg>
-                </Link>
+                <ArticleLeadPair plek="artikel" />
               </div>
             </section>
 
@@ -3412,7 +2345,10 @@ export default async function NieuwsSlugPage({
               <p className="text-nbg-blue/80 text-[15px] m-0 mb-3">
                 Pensioenadvies, werkgevers, ondernemers en pensionering.
               </p>
-              <Link href="/pensioen" className="inline-flex items-center gap-2 text-nbg-green font-semibold text-[15px] hover:underline">
+              <Link href="/nieuws/huis-kopen-56-plusser" className="flex w-fit items-center gap-2 text-nbg-green font-semibold text-[15px] hover:underline">
+                Hypotheek als 56- of 57-plusser
+              </Link>
+              <Link href="/pensioen" className="mt-2 flex w-fit items-center gap-2 text-nbg-green font-semibold text-[15px] hover:underline">
                 Naar pensioen
                 <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" /></svg>
               </Link>
@@ -3423,12 +2359,7 @@ export default async function NieuwsSlugPage({
               <p className="m-0 mb-3 text-nbg-blue/75 text-[14px]">
                 Overweegt u een persoonlijke lening of doorlopend krediet en wilt u weten wat dit voor u betekent? Bij Haruna kijken we graag met u mee.
               </p>
-              <Link
-                href="/situatieschets"
-                className="w-full inline-flex items-center justify-center gap-2 rounded-lg border-2 border-nbg-primary text-nbg-primary font-semibold text-[15px] px-5 py-2.5 hover:bg-nbg-primary hover:text-white transition-colors"
-              >
-                Gratis situatiecheck
-              </Link>
+              <ArticleLeadPair plek="artikel" block />
             </div>
 
             <div className="mt-10 pt-6 border-t border-nbg-light-gray">
@@ -3661,13 +2592,7 @@ export default async function NieuwsSlugPage({
                     Wilt u inzicht in uw pensioenmogelijkheden als directeur-grootaandeelhouder? We bekijken samen welke pensioenroute het beste past bij uw BV en persoonlijke situatie, de mogelijkheden voor lijfrente of een verzekerde regeling, en de fiscale en juridische implicaties van uw keuzes.
                   </p>
                 </div>
-                <Link
-                  href="/situatieschets"
-                  className="inline-flex items-center justify-center gap-2 rounded-lg bg-nbg-green text-white font-semibold text-[15px] px-6 py-3.5 hover:bg-nbg-green/90 transition-colors shadow-[0_4px_14px_rgba(118,163,72,0.4)] shrink-0"
-                >
-                  Gratis situatiecheck
-                  <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" /></svg>
-                </Link>
+                <ArticleLeadPair plek="artikel" />
               </div>
             </section>
 
@@ -3695,12 +2620,7 @@ export default async function NieuwsSlugPage({
                 Wilt u weten wat dit voor uw situatie betekent? Plan een vrijblijvend adviesgesprek, dan
                 kijken we samen wat past.
               </p>
-              <Link
-                href="/situatieschets"
-                className="w-full inline-flex items-center justify-center gap-2 rounded-lg border-2 border-nbg-primary text-nbg-primary font-semibold text-[15px] px-5 py-2.5 hover:bg-nbg-primary hover:text-white transition-colors"
-              >
-                Gratis situatiecheck
-              </Link>
+              <ArticleLeadPair plek="artikel" block />
             </div>
 
             <div className="mt-10 pt-6 border-t border-nbg-light-gray">
@@ -3911,13 +2831,7 @@ export default async function NieuwsSlugPage({
                     Elke pensioenregeling is anders. Bij Haruna kijken we graag met u mee — geen standaardadvies, maar een gesprek over wat in uw organisatie en voor uw werknemers past.
                   </p>
                 </div>
-                <Link
-                  href="/situatieschets"
-                  className="inline-flex items-center justify-center gap-2 rounded-lg bg-nbg-green text-white font-semibold text-[15px] px-6 py-3.5 hover:bg-nbg-green/90 transition-colors shadow-[0_4px_14px_rgba(118,163,72,0.4)] shrink-0"
-                >
-                  Gratis situatiecheck
-                  <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" /></svg>
-                </Link>
+                <ArticleLeadPair plek="artikel" />
               </div>
             </section>
 
@@ -3945,12 +2859,7 @@ export default async function NieuwsSlugPage({
                 Wilt u weten wat dit voor uw situatie betekent? Plan een vrijblijvend adviesgesprek, dan
                 kijken we samen wat past.
               </p>
-              <Link
-                href="/situatieschets"
-                className="w-full inline-flex items-center justify-center gap-2 rounded-lg border-2 border-nbg-primary text-nbg-primary font-semibold text-[15px] px-5 py-2.5 hover:bg-nbg-primary hover:text-white transition-colors"
-              >
-                Gratis situatiecheck
-              </Link>
+              <ArticleLeadPair plek="artikel" block />
             </div>
 
             <div className="mt-10 pt-6 border-t border-nbg-light-gray">
@@ -4049,12 +2958,7 @@ export default async function NieuwsSlugPage({
               <p>
                 De informatie in dit artikel is gebaseerd op de regelgeving en marktpraktijk zoals die geldt in maart 2026. Voor uw persoonlijke of zakelijke situatie kunnen andere voorwaarden gelden. Bij Haruna adviseren wij u graag onafhankelijk en deskundig over zakelijke financiering, zodat u een weloverwogen keuze kunt maken voordat u een financiële verplichting aangaat.
               </p>
-              <Link
-                href="/situatieschets"
-                className="mt-2 inline-flex items-center gap-1.5 rounded-lg border border-nbg-primary text-nbg-primary font-medium text-[14px] px-4 py-2 hover:bg-nbg-primary hover:text-white transition-colors"
-              >
-                Gratis situatiecheck
-              </Link>
+              <ArticleLeadPair plek="artikel" />
             </div>
 
             <div className="mt-10 rounded-2xl bg-white border border-nbg-light-gray/60 shadow-[0_4px_20px_rgba(0,0,0,0.06)] p-6 sm:p-7">
@@ -4229,18 +3133,12 @@ export default async function NieuwsSlugPage({
             <section className="mt-12 rounded-2xl bg-nbg-blue text-white p-6 sm:p-8 lg:p-10 shadow-[0_8px_30px_rgba(27,49,86,0.2)]">
               <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-6">
                 <div>
-                  <h2 className="text-white text-xl lg:text-2xl font-bold mb-2">Gratis situatiecheck</h2>
+                  <h2 className="text-white text-xl lg:text-2xl font-bold mb-2">Neem vrijblijvend contact op</h2>
                   <p className="text-white/90 text-[17px] m-0">
                     Heeft u een financieringsvraag voor uw onderneming en wilt u weten welke mogelijkheden bij uw situatie passen? Bij Haruna bespreken we graag uw plannen en brengen we de opties in beeld.
                   </p>
                 </div>
-                <Link
-                  href="/situatieschets"
-                  className="inline-flex items-center justify-center gap-2 rounded-lg bg-nbg-green text-white font-semibold text-[15px] px-6 py-3.5 hover:bg-nbg-green/90 transition-colors shadow-[0_4px_14px_rgba(118,163,72,0.4)] shrink-0"
-                >
-                  Gratis situatiecheck
-                  <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" /></svg>
-                </Link>
+                <ArticleLeadPair plek="artikel" />
               </div>
             </section>
 
@@ -4267,12 +3165,7 @@ export default async function NieuwsSlugPage({
               <p className="m-0 mb-3 text-nbg-blue/75 text-[14px]">
                 Heeft u een financieringsvraag voor uw onderneming en wilt u weten welke mogelijkheden bij uw situatie passen? Bij Haruna bespreken we graag uw plannen en brengen we de opties in beeld.
               </p>
-              <Link
-                href="/situatieschets"
-                className="w-full inline-flex items-center justify-center gap-2 rounded-lg border-2 border-nbg-primary text-nbg-primary font-semibold text-[15px] px-5 py-2.5 hover:bg-nbg-primary hover:text-white transition-colors"
-              >
-                Gratis situatiecheck
-              </Link>
+              <ArticleLeadPair plek="artikel" block />
             </div>
 
             <div className="mt-10 pt-6 border-t border-nbg-light-gray">
@@ -4371,12 +3264,7 @@ export default async function NieuwsSlugPage({
               <p>
                 De informatie in dit artikel is gebaseerd op de regelgeving en marktpraktijk zoals die geldt in 2026. Voor uw persoonlijke situatie kunnen andere voorwaarden gelden. Bij Haruna adviseren wij u graag onafhankelijk en deskundig over particuliere financiering, zodat u een weloverwogen keuze kunt maken voordat u een financiële verplichting aangaat.
               </p>
-              <Link
-                href="/situatieschets"
-                className="mt-2 inline-flex items-center gap-1.5 rounded-lg border border-nbg-primary text-nbg-primary font-medium text-[14px] px-4 py-2 hover:bg-nbg-primary hover:text-white transition-colors"
-              >
-                Gratis situatiecheck
-              </Link>
+              <ArticleLeadPair plek="artikel" />
             </div>
 
             <div className="mt-10 rounded-2xl bg-white border border-nbg-light-gray/60 shadow-[0_4px_20px_rgba(0,0,0,0.06)] p-6 sm:p-7">
@@ -4539,18 +3427,12 @@ export default async function NieuwsSlugPage({
             <section className="mt-12 rounded-2xl bg-nbg-blue text-white p-6 sm:p-8 lg:p-10 shadow-[0_8px_30px_rgba(27,49,86,0.2)]">
               <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-6">
                 <div>
-                  <h2 className="text-white text-xl lg:text-2xl font-bold mb-2">Gratis situatiecheck</h2>
+                  <h2 className="text-white text-xl lg:text-2xl font-bold mb-2">Neem vrijblijvend contact op</h2>
                   <p className="text-white/90 text-[17px] m-0">
                     Overweegt u een persoonlijke lening of doorlopend krediet? Bij Haruna helpen we u de opties, totale kosten (APR) en betaalbaarheid in uw situatie in kaart te brengen — voordat u een financiële verplichting aangaat.
                   </p>
                 </div>
-                <Link
-                  href="/situatieschets"
-                  className="inline-flex items-center justify-center gap-2 rounded-lg bg-nbg-green text-white font-semibold text-[15px] px-6 py-3.5 hover:bg-nbg-green/90 transition-colors shadow-[0_4px_14px_rgba(118,163,72,0.4)] shrink-0"
-                >
-                  Gratis situatiecheck
-                  <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" /></svg>
-                </Link>
+                <ArticleLeadPair plek="artikel" />
               </div>
             </section>
 
@@ -4578,12 +3460,7 @@ export default async function NieuwsSlugPage({
                 Wilt u weten wat dit voor uw situatie betekent? Plan een vrijblijvend adviesgesprek, dan
                 kijken we samen wat past.
               </p>
-              <Link
-                href="/situatieschets"
-                className="w-full inline-flex items-center justify-center gap-2 rounded-lg border-2 border-nbg-primary text-nbg-primary font-semibold text-[15px] px-5 py-2.5 hover:bg-nbg-primary hover:text-white transition-colors"
-              >
-                Gratis situatiecheck
-              </Link>
+              <ArticleLeadPair plek="artikel" block />
             </div>
 
             <div className="mt-10 pt-6 border-t border-nbg-light-gray">
@@ -4679,12 +3556,7 @@ export default async function NieuwsSlugPage({
               <p>
                 De informatie in dit artikel is gebaseerd op de regelgeving en marktpraktijk zoals die geldt in 2026. Voor uw persoonlijke situatie kunnen andere voorwaarden gelden. In 2026 zijn vooral de fiscale gevolgen rondom bijtelling van elektrische auto&apos;s relevant. Daarom is het verstandig om uw financierings- of leasekeuze af te stemmen op uw situatie en de fiscale uitkomst.
               </p>
-              <Link
-                href="/situatieschets"
-                className="mt-2 inline-flex items-center gap-1.5 rounded-lg border border-nbg-primary text-nbg-primary font-medium text-[14px] px-4 py-2 hover:bg-nbg-primary hover:text-white transition-colors"
-              >
-                Gratis situatiecheck
-              </Link>
+              <ArticleLeadPair plek="artikel" />
             </div>
 
             <div className="mt-10 rounded-2xl bg-white border border-nbg-light-gray/60 shadow-[0_4px_20px_rgba(0,0,0,0.06)] p-6 sm:p-7">
@@ -4945,18 +3817,12 @@ export default async function NieuwsSlugPage({
             <section className="mt-12 rounded-2xl bg-nbg-blue text-white p-6 sm:p-8 lg:p-10 shadow-[0_8px_30px_rgba(27,49,86,0.2)]">
               <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-6">
                 <div>
-                  <h2 className="text-white text-xl lg:text-2xl font-bold mb-2">Gratis situatiecheck</h2>
+                  <h2 className="text-white text-xl lg:text-2xl font-bold mb-2">Neem vrijblijvend contact op</h2>
                   <p className="text-white/90 text-[17px] m-0">
                     Bij Haruna brengen we uw opties voor kopen, financieren of leasen in beeld en vertalen dit naar de fiscale gevolgen voor uw situatie, waaronder bijtelling en (onder voorwaarden) zakelijke aftrek.
                   </p>
                 </div>
-                <Link
-                  href="/situatieschets"
-                  className="inline-flex items-center justify-center gap-2 rounded-lg bg-nbg-green text-white font-semibold text-[15px] px-6 py-3.5 hover:bg-nbg-green/90 transition-colors shadow-[0_4px_14px_rgba(118,163,72,0.4)] shrink-0"
-                >
-                  Gratis situatiecheck
-                  <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" /></svg>
-                </Link>
+                <ArticleLeadPair plek="artikel" />
               </div>
             </section>
 
@@ -4984,12 +3850,7 @@ export default async function NieuwsSlugPage({
                 Wilt u weten wat dit voor uw situatie betekent? Plan een vrijblijvend adviesgesprek, dan
                 kijken we samen wat past.
               </p>
-              <Link
-                href="/situatieschets"
-                className="w-full inline-flex items-center justify-center gap-2 rounded-lg border-2 border-nbg-primary text-nbg-primary font-semibold text-[15px] px-5 py-2.5 hover:bg-nbg-primary hover:text-white transition-colors"
-              >
-                Gratis situatiecheck
-              </Link>
+              <ArticleLeadPair plek="artikel" block />
             </div>
 
             <div className="mt-10 pt-6 border-t border-nbg-light-gray">

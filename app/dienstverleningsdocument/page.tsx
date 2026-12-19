@@ -5,6 +5,7 @@ import Footer from "../components/Footer";
 export const metadata = {
   title: "Dienstverleningsdocument | Haruna",
   description: "Dienstverleningsdocument van Haruna hypotheek- en pensioenadvies.",
+  alternates: { canonical: "https://haruna.nl/dienstverleningsdocument" },
 };
 
 export default function DienstverleningsdocumentPage() {

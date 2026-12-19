@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useMemo, useState } from "react";
+import { LeadButton } from "./lead/LeadForm";
 
 /**
  * Simplified maximale hypotheek estimate.
@@ -26,9 +27,11 @@ function estimateMaxHypotheek(
 type HeroHypotheekCalculatorProps = {
   /** When true, card fills its container (e.g. in a grid). When false, uses max-width for hero. */
   embedded?: boolean;
+  /** Homepage hero: compact lead tool with a fixed 30-year term. */
+  variant?: "default" | "lead";
 };
 
-export default function HeroHypotheekCalculator({ embedded }: HeroHypotheekCalculatorProps) {
+export default function HeroHypotheekCalculator({ embedded, variant = "default" }: HeroHypotheekCalculatorProps) {
   const [brutoInkomen, setBrutoInkomen] = useState(55000);
   const [metPartner, setMetPartner] = useState(false);
   const [partnerInkomen, setPartnerInkomen] = useState(0);
@@ -43,10 +46,97 @@ export default function HeroHypotheekCalculator({ embedded }: HeroHypotheekCalcu
   const formatEuro = (n: number) =>
     new Intl.NumberFormat("nl-NL", { style: "currency", currency: "EUR", maximumFractionDigits: 0 }).format(n);
 
+  if (variant === "lead") {
+    return (
+      <div className={`bg-white rounded-2xl p-5 lg:p-6 shadow-[0_4px_20px_rgba(0,0,0,0.08)] border border-nbg-light-gray/50 w-full ${embedded ? "" : "max-w-[420px]"}`}>
+        <h2 className="text-nbg-blue text-xl lg:text-2xl font-bold m-0 mb-4">Hoeveel kunt u lenen?</h2>
+        <div className="space-y-4">
+          <div>
+            <div className="flex items-center justify-between gap-3 mb-1">
+              <label className="text-nbg-blue/80 text-sm font-medium">
+                Bruto jaarinkomen <span className="text-nbg-green font-semibold">{formatEuro(brutoInkomen)}</span>
+              </label>
+              <label className="flex items-center gap-2 cursor-pointer shrink-0">
+                <input
+                  type="checkbox"
+                  checked={metPartner}
+                  onChange={(e) => setMetPartner(e.target.checked)}
+                  className="w-4 h-4 rounded border-nbg-light-gray accent-nbg-green focus:ring-nbg-green/30"
+                />
+                <span className="text-nbg-blue/80 text-sm font-medium">Samen met partner</span>
+              </label>
+            </div>
+            <input
+              type="range"
+              min={25000}
+              max={150000}
+              step={2500}
+              value={brutoInkomen}
+              onChange={(e) => setBrutoInkomen(Number(e.target.value))}
+              className="hypo-slider w-full"
+              aria-label="Bruto jaarinkomen"
+            />
+          </div>
+
+          {metPartner ? (
+            <div>
+              <label className="block text-nbg-blue/80 text-sm font-medium mb-1">
+                Inkomen partner <span className="text-nbg-green font-semibold">{formatEuro(partnerInkomen)}</span>
+              </label>
+              <input
+                type="range"
+                min={0}
+                max={150000}
+                step={2500}
+                value={partnerInkomen}
+                onChange={(e) => setPartnerInkomen(Number(e.target.value))}
+                className="hypo-slider w-full"
+                aria-label="Inkomen partner"
+              />
+            </div>
+          ) : null}
+
+          <div>
+            <label className="block text-nbg-blue/80 text-sm font-medium mb-1">
+              Hypotheekrente <span className="text-nbg-green font-semibold">{rentePercent}%</span>
+            </label>
+            <input
+              type="range"
+              min={2.5}
+              max={7}
+              step={0.25}
+              value={rentePercent}
+              onChange={(e) => setRentePercent(Number(e.target.value))}
+              className="hypo-slider w-full"
+              aria-label="Hypotheekrente"
+            />
+          </div>
+        </div>
+
+        <div className="mt-5 pt-4 border-t border-nbg-light-gray/80">
+          <p className="text-nbg-blue/70 text-sm m-0">Uw indicatieve hypotheekbedrag</p>
+          <p className="text-nbg-blue text-[2rem] lg:text-[2.15rem] font-bold tracking-tight m-0 mt-1">{formatEuro(geschatteMax)}</p>
+          <p className="text-nbg-blue/70 text-sm m-0 mt-1">Op basis van een looptijd van 30 jaar.</p>
+          <LeadButton
+            onderwerp="hypotheekberekening"
+            plek="home-calculator"
+            className="mt-4 block w-full text-center rounded-xl bg-nbg-green text-white font-semibold text-[15px] py-3.5 hover:bg-nbg-green/90 transition-colors"
+          >
+            Vraag een persoonlijke berekening aan
+          </LeadButton>
+          <p className="text-nbg-blue/70 text-sm text-center m-0 mt-2">Vrijblijvend · Persoonlijk advies</p>
+          <p className="text-nbg-blue/60 text-xs text-center m-0 mt-3">
+            Vereenvoudigde indicatie, geen officiële maximale hypotheekberekening.
+          </p>
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div className={`bg-white rounded-2xl p-6 lg:p-8 shadow-[0_4px_20px_rgba(0,0,0,0.08)] border border-nbg-light-gray/50 w-full h-full flex flex-col ${embedded ? "" : "max-w-[420px]"}`}>
       <div className="border-l-4 border-nbg-green pl-4 mb-4">
-        <h3 className="text-nbg-blue font-bold text-lg m-0">Maximale hypotheek</h3>
+        <h3 className="text-nbg-blue font-bold text-lg m-0">Hypotheekindicatie</h3>
       </div>
       <div className="flex items-center gap-2 mb-5">
         <p className="text-nbg-blue/70 text-sm">Snel een indicatie</p>
@@ -142,7 +232,7 @@ export default function HeroHypotheekCalculator({ embedded }: HeroHypotheekCalcu
       </div>
 
       <div className="mt-auto pt-6 border-t border-nbg-light-gray/80">
-        <p className="text-nbg-blue/70 text-sm mb-1.5">Geschatte max. hypotheek</p>
+        <p className="text-nbg-blue/70 text-sm mb-1.5">Indicatief hypotheekbedrag</p>
         <p className="text-nbg-blue text-[1.75rem] font-bold tracking-tight">{formatEuro(geschatteMax)}</p>
         <p className="text-nbg-blue/60 text-xs mt-2 mb-4">
           Deze berekening is een indicatie. Aan deze berekening kunnen geen rechten worden ontleend.
@@ -151,7 +241,7 @@ export default function HeroHypotheekCalculator({ embedded }: HeroHypotheekCalcu
           href="/hypotheken/hypotheek-berekenen"
           className="mt-4 block w-full text-center rounded-xl bg-nbg-green text-white font-semibold text-[15px] py-3.5 hover:bg-nbg-green/90 transition-colors active:scale-[0.99]"
         >
-          Bereken nauwkeurig voor uw situatie
+          Hypotheek en maandlasten berekenen
         </Link>
       </div>
     </div>

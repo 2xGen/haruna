@@ -92,6 +92,82 @@ export async function submitAfspraakForm(
   }
 }
 
+const LEAD_TOPICS = ["hypotheek", "hypotheekberekening", "pensioen", "verzekeringen", "financiering", "overig"] as const;
+
+export async function submitLeadForm(
+  _prev: { success: boolean; error?: string },
+  formData: FormData
+): Promise<{ success: boolean; error?: string }> {
+  if (isSpamSubmission(formData)) {
+    return { success: true };
+  }
+
+  const naam = (formData.get("naam") as string)?.trim() || "";
+  const email = (formData.get("email") as string)?.trim() || "";
+  const telefoon = (formData.get("telefoon") as string)?.trim() || "";
+  const onderwerp = (formData.get("onderwerp") as string)?.trim() || "";
+  const bericht = (formData.get("bericht") as string)?.trim() || null;
+  const toestemming = ((formData.get("toestemming") as string) || "").trim();
+
+  if (!naam || !email || !onderwerp) {
+    return { success: false, error: "Vul uw naam, e-mailadres en onderwerp in." };
+  }
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    return { success: false, error: "Vul een geldig e-mailadres in." };
+  }
+  if (!(LEAD_TOPICS as readonly string[]).includes(onderwerp)) {
+    return { success: false, error: "Kies waar wij u mee kunnen helpen." };
+  }
+  if (toestemming !== "on") {
+    return { success: false, error: "Geef toestemming om contact met u op te nemen." };
+  }
+
+  try {
+    const supabase = getSupabaseServer();
+    const { error } = await supabase.from("haruna_afspraken").insert({
+      naam,
+      email,
+      telefoon: telefoon || null,
+      onderwerp,
+      bericht: bericht || null,
+    });
+
+    if (error) {
+      console.error("Supabase lead insert error:", {
+        code: error.code,
+        message: error.message,
+        details: error.details,
+        hint: error.hint,
+      });
+      return {
+        success: false,
+        error: "Versturen is mislukt. Probeer het later opnieuw of neem telefonisch contact op.",
+      };
+    }
+
+    try {
+      await sendAdminNotificationEmail({
+        kind: "afspraak",
+        naam,
+        email,
+        telefoon: telefoon || null,
+        onderwerp,
+        bericht,
+      });
+    } catch (mailErr) {
+      console.error("Resend lead email failed:", mailErr);
+    }
+
+    return { success: true };
+  } catch (e) {
+    console.error("submitLeadForm error:", e);
+    return {
+      success: false,
+      error: "Versturen is mislukt. Probeer het later opnieuw of bel ons even.",
+    };
+  }
+}
+
 export async function submitChecklistForm(
   _prev: { success: boolean },
   formData: FormData

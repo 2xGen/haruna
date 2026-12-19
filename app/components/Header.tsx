@@ -3,6 +3,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { useState } from "react";
+import { LeadButton, usePageLead } from "@/app/components/lead/LeadForm";
 
 const navItems = [
   { label: "Hypotheken", href: "/hypotheken" },
@@ -15,6 +16,7 @@ const navItems = [
 
 export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const lead = usePageLead();
 
   return (
     <>
@@ -43,12 +45,13 @@ export default function Header() {
                 </Link>
               ))}
               <div className="ml-4 flex items-center shrink-0">
-                <Link
-                  href="/situatieschets"
-                  className="inline-flex items-center gap-2 rounded-lg border-2 border-nbg-primary text-nbg-primary font-semibold text-[15px] px-4 py-3 hover:bg-nbg-primary hover:text-white transition-colors no-underline"
+                <LeadButton
+                  onderwerp={lead.onderwerp}
+                  plek="header"
+                  className="inline-flex items-center gap-2 rounded-lg border-2 border-nbg-primary text-nbg-primary font-semibold text-[14px] px-3 py-2.5 whitespace-nowrap hover:bg-nbg-primary hover:text-white transition-colors"
                 >
-                  Gratis situatiecheck
-                </Link>
+                  Neem vrijblijvend contact op
+                </LeadButton>
               </div>
             </nav>
 
@@ -83,13 +86,14 @@ export default function Header() {
                   </li>
                 ))}
                 <li className="pt-4 border-t border-nbg-light-gray mt-2">
-                  <Link
-                    href="/situatieschets"
-                    onClick={() => setMenuOpen(false)}
-                    className="block text-center py-3 rounded-lg border-2 border-nbg-primary text-nbg-primary font-semibold text-[15px] hover:bg-nbg-primary hover:text-white transition-colors"
+                  <LeadButton
+                    onderwerp={lead.onderwerp}
+                    plek="header"
+                    onOpen={() => setMenuOpen(false)}
+                    className="w-full text-center py-3 rounded-lg border-2 border-nbg-primary text-nbg-primary font-semibold text-[15px] hover:bg-nbg-primary hover:text-white transition-colors"
                   >
-                    Gratis situatiecheck
-                  </Link>
+                    Neem vrijblijvend contact op
+                  </LeadButton>
                 </li>
               </ul>
             </nav>

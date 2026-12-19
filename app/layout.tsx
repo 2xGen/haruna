@@ -11,9 +11,10 @@ const dmSans = DM_Sans({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://haruna.nl"),
   title: "Haruna | Hypotheek- en pensioenadvies – Online",
   description:
-    "Persoonlijk hypotheek- en pensioenadvies online. Via videobellen – makkelijk, snel en waar u ook bent. Financiering, verzekeringen en pensioen op maat.",
+    "Onafhankelijk financieel advies over hypotheken, pensioen, financieringen en verzekeringen in Nederland. Persoonlijk en online.",
   keywords: [
     "hypotheekadvies",
     "pensioenadvies",
@@ -48,7 +49,6 @@ export const metadata: Metadata = {
     index: true,
     follow: true,
   },
-  alternates: { canonical: "https://haruna.nl" },
   icons: {
     icon: "https://soaacpusdhyxwucjhhpy.supabase.co/storage/v1/object/public/haruna/favicon.png",
   },

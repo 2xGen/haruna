@@ -4,9 +4,9 @@ import Link from "next/link";
 import { useCookieConsent } from "@/app/context/CookieConsentContext";
 
 export default function CookieBanner() {
-  const { consent, setConsent, openBanner, setOpenBanner } = useCookieConsent();
+  const { consent, ready, setConsent, openBanner, setOpenBanner } = useCookieConsent();
 
-  const show = openBanner || consent === null;
+  const show = openBanner || (ready && consent === null);
 
   if (!show) return null;
 

@@ -1,453 +1,975 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import Header from "../components/Header";
+import { LeadButton } from "../components/lead/LeadForm";
 import Footer from "../components/Footer";
-import AfspraakMakenForm from "../components/AfspraakMakenForm";
-import { getArticlesByPillar } from "../nieuws/articles-data";
 
-export const metadata = {
-  title: "Verzekeringen | Haruna Hypotheek- en pensioenadvies",
-  description:
-    "Verzekeringen op maat voor ondernemers en particulieren. Zakelijk, hypotheek of privé – wij adviseren u graag. Ook schade melden kan eenvoudig.",
+const TITLE = "Onafhankelijk verzekeringsadvies | Zakelijk & Particulier | Haruna";
+const DESCRIPTION =
+  "Onafhankelijk verzekeringsadvies voor particulieren en ondernemers. Advies over schadeverzekeringen, bedrijfsverzekeringen en verzekeringen bij uw hypotheek.";
+const PAGE_URL = "https://haruna.nl/verzekeringen";
+const VERGELIJKINGSKAART_RISICO =
+  "https://soaacpusdhyxwucjhhpy.supabase.co/storage/v1/object/public/haruna/Vergelijkingskaart%202026%20Risicos%20afdekken.pdf";
+
+export const metadata: Metadata = {
+  title: { absolute: TITLE },
+  description: DESCRIPTION,
+  alternates: { canonical: PAGE_URL },
+  openGraph: {
+    title: TITLE,
+    description: DESCRIPTION,
+    url: PAGE_URL,
+    type: "website",
+    locale: "nl_NL",
+  },
 };
 
-/** Verzekering guides from articles data (pillar: verzekeringen) */
-const VERZEKERING_GUIDES = getArticlesByPillar("verzekeringen").map((a) => ({
-  title: a.title,
-  description: a.description,
-  href: a.href,
-  image: a.image,
-}));
+const primaryClass =
+  "inline-flex items-center justify-center gap-2 rounded-lg bg-nbg-green text-white font-semibold text-[15px] px-6 py-3.5 hover:bg-nbg-green/90 transition-colors shadow-[0_4px_14px_rgba(118,163,72,0.3)]";
+const secondaryClass =
+  "inline-flex items-center justify-center gap-2 rounded-lg border-2 border-nbg-primary text-nbg-primary font-semibold text-[15px] px-6 py-3.5 hover:bg-nbg-primary hover:text-white transition-colors";
+const textLinkClass = "text-nbg-green font-medium hover:underline";
+const cardCtaClass = `${primaryClass} w-full min-h-[4.5rem] text-center`;
+
+const OVERVIEW_ITEMS = [
+  "Particuliere verzekeringen",
+  "Zakelijke verzekeringen",
+  "Schadeverzekeringen",
+  "Verzekeringen bij uw hypotheek",
+  "Risicoverzekeringen",
+  "Verzekeringspakketten en beheer",
+];
+
+const MAIN_CATEGORIES = [
+  {
+    title: "Particuliere verzekeringen",
+    paragraphs: [
+      "Bescherm uw woning, bezittingen en gezin tegen onverwachte financiële gevolgen.",
+      "Wij adviseren over woonhuisverzekeringen, inboedelverzekeringen, aansprakelijkheid, rechtsbijstand en andere verzekeringen voor uw dagelijks leven.",
+    ],
+    cta: "Bespreek uw particuliere verzekeringen",
+    plek: "verzekeringen-particulier",
+  },
+  {
+    title: "Zakelijke verzekeringen",
+    paragraphs: [
+      "Als ondernemer wilt u uw bedrijf beschermen tegen financiële risico's.",
+      "Wij kijken samen met u naar de risico's binnen uw onderneming en adviseren over passende verzekeringen voor uw bedrijf, bezittingen en personeel.",
+    ],
+    cta: "Bespreek uw bedrijfsverzekeringen",
+    plek: "verzekeringen-zakelijk",
+  },
+  {
+    title: "Verzekeringen bij uw hypotheek",
+    paragraphs: [
+      "Bij het kopen van een woning of aanpassen van uw hypotheek is het belangrijk om ook naar uw verzekeringen te kijken.",
+      "Wij adviseren over risicoverzekeringen en andere verzekeringsmogelijkheden die aansluiten bij uw hypotheek en financiële situatie.",
+    ],
+    cta: "Bespreek uw hypotheekverzekeringen",
+    plek: "verzekeringen-hypotheek-kaart",
+  },
+];
+
+const PRIVATE_CATEGORIES = [
+  {
+    title: "Woonhuis- en inboedelverzekering",
+    paragraphs: [
+      "Bescherm uw woning en persoonlijke bezittingen tegen verzekerde schade, bijvoorbeeld door brand, storm of diefstal.",
+      "Wij helpen u inzicht te krijgen in de dekking, voorwaarden en verzekeringsmogelijkheden die bij uw woonsituatie passen.",
+    ],
+  },
+  {
+    title: "Aansprakelijkheidsverzekering",
+    paragraphs: [
+      "Wanneer u per ongeluk schade veroorzaakt aan anderen of hun bezittingen, kunnen daar financiële gevolgen aan verbonden zijn.",
+      "Wij adviseren over een particuliere aansprakelijkheidsverzekering die aansluit bij uw persoonlijke situatie.",
+    ],
+  },
+  {
+    title: "Autoverzekering",
+    paragraphs: [
+      "Een passende autoverzekering hangt onder andere af van uw voertuig, gebruik en gewenste dekking.",
+      "Wij helpen u inzicht te krijgen in de verzekeringsmogelijkheden, voorwaarden en kosten.",
+    ],
+  },
+  {
+    title: "Rechtsbijstandverzekering",
+    paragraphs: [
+      "Een juridisch conflict kan onverwachte kosten met zich meebrengen.",
+      "Wij adviseren over rechtsbijstandverzekeringen en de mogelijkheden om juridische risico's binnen uw persoonlijke situatie af te dekken.",
+    ],
+  },
+  {
+    title: "Ongevallenverzekering",
+    paragraphs: [
+      "Een ongeval kan financiële gevolgen hebben voor u en uw gezin.",
+      "Wij helpen u inzicht te krijgen in de mogelijkheden van een ongevallenverzekering en welke dekking aansluit bij uw persoonlijke omstandigheden.",
+    ],
+  },
+  {
+    title: "Reisverzekering",
+    paragraphs: [
+      "Gaat u regelmatig op vakantie of maakt u af en toe een reis?",
+      "Wij adviseren over reisverzekeringen en helpen u bepalen welke dekking past bij uw reisgedrag en persoonlijke situatie.",
+    ],
+  },
+];
+
+const BUSINESS_CATEGORIES = [
+  {
+    title: "Brand, diefstal en overval",
+    paragraphs: [
+      "Brand, diefstal of een overval kunnen grote financiële gevolgen hebben voor uw onderneming.",
+      "Wij adviseren over verzekeringsmogelijkheden die aansluiten bij de risico's en omstandigheden van uw bedrijf.",
+    ],
+  },
+  {
+    title: "Schade aan bedrijfspand en inventaris",
+    paragraphs: [
+      "Uw bedrijfspand, inventaris en bedrijfsmiddelen vormen een belangrijk onderdeel van uw onderneming.",
+      "Wij helpen u inzicht te krijgen in passende schadeverzekeringen voor uw zakelijke bezittingen en de bijbehorende dekking.",
+    ],
+  },
+  {
+    title: "Juridische risico's",
+    paragraphs: [
+      "Juridische conflicten kunnen leiden tot onverwachte kosten en gevolgen voor uw bedrijfsvoering.",
+      "Wij adviseren over verzekeringsmogelijkheden om juridische risico's binnen uw onderneming af te dekken.",
+    ],
+  },
+  {
+    title: "Ziekte en ongevallen",
+    paragraphs: [
+      "Ziekte of een ongeval van uzelf of uw personeel kan financiële gevolgen hebben voor uw onderneming.",
+      "Wij denken met u mee over passende verzekeringen en voorzieningen die aansluiten bij uw zakelijke situatie.",
+    ],
+  },
+];
+
+const MORTGAGE_PRODUCTS = [
+  "Spaarverzekeringen",
+  "Risicoverzekeringen",
+  "Hypotheekrisicoverzekeringen",
+  "Uitvaartverzekeringen",
+  "Studieverzekeringen",
+];
+
+const DAMAGE_EXAMPLES = [
+  "Woonhuisverzekeringen",
+  "Inboedelverzekeringen",
+  "Autoverzekeringen",
+  "Aansprakelijkheidsverzekeringen",
+  "Zakelijke schadeverzekeringen",
+];
+
+const PACKAGE_POINTS = [
+  "Meer overzicht over uw verzekeringen",
+  "Minder afzonderlijke administratie",
+  "Mogelijk pakketkorting",
+  "Inzicht in uw totale verzekeringskosten",
+  "Centraal beheer van uw verzekeringen",
+];
+
+const ATTENTION_POINTS = [
+  "Uw persoonlijke of zakelijke risico's",
+  "Uw bestaande verzekeringen",
+  "De gewenste verzekeringsdekking",
+  "De premie en totale verzekeringskosten",
+  "Het eigen risico",
+  "De polisvoorwaarden en uitsluitingen",
+  "Mogelijke overlap tussen verzekeringen",
+  "Veranderingen in uw persoonlijke of zakelijke situatie",
+];
+
+const CLAIM_POINTS = [
+  "Uw naam",
+  "Uw polisnummer",
+  "Een korte omschrijving van de schade",
+  "De datum waarop de schade is ontstaan",
+  "Eventuele relevante foto's of documenten",
+];
+
+const STEPS = [
+  {
+    title: "Vrijblijvend kennismakingsgesprek",
+    text: "Wij bespreken uw verzekeringsvraag, persoonlijke of zakelijke situatie en de risico's waarover u advies wilt.",
+  },
+  {
+    title: "Inzicht in uw verzekeringen",
+    text: "Samen bekijken wij uw bestaande verzekeringen, gewenste dekking en financiële aandachtspunten.",
+  },
+  {
+    title: "Persoonlijk verzekeringsadvies",
+    text: "Wij bespreken passende verzekeringsmogelijkheden, voorwaarden, kosten en eventuele vervolgstappen.",
+  },
+];
+
+const ADVISOR_POINTS = [
+  "Onafhankelijk financieel advies",
+  "SEH Erkend Financieel Adviseur",
+  "Financiële dienstverlening onder AFM-vergunning",
+  "Particulier en zakelijk verzekeringsadvies",
+  "Persoonlijk advies via videobellen",
+];
+
+const ONLINE_BENEFITS = [
+  "Rechtstreeks contact met uw financieel adviseur",
+  "Geen reistijd of kantoorbezoek nodig",
+  "Flexibele afspraken",
+  "Persoonlijke uitleg over uw verzekeringen",
+  "Advies afgestemd op uw situatie",
+];
+
+const GUIDES = [
+  {
+    title: "Welke verzekeringen heeft uw onderneming nodig?",
+    text: "Ontdek welke zakelijke verzekeringen relevant kunnen zijn voor ondernemers en waar u op moet letten bij het afdekken van bedrijfsrisico's.",
+    href: "/nieuws/welke-verzekeringen-heeft-uw-onderneming-nodig",
+  },
+  {
+    title: "Verzekeringen bij uw hypotheek",
+    text: "Lees meer over risicoverzekeringen, spaarverzekeringen en andere verzekeringen die een rol kunnen spelen bij uw hypotheek.",
+    href: "/nieuws/verzekeringen-bij-uw-hypotheek",
+  },
+  {
+    title: "Wat kunt u als particulier verzekeren?",
+    text: "Ontdek welke particuliere verzekeringen er zijn voor uw woning, bezittingen, aansprakelijkheid, auto en dagelijks leven.",
+    href: "/nieuws/wat-kunt-u-als-particulier-verzekeren",
+  },
+];
+
+const FAQS = [
+  {
+    question: "Wat doet een onafhankelijk verzekeringsadviseur?",
+    answer:
+      "Een onafhankelijk verzekeringsadviseur helpt u inzicht te krijgen in uw verzekeringsbehoefte, mogelijke dekking, kosten en voorwaarden. Het advies wordt afgestemd op uw persoonlijke of zakelijke situatie.",
+  },
+  {
+    question: "Welke particuliere verzekeringen heb ik nodig?",
+    answer:
+      "Dat hangt af van uw woonsituatie, gezin, bezittingen en financiële risico's. Veelvoorkomende particuliere verzekeringen zijn woonhuis-, inboedel-, aansprakelijkheids- en autoverzekeringen.",
+  },
+  {
+    question: "Welke verzekeringen heb ik nodig als ondernemer?",
+    answer:
+      "De benodigde bedrijfsverzekeringen hangen af van uw werkzaamheden, bedrijfsmiddelen, personeel en zakelijke risico's. Een verzekeringsgesprek helpt u inzicht te krijgen in welke verzekeringen relevant zijn.",
+  },
+  {
+    question: "Wat is het verschil tussen een schadeverzekering en een risicoverzekering?",
+    answer:
+      "Een schadeverzekering biedt binnen de polisvoorwaarden dekking tegen bepaalde financiële schade. Een risicoverzekering kan een afgesproken uitkering bieden wanneer een specifieke verzekerde gebeurtenis plaatsvindt.",
+  },
+  {
+    question: "Wat is het verschil tussen een woonhuisverzekering en een inboedelverzekering?",
+    answer:
+      "Een woonhuisverzekering, ook wel opstalverzekering genoemd, verzekert doorgaans de woning zelf. Een inboedelverzekering biedt dekking voor persoonlijke bezittingen in uw woning, afhankelijk van de polisvoorwaarden.",
+  },
+  {
+    question: "Welke verzekeringen horen bij een hypotheek?",
+    answer:
+      "Dat hangt af van uw hypotheekvoorwaarden en persoonlijke situatie. Een woonhuisverzekering en bepaalde risicoverzekeringen kunnen hierbij een belangrijke rol spelen.",
+  },
+  {
+    question: "Kan ik meerdere verzekeringen in één pakket afsluiten?",
+    answer:
+      "Ja. Bij Haruna kunt u advies krijgen over afzonderlijke verzekeringen en verzekeringspakketten. Een pakket kan meer overzicht en mogelijk een premiekorting bieden.",
+  },
+  {
+    question: "Kan ik mijn bestaande verzekeringen laten beoordelen?",
+    answer:
+      "Ja. Wij bekijken samen met u uw bestaande verzekeringen, dekking en financiële risico's om inzicht te krijgen in de mogelijkheden.",
+  },
+  {
+    question: "Regelt Haruna ook het beheer van mijn verzekeringen?",
+    answer: "Ja. Haruna verzorgt het beheer van uw verzekeringen, zodat u hiervoor een centraal aanspreekpunt heeft.",
+  },
+  {
+    question: "Hoe kan ik schade melden?",
+    answer:
+      "U kunt uw schade melden via schade@haruna.nl. Vermeld uw polisnummer en een korte omschrijving van de schade.",
+  },
+  {
+    question: "Wat kost verzekeringsadvies?",
+    answer:
+      "De kosten hangen af van uw verzekeringsvraag en de benodigde dienstverlening. Tijdens een vrijblijvend kennismakingsgesprek bespreken wij uw situatie en de mogelijke vervolgstappen.",
+  },
+  {
+    question: "Kan ik online verzekeringsadvies krijgen?",
+    answer:
+      "Ja. Bij Haruna kunt u uw particuliere of zakelijke verzekeringen bespreken tijdens een persoonlijk videogesprek.",
+  },
+  {
+    question: "Is het eerste verzekeringsgesprek vrijblijvend?",
+    answer:
+      "Ja. Het eerste kennismakingsgesprek is gratis en vrijblijvend. U beslist daarna of u gebruik wilt maken van verdere dienstverlening.",
+  },
+];
+
+const structuredData = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "@id": `${PAGE_URL}#breadcrumb`,
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Home", item: "https://haruna.nl" },
+        { "@type": "ListItem", position: 2, name: "Verzekeringen", item: PAGE_URL },
+      ],
+    },
+    {
+      "@type": "Service",
+      "@id": `${PAGE_URL}#service`,
+      name: "Onafhankelijk verzekeringsadvies",
+      serviceType: "Verzekeringsadvies",
+      description: DESCRIPTION,
+      provider: { "@id": "https://haruna.nl/#organization" },
+      areaServed: { "@type": "Country", name: "Netherlands" },
+      url: PAGE_URL,
+    },
+    {
+      "@type": "FAQPage",
+      "@id": `${PAGE_URL}#faq`,
+      mainEntity: FAQS.map((item) => ({
+        "@type": "Question",
+        name: item.question,
+        acceptedAnswer: { "@type": "Answer", text: item.answer },
+      })),
+    },
+  ],
+};
+
+function BulletList({ items }: { items: string[] }) {
+  return (
+    <ul className="mt-4 space-y-2 list-none p-0 m-0">
+      {items.map((item) => (
+        <li key={item} className="flex items-start gap-3 text-nbg-blue/85 text-[16px]">
+          <span className="w-1.5 h-1.5 rounded-full bg-nbg-green shrink-0 mt-2.5" aria-hidden />
+          <span>{item}</span>
+        </li>
+      ))}
+    </ul>
+  );
+}
 
 export default function VerzekeringenPage() {
   return (
     <>
       <Header />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
 
       <main>
-        {/* Hero */}
-        <section className="bg-nbg-lighter-green pt-12 lg:pt-20 pb-14 lg:pb-20">
+        <section className="bg-nbg-lighter-green pt-5 sm:pt-6 lg:pt-7 pb-10 lg:pb-12">
           <div className="max-w-[1140px] mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="grid grid-cols-1 lg:grid-cols-[1fr_420px] gap-10 lg:gap-14 items-start">
-              <div>
-                <p className="text-nbg-primary font-semibold text-sm uppercase tracking-wider mb-3">Verzekeringen</p>
-                <h1 className="text-nbg-blue text-3xl sm:text-4xl lg:text-5xl xl:text-[3rem] font-bold tracking-tight max-w-2xl">
-                  Verzekeringen – zekerheid die bij u past
-                </h1>
-                <p className="mt-5 text-nbg-blue/80 text-[17px] lg:text-lg leading-relaxed max-w-xl">
-                  Zakelijk, voor uw hypotheek of particulier: wij helpen u met de juiste verzekeringen. Online advies, helder en zonder gedoe.
-                </p>
-                <div className="mt-8 flex flex-wrap gap-4">
-                  <Link
-                    href="/contact"
-                    className="inline-flex items-center gap-2 rounded-lg bg-nbg-green text-white font-semibold text-[15px] px-6 py-3.5 hover:bg-nbg-green/90 transition-colors shadow-[0_4px_14px_rgba(118,163,72,0.3)]"
-                  >
-                    Bespreek mijn verzekeringen
-                    <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" /></svg>
+            <nav aria-label="Breadcrumb" className="mb-3 text-sm text-nbg-blue/70">
+              <ol className="flex flex-wrap items-center gap-2 list-none p-0 m-0">
+                <li>
+                  <Link href="/" className="hover:underline">
+                    Home
                   </Link>
-                  <a
+                </li>
+                <li aria-hidden>/</li>
+                <li className="text-nbg-blue font-medium">Verzekeringen</li>
+              </ol>
+            </nav>
+            <div className="grid grid-cols-1 lg:grid-cols-[3fr_2fr] gap-8 lg:gap-10 items-start">
+              <div>
+                <p className="text-nbg-primary font-semibold text-sm uppercase tracking-wider mb-2">
+                  Onafhankelijk · Persoonlijk · Deskundig
+                </p>
+                <h1 className="text-nbg-blue text-[1.85rem] sm:text-4xl lg:text-[2.5rem] font-bold tracking-tight leading-[1.15] max-w-2xl">
+                  Onafhankelijk verzekeringsadvies in Nederland
+                </h1>
+                <p className="mt-3 text-nbg-blue/80 text-[17px] leading-relaxed max-w-xl">
+                  Uw woning, gezin of onderneming goed verzekeren? Bij Haruna krijgt u persoonlijk advies over particuliere
+                  verzekeringen, zakelijke verzekeringen en verzekeringen bij uw hypotheek.
+                </p>
+                <p className="mt-2 text-nbg-blue/80 text-[17px] leading-relaxed max-w-xl">
+                  Online verzekeringsadvies, afgestemd op uw financiële situatie en de risico&apos;s die u wilt afdekken.
+                </p>
+                <div className="mt-5 flex flex-wrap lg:flex-nowrap gap-3">
+                  <LeadButton
+                    onderwerp="verzekeringen"
+                    plek="verzekeringen-hero"
+                    className="inline-flex items-center justify-center gap-2 rounded-lg bg-nbg-green text-white font-semibold text-[15px] px-5 py-3 hover:bg-nbg-green/90 transition-colors shadow-[0_4px_14px_rgba(118,163,72,0.3)]"
+                  >
+                    Vraag vrijblijvend verzekeringsadvies aan
+                  </LeadButton>
+                  <Link
                     href="#schade"
-                    className="inline-flex items-center gap-2 rounded-lg border-2 border-nbg-primary text-nbg-primary font-semibold text-[15px] px-6 py-3.5 hover:bg-nbg-primary hover:text-white transition-colors"
+                    className="inline-flex items-center justify-center gap-2 rounded-lg border-2 border-nbg-primary text-nbg-primary font-semibold text-[15px] px-5 py-3 hover:bg-nbg-primary hover:text-white transition-colors"
                   >
                     Schade melden
-                  </a>
-                </div>
-                <p className="mt-8 text-nbg-blue/70 text-sm">
-                  Snel naar:{" "}
-                  <Link href="#zakelijk" className="text-nbg-green font-medium hover:underline">Zakelijk</Link>
-                  {" · "}
-                  <Link href="#hypotheek" className="text-nbg-green font-medium hover:underline">Voor uw hypotheek</Link>
-                  {" · "}
-                  <Link href="#particulier" className="text-nbg-green font-medium hover:underline">Particulier</Link>
-                  {" · "}
-                  <Link href="#schade" className="text-nbg-green font-medium hover:underline">Schade melden</Link>
-                </p>
-              </div>
-              <div className="p-6 sm:p-7 rounded-2xl bg-white border border-nbg-light-gray/60 shadow-[0_4px_20px_rgba(0,0,0,0.08)]">
-                <h3 className="text-nbg-blue font-bold text-lg m-0 mb-2">Verzekeringscheck</h3>
-                <p className="text-nbg-blue/80 text-[15px] m-0 mb-4">
-                  Twijfelt u over uw dekking? In een korte situatiecheck brengen we in 20 minuten uw belangrijkste risico&apos;s in kaart.
-                </p>
-                <ul className="space-y-1.5 mb-5 text-nbg-blue/85 text-sm">
-                  <li className="flex items-center gap-2">
-                    <span className="w-1.5 h-1.5 rounded-full bg-nbg-green shrink-0" aria-hidden />
-                    Zakelijk – uw bedrijf beschermd
-                  </li>
-                  <li className="flex items-center gap-2">
-                    <span className="w-1.5 h-1.5 rounded-full bg-nbg-green shrink-0" aria-hidden />
-                    Particulier – woonhuis, auto, reizen
-                  </li>
-                  <li className="flex items-center gap-2">
-                    <span className="w-1.5 h-1.5 rounded-full bg-nbg-green shrink-0" aria-hidden />
-                    Voor uw hypotheek – passende zekerheid
-                  </li>
-                </ul>
-                <Link
-                  href="/contact"
-                  className="inline-flex items-center justify-center gap-2 rounded-lg bg-nbg-green text-white font-semibold text-[15px] px-5 py-3 w-full hover:bg-nbg-green/90 transition-colors"
-                >
-                  Laat mijn situatie checken
-                </Link>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* USP strip */}
-        <section className="bg-nbg-green text-white py-4 px-4">
-          <div className="max-w-[1140px] mx-auto">
-            <div className="flex flex-wrap justify-evenly items-center gap-y-3 gap-x-2">
-              <p className="text-[17px] m-0">Onafhankelijk hypotheekadvies</p>
-              <span className="w-1.5 h-1.5 rounded-full bg-white/70 shrink-0 hidden sm:block" aria-hidden />
-              <p className="text-[17px] m-0">Zakelijk & particulier</p>
-              <span className="w-1.5 h-1.5 rounded-full bg-white/70 shrink-0 hidden sm:block" aria-hidden />
-              <p className="text-[17px] m-0">Online & videobellen</p>
-              <span className="w-1.5 h-1.5 rounded-full bg-white/70 shrink-0 hidden sm:block" aria-hidden />
-              <p className="text-[17px] m-0">Volledige transparantie over kosten.</p>
-            </div>
-          </div>
-        </section>
-
-        {/* Zakelijk */}
-        <section id="zakelijk" className="py-14 lg:py-20 bg-white scroll-mt-20">
-          <div className="max-w-[1140px] mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14">
-              <div className="lg:col-span-7">
-                <div className="border-l-4 border-nbg-green pl-5 mb-6">
-                  <h2 className="text-nbg-blue text-2xl lg:text-3xl font-bold m-0">Zakelijk</h2>
-                </div>
-                <p className="text-nbg-blue/85 text-[17px] leading-relaxed mb-6">
-                  Als ondernemer wilt u uw bedrijf goed beschermen. Wij kijken samen met u welke risico&apos;s er spelen en welke verzekeringen daarbij passen. Denk aan:
-                </p>
-                <ul className="space-y-2 text-nbg-blue/85 text-[17px]">
-                  <li className="flex items-start gap-2">
-                    <span className="w-1.5 h-1.5 rounded-full bg-nbg-green shrink-0 mt-2" aria-hidden />
-                    Brand, diefstal en overval
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <span className="w-1.5 h-1.5 rounded-full bg-nbg-green shrink-0 mt-2" aria-hidden />
-                    Schade aan pand of inventaris
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <span className="w-1.5 h-1.5 rounded-full bg-nbg-green shrink-0 mt-2" aria-hidden />
-                    Juridische zaken
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <span className="w-1.5 h-1.5 rounded-full bg-nbg-green shrink-0 mt-2" aria-hidden />
-                    Ziekte van uzelf of personeel
-                  </li>
-                </ul>
-                <p className="mt-6 text-nbg-blue/85 text-[17px] leading-relaxed">
-                  Ook voor voorzieningen rond ziekte, ongeval of uw pensioen als ondernemer helpen we u graag. Heeft u vragen? Neem gerust contact op.
-                </p>
-              </div>
-              <div className="lg:col-span-5 flex items-start">
-                <div className="bg-nbg-lighter-green/60 rounded-2xl p-6 border border-nbg-light-gray/50 w-full">
-                  <p className="text-nbg-blue font-semibold text-[15px] m-0 mb-2">Advies op maat</p>
-                  <p className="text-nbg-blue/80 text-[15px] m-0 mb-4">
-                    Wilt u weten welke verzekeringen echt nodig zijn voor uw bedrijf? In een korte situatiecheck krijgt u direct overzicht.
-                  </p>
-                  <Link
-                    href="/contact"
-                    className="inline-flex items-center gap-2 rounded-lg border-2 border-nbg-primary text-nbg-primary font-semibold text-[15px] px-5 py-3 hover:bg-nbg-primary hover:text-white transition-colors"
-                  >
-                    Plan een gesprek over bedrijfsverzekeringen
                   </Link>
                 </div>
+                <p className="mt-2 text-nbg-blue/70 text-sm">Het eerste kennismakingsgesprek is vrijblijvend.</p>
               </div>
-            </div>
-          </div>
-        </section>
-
-        {/* Voor uw hypotheek */}
-        <section id="hypotheek" className="py-14 lg:py-20 bg-nbg-lighter-green scroll-mt-20">
-          <div className="max-w-[1140px] mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14">
-              <div className="lg:col-span-7">
-                <div className="border-l-4 border-nbg-green pl-5 mb-6">
-                  <h2 className="text-nbg-blue text-2xl lg:text-3xl font-bold m-0">Voor uw hypotheek</h2>
-                </div>
-                <p className="text-nbg-blue/85 text-[17px] leading-relaxed mb-6">
-                  Een hypotheek is persoonlijk. Daarom kijken we niet alleen naar de rente, maar ook naar uw situatie: gezin, eigen middelen, zekerheden en plannen. Zo krijgt u advies dat echt bij u past.
-                </p>
-                <p className="text-nbg-blue/85 text-[17px] leading-relaxed mb-6">
-                  Huis kopen of hypotheek oversluiten? Wij leggen de mogelijkheden uit en denken mee over spaar- en risicoverzekeringen, hypotheekrisicoverzekering, uitvaartverzekering en meer. Ook zakelijke schadeverzekeringen regelen we voor u.
-                </p>
-                <ul className="flex flex-wrap gap-2 mb-6">
-                  {["Spaarverzekeringen", "Risicoverzekeringen", "Hypotheekrisicoverzekering", "Uitvaartverzekering", "Studieverzekeringen"].map((item) => (
-                    <li key={item}>
-                      <span className="inline-block py-2 px-4 rounded-full bg-white/80 text-nbg-blue text-[15px] font-medium border border-nbg-light-gray/50">
-                        {item}
-                      </span>
+              <div className="p-5 sm:p-6 rounded-2xl bg-white border border-nbg-light-gray/60 shadow-[0_4px_20px_rgba(0,0,0,0.08)]">
+                <h3 className="text-nbg-blue font-bold text-lg m-0 mb-3">Waar kunnen wij u mee helpen?</h3>
+                <ul className="space-y-1.5 mb-5 text-nbg-blue/85 text-sm list-none p-0 m-0">
+                  {OVERVIEW_ITEMS.map((item) => (
+                    <li key={item} className="flex items-center gap-2">
+                      <span className="w-1.5 h-1.5 rounded-full bg-nbg-green shrink-0" aria-hidden />
+                      {item}
                     </li>
                   ))}
                 </ul>
-                <Link
-                  href="/hypotheken"
-                  className="inline-flex items-center gap-2 text-nbg-green font-semibold hover:underline"
+                <LeadButton
+                  onderwerp="verzekeringen"
+                  plek="verzekeringen-overzicht"
+                  className="inline-flex items-center justify-center gap-2 rounded-lg bg-nbg-green text-white font-semibold text-[15px] px-5 py-3 w-full hover:bg-nbg-green/90 transition-colors"
                 >
-                  Meer over hypotheken
-                  <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" /></svg>
-                </Link>
-              </div>
-              <div className="lg:col-span-5 flex items-start">
-                <div className="bg-white/80 rounded-2xl p-6 border border-nbg-light-gray/50 w-full shadow-[0_4px_20px_rgba(0,0,0,0.06)]">
-                  <p className="text-nbg-blue font-semibold text-[15px] m-0 mb-2">Advies op maat</p>
-                  <p className="text-nbg-blue/80 text-[15px] m-0 mb-4">
-                    Past uw huidige dekking nog bij uw hypotheek? We lopen het in een korte situatiecheck gericht met u door.
-                  </p>
-                  <Link
-                    href="/contact"
-                    className="inline-flex items-center justify-center gap-2 rounded-lg border-2 border-nbg-primary text-nbg-primary font-semibold text-[15px] px-5 py-3 w-full hover:bg-nbg-primary hover:text-white transition-colors"
-                  >
-                    Laat mijn situatie checken
-                  </Link>
-                </div>
+                  Bespreek uw verzekeringen
+                </LeadButton>
               </div>
             </div>
           </div>
         </section>
 
-        {/* Particulier */}
-        <section id="particulier" className="py-14 lg:py-20 bg-white scroll-mt-20">
-          <div className="max-w-[1140px] mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14">
-              <div className="lg:col-span-7">
-                <div className="border-l-4 border-nbg-green pl-5 mb-6">
-                  <h2 className="text-nbg-blue text-2xl lg:text-3xl font-bold m-0">Particulier</h2>
-                </div>
-                <p className="text-nbg-blue/85 text-[17px] leading-relaxed mb-6">
-                  Voor uw huis en dagelijks leven: wij helpen u met verzekeringen die u echt nodig heeft. Bijvoorbeeld:
-                </p>
-                <ul className="space-y-2 text-nbg-blue/85 text-[17px] mb-6">
-                  <li className="flex items-start gap-2">
-                    <span className="w-1.5 h-1.5 rounded-full bg-nbg-green shrink-0 mt-2" aria-hidden />
-                    Woonhuis en inboedel
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <span className="w-1.5 h-1.5 rounded-full bg-nbg-green shrink-0 mt-2" aria-hidden />
-                    Aansprakelijkheid
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <span className="w-1.5 h-1.5 rounded-full bg-nbg-green shrink-0 mt-2" aria-hidden />
-                    Auto, rechtsbijstand, ongevallen en reizen
-                  </li>
-                </ul>
-                <p className="text-nbg-blue/85 text-[17px] leading-relaxed">
-                  U kunt verzekeringen in een pakket afnemen of los. Wij regelen het beheer – u heeft er geen omkijken naar. Vaak tegen een vast maandbedrag. Ook in pakketvorm, dus vaak met korting. Vraag vrijblijvend een berekening aan.
-                </p>
-              </div>
-              <div className="lg:col-span-5 flex items-start">
-                <div className="bg-nbg-lighter-green/60 rounded-2xl p-6 border border-nbg-light-gray/50 w-full">
-                  <p className="text-nbg-blue font-semibold text-[15px] m-0 mb-2">Berekening op maat</p>
-                  <p className="text-nbg-blue/80 text-[15px] m-0 mb-4">
-                    Laat uitrekenen welke dekking u nodig heeft en wat het kost.
-                  </p>
-                  <Link
-                    href="/contact"
-                    className="inline-flex items-center gap-2 rounded-lg border-2 border-nbg-primary text-nbg-primary font-semibold text-[15px] px-5 py-3 hover:bg-nbg-primary hover:text-white transition-colors"
-                  >
-                    Bespreek mijn verzekeringen
-                  </Link>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* Handige gidsen over verzekeringen */}
-        <section className="bg-nbg-lighter-green py-12 lg:py-16">
-          <div className="max-w-[1140px] mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="flex flex-wrap justify-between items-end gap-4 mb-8">
-              <h2 className="text-nbg-blue text-2xl font-bold m-0">Handige gidsen over verzekeringen</h2>
-              <Link href="/nieuws" className="text-nbg-primary font-medium text-[17px] hover:underline inline-flex items-center gap-1">
-                Meer artikelen
-                <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 320 512"><path d="M305 239c9.4 9.4 9.4 24.6 0 33.9L113 465c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9l175-175L79 81c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0L305 239z" /></svg>
-              </Link>
-            </div>
-            <ul className="grid grid-cols-1 md:grid-cols-3 gap-6 list-none p-0 m-0 items-stretch">
-              {VERZEKERING_GUIDES.map((guide) => (
-                <li key={guide.title} className="flex">
-                  <article className="bg-white rounded-2xl overflow-hidden shadow-[0_4px_20px_rgba(0,0,0,0.06)] border border-nbg-light-gray/50 hover:shadow-[0_6px_24px_rgba(0,0,0,0.08)] transition-shadow flex flex-col w-full">
-                    <div className="aspect-[2/1] shrink-0 overflow-hidden bg-nbg-lighter-green/80">
-                      {guide.image ? (
-                        <img src={guide.image} alt="" className="w-full h-full object-cover" />
-                      ) : (
-                        <div className="w-full h-full flex items-center justify-center">
-                          <svg className="w-12 h-12 text-nbg-green/50" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" /></svg>
-                        </div>
-                      )}
-                    </div>
-                    <div className="p-6 flex flex-col flex-1">
-                      <h3 className="text-nbg-blue text-lg font-bold leading-snug">
-                        <Link href={guide.href} className="text-nbg-blue hover:text-nbg-green">
-                          {guide.title}
-                        </Link>
-                      </h3>
-                      <p className="mt-2 text-nbg-blue/80 text-[15px] line-clamp-2 flex-1">{guide.description}</p>
-                      <Link href={guide.href} className="inline-block mt-3 text-nbg-green font-medium text-[15px] hover:underline shrink-0">
-                        Lees meer →
-                      </Link>
-                    </div>
-                  </article>
-                </li>
+        <section className="bg-nbg-green text-white py-4 px-4">
+          <div className="max-w-[1140px] mx-auto">
+            <div className="flex flex-wrap justify-evenly items-center gap-y-3 gap-x-2">
+              {[
+                "Onafhankelijk verzekeringsadvies",
+                "Zakelijk & particulier",
+                "Online via videobellen",
+                "Duidelijkheid over kosten",
+              ].map((item, index) => (
+                <span key={item} className="contents">
+                  {index > 0 ? <span className="w-1.5 h-1.5 rounded-full bg-white/70 shrink-0 hidden sm:block" aria-hidden /> : null}
+                  <p className="text-[17px] m-0">{item}</p>
+                </span>
               ))}
-            </ul>
-          </div>
-        </section>
-
-        {/* Schade melden */}
-        <section id="schade" className="py-14 lg:py-20 bg-nbg-blue scroll-mt-20">
-          <div className="max-w-[1140px] mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14">
-              <div className="lg:col-span-7">
-                <div className="border-l-4 border-nbg-green pl-5 mb-6">
-                  <h2 className="text-white text-2xl lg:text-3xl font-bold m-0">Schade melden</h2>
-                </div>
-                <p className="text-white/90 text-[17px] leading-relaxed mb-4">
-                  Heeft u schade? Meld het ons zo snel mogelijk. Mail ons met uw polisnummer en een korte omschrijving van de schade. We verwerken uw melding en nemen contact met u op. Binnen drie werkdagen ontvangt u een bevestiging met een schadenummer, waarmee u de voortgang kunt volgen.
-                </p>
-                <p className="text-white/80 text-[15px] m-0">
-                  Stuur een e-mail naar{" "}
-                  <a href="mailto:schade@haruna.nl" className="text-nbg-green font-medium hover:underline">schade@haruna.nl</a>.
-                </p>
-              </div>
-              <div className="lg:col-span-5">
-                <div className="bg-white rounded-2xl p-6 lg:p-8 border border-white/20 shadow-[0_4px_20px_rgba(0,0,0,0.15)]">
-                  <h3 className="text-nbg-blue font-bold text-lg m-0 mb-2">Schade melden</h3>
-                  <p className="text-nbg-blue/80 text-[15px] m-0 mb-4">
-                    Mail ons met uw polisnummer en de informatie over de schade. We nemen zo snel mogelijk contact op.
-                  </p>
-                  <a
-                    href="mailto:schade@haruna.nl"
-                    className="inline-flex items-center gap-2 rounded-lg bg-nbg-green text-white font-semibold text-[15px] px-5 py-3 hover:bg-nbg-green/90 transition-colors"
-                  >
-                    <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" /></svg>
-                    schade@haruna.nl
-                  </a>
-                </div>
-              </div>
             </div>
           </div>
         </section>
 
-        {/* Contact – Harm Jan Schouwstra */}
-        <section className="pt-12 pb-6 lg:pt-14 lg:pb-8 bg-white">
+        <section className="bg-white py-16 lg:py-20">
           <div className="max-w-[1140px] mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="flex flex-col lg:flex-row gap-6 lg:gap-10 items-center">
-              <div className="flex flex-shrink-0 flex-col items-center gap-3 lg:items-end">
-                <div className="flex flex-col items-center gap-3">
-                  <div className="w-40 h-40 lg:w-[230px] lg:h-[230px] rounded-full overflow-hidden bg-nbg-light-gray ring-4 ring-nbg-lighter-green/50">
-                    <img
-                      src="https://soaacpusdhyxwucjhhpy.supabase.co/storage/v1/object/public/haruna/harmjan%20schouwstra.png"
-                      alt="Harm Jan Schouwstra – adviseur"
-                      width={230}
-                      height={230}
-                      className="w-full h-full object-cover"
-                    />
+            <div className="max-w-3xl mb-10">
+              <h2 className="text-nbg-blue text-2xl lg:text-3xl font-bold m-0 mb-4">
+                Verzekeringsadvies voor uw persoonlijke en zakelijke situatie
+              </h2>
+              <p className="text-nbg-blue/85 text-[17px] leading-relaxed m-0">
+                Welke verzekeringen heeft u nodig en welke risico&apos;s wilt u afdekken? Bij Haruna kijken wij naar uw
+                persoonlijke of zakelijke situatie en helpen wij u passende verzekeringsmogelijkheden te vinden.
+              </p>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch">
+              {MAIN_CATEGORIES.map((category) => (
+                <article
+                  key={category.title}
+                  className="rounded-2xl p-6 sm:p-7 flex flex-col h-full shadow-[0_4px_20px_rgba(0,0,0,0.06)] border border-nbg-light-gray/50 bg-white"
+                >
+                  <h3 className="text-nbg-blue text-xl font-bold m-0 mb-3">{category.title}</h3>
+                  {category.paragraphs.map((paragraph) => (
+                    <p key={paragraph} className="text-nbg-blue/85 text-[16px] leading-relaxed m-0 mb-3">
+                      {paragraph}
+                    </p>
+                  ))}
+                  <div className="mt-auto pt-4">
+                    <LeadButton onderwerp="verzekeringen" plek={category.plek} className={cardCtaClass}>
+                      {category.cta}
+                    </LeadButton>
                   </div>
-                  <span className="text-nbg-blue font-medium text-[17px]">Harm Jan Schouwstra</span>
-                </div>
-              </div>
-              <div className="flex-1">
-                <h2 className="text-nbg-blue text-2xl lg:text-3xl font-bold mb-4">
-                  Wilt u weten of uw dekking nog klopt?<br />
-                  Bespreek uw verzekeringen en krijg snel duidelijkheid.
-                </h2>
-                <div className="flex flex-wrap gap-3 mb-3">
-                  <Link
-                    href="/contact"
-                    className="inline-flex items-center gap-2 rounded-lg border-2 border-nbg-primary text-nbg-primary font-semibold text-[15px] px-6 py-3.5 hover:bg-nbg-primary hover:text-white transition-colors"
-                  >
-                    Plan een gesprek over verzekeringen
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section id="particulier" className="bg-nbg-lighter-green py-16 lg:py-20 scroll-mt-20">
+          <div className="max-w-[1140px] mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="max-w-3xl mb-10">
+              <h2 className="text-nbg-blue text-2xl lg:text-3xl font-bold m-0 mb-4">
+                Particuliere verzekeringen voor uw woning en dagelijks leven
+              </h2>
+              <p className="text-nbg-blue/85 text-[17px] leading-relaxed m-0 mb-3">
+                Een passende particuliere verzekering helpt u de financiële gevolgen van onverwachte gebeurtenissen te
+                beperken.
+              </p>
+              <p className="text-nbg-blue/85 text-[17px] leading-relaxed m-0">
+                Bij Haruna krijgt u advies over verschillende particuliere schadeverzekeringen en andere verzekeringen voor uw
+                persoonlijke situatie.
+              </p>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch">
+              {PRIVATE_CATEGORIES.map((category) => (
+                <article
+                  key={category.title}
+                  className="rounded-2xl p-6 sm:p-7 flex flex-col h-full min-h-[22rem] shadow-[0_4px_20px_rgba(0,0,0,0.06)] border border-nbg-light-gray/50 bg-white"
+                >
+                  <h3 className="text-nbg-blue text-xl font-bold m-0 mb-3">{category.title}</h3>
+                  {category.paragraphs.map((paragraph) => (
+                    <p key={paragraph} className="text-nbg-blue/85 text-[16px] leading-relaxed m-0 mb-3 last:mb-0">
+                      {paragraph}
+                    </p>
+                  ))}
+                </article>
+              ))}
+            </div>
+            <div className="mt-8">
+              <LeadButton onderwerp="verzekeringen" plek="verzekeringen-particulier-grid" className={primaryClass}>
+                Vraag advies over uw particuliere verzekeringen
+              </LeadButton>
+            </div>
+          </div>
+        </section>
+
+        <section id="zakelijk" className="bg-white py-16 lg:py-20 scroll-mt-20">
+          <div className="max-w-[1140px] mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="max-w-3xl mb-10">
+              <h2 className="text-nbg-blue text-2xl lg:text-3xl font-bold m-0 mb-4">Zakelijke verzekeringen voor ondernemers</h2>
+              <p className="text-nbg-blue/85 text-[17px] leading-relaxed m-0 mb-3">
+                Als ondernemer krijgt u te maken met uiteenlopende financiële en bedrijfsrisico&apos;s. Schade aan uw
+                bedrijfspand, diefstal, juridische conflicten of ziekte kunnen gevolgen hebben voor uw onderneming.
+              </p>
+              <p className="text-nbg-blue/85 text-[17px] leading-relaxed m-0">
+                Bij Haruna kijken wij samen met u welke risico&apos;s relevant zijn en welke zakelijke verzekeringen daarbij
+                passen.
+              </p>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
+              {BUSINESS_CATEGORIES.map((category) => (
+                <article
+                  key={category.title}
+                  className="rounded-2xl p-6 sm:p-7 flex flex-col h-full shadow-[0_4px_20px_rgba(0,0,0,0.06)] border border-nbg-light-gray/50 bg-white"
+                >
+                  <h3 className="text-nbg-blue text-xl font-bold m-0 mb-3">{category.title}</h3>
+                  {category.paragraphs.map((paragraph) => (
+                    <p key={paragraph} className="text-nbg-blue/85 text-[16px] leading-relaxed m-0 mb-3 last:mb-0">
+                      {paragraph}
+                    </p>
+                  ))}
+                </article>
+              ))}
+            </div>
+            <div className="mt-8">
+              <LeadButton onderwerp="verzekeringen" plek="verzekeringen-zakelijk-grid" className={primaryClass}>
+                Vraag vrijblijvend advies over bedrijfsverzekeringen
+              </LeadButton>
+            </div>
+          </div>
+        </section>
+
+        <section id="hypotheek" className="bg-nbg-lighter-green py-16 lg:py-20 scroll-mt-20">
+          <div className="max-w-[1140px] mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1.35fr)_minmax(300px,0.85fr)] gap-8 lg:gap-10 items-stretch">
+              <div>
+                <h2 className="text-nbg-blue text-2xl lg:text-3xl font-bold m-0 mb-4">Verzekeringen bij uw hypotheek</h2>
+                <p className="text-nbg-blue/85 text-[17px] leading-relaxed m-0 mb-3">
+                  Een hypotheek afsluiten gaat verder dan het financieren van uw woning. Ook uw inkomen, gezinssituatie en
+                  financiële zekerheid spelen een belangrijke rol.
+                </p>
+                <p className="text-nbg-blue/85 text-[17px] leading-relaxed m-0 mb-3">
+                  Bij Haruna bekijken wij uw hypotheek en verzekeringsbehoefte in samenhang.
+                </p>
+                <p className="text-nbg-blue/85 text-[17px] leading-relaxed m-0 mt-4">
+                  Welke verzekeringen passend zijn, hangt af van uw persoonlijke situatie, bestaande voorzieningen en de
+                  financiële risico&apos;s die u wilt afdekken.
+                </p>
+                <p className="text-nbg-blue/85 text-[17px] leading-relaxed m-0 mt-3">
+                  Wilt u een woning kopen, uw hypotheek oversluiten of uw bestaande verzekeringen opnieuw bekijken? Lees ook
+                  meer over ons{" "}
+                  <Link href="/hypotheken" className={textLinkClass}>
+                    onafhankelijk hypotheekadvies
                   </Link>
-                </div>
-                <p className="text-nbg-blue/80 text-[17px] m-0 mb-1">
-                  Videobellen, e-mail of telefoon – kies wat u het prettigst vindt. Ook buiten kantoortijden bereikbaar.
+                  .
                 </p>
-                <div className="mt-4 pt-4 border-t border-nbg-light-gray flex flex-wrap gap-3">
-                  <span className="inline-flex items-center gap-2 rounded-full bg-nbg-lighter-green/80 text-nbg-blue px-4 py-2 text-[15px] font-medium">
-                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-nbg-green/15 text-nbg-green">
-                      <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" /></svg>
-                    </span>
-                    Veilig & vertrouwd
-                  </span>
-                  <span className="inline-flex items-center gap-2 rounded-full bg-nbg-lighter-green/80 text-nbg-blue px-4 py-2 text-[15px] font-medium">
-                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-nbg-green/15 text-nbg-green">
-                      <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" /></svg>
-                    </span>
-                    Uw gegevens worden vertrouwelijk behandeld
-                  </span>
-                </div>
+                <p className="text-nbg-blue/85 text-[17px] leading-relaxed m-0 mt-3">
+                  Voor vragen over uw inkomen later kunt u ook terecht bij ons{" "}
+                  <Link href="/pensioen" className={textLinkClass}>
+                    pensioenadvies
+                  </Link>
+                  .
+                </p>
               </div>
-            </div>
-          </div>
-        </section>
-
-        {/* Trust strip */}
-        <section className="bg-nbg-lighter-green py-8 lg:py-10">
-          <div className="max-w-[1140px] mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="flex flex-wrap justify-center items-center gap-6 lg:gap-10 text-nbg-blue/90">
-              <span className="inline-flex items-center gap-2 text-[15px] font-medium">
-                <svg className="w-5 h-5 text-nbg-green shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" /></svg>
-                Intakegesprek van 20 minuten
-              </span>
-              <span className="inline-flex items-center gap-2 text-[15px] font-medium">
-                <svg className="w-5 h-5 text-nbg-green shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" /></svg>
-                Online via videobellen
-              </span>
-              <span className="inline-flex items-center gap-2 text-[15px] font-medium">
-                <svg className="w-5 h-5 text-nbg-green shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
-                Ook &apos;s avonds mogelijk
-              </span>
-            </div>
-          </div>
-        </section>
-
-        {/* Contact / Afspraak form */}
-        <section className="py-12 lg:py-16 bg-white">
-          <div className="max-w-[1140px] mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
-              <div className="lg:col-span-7">
-                <div className="bg-nbg-lighter-green/60 rounded-2xl p-6 sm:p-8 lg:p-10 border border-nbg-light-gray/50">
-                  <div className="border-l-4 border-nbg-green pl-5 mb-6">
-                    <h2 className="text-nbg-blue text-xl font-bold m-0">Contact of afspraak</h2>
-                  </div>
-                  <p className="text-nbg-blue/80 text-[17px] mb-6">
-                    Voor hypotheek en wonen:{" "}
-                    <Link href="/situatieschets" className="text-nbg-primary font-semibold hover:underline">
-                      gratis situatiecheck
-                    </Link>
-                    . Heeft u vragen over verzekeringen? Plan een gesprek via het formulier — wij nemen zo snel mogelijk contact met u op.
-                  </p>
-                  <AfspraakMakenForm presetOnderwerp="verzekeringen" />
-                </div>
-              </div>
-              <aside className="lg:col-span-5 space-y-6">
-                <div className="bg-nbg-blue text-white rounded-2xl p-6 lg:p-8">
-                  <h3 className="text-lg font-bold m-0">Direct contact</h3>
-                  <p className="mt-3 text-white/85 text-[15px] leading-relaxed m-0">
-                    Ook bereikbaar via telefoon of e-mail voor spoedvragen.
-                  </p>
-                  <ul className="mt-6 space-y-4 list-none p-0 m-0">
-                    <li>
-                      <a href="tel:0786849331" className="flex items-center gap-3 text-white/95 hover:text-white transition-colors">
-                        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white/15 text-nbg-green">
-                          <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
-                        </span>
-                        <span className="font-medium">078 684 93 31</span>
-                      </a>
-                    </li>
-                    <li>
-                      <a href="mailto:contact@haruna.nl" className="flex items-center gap-3 text-white/95 hover:text-white transition-colors">
-                        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white/15 text-nbg-green">
-                          <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" /></svg>
-                        </span>
-                        <span className="font-medium">contact@haruna.nl</span>
-                      </a>
-                    </li>
-                  </ul>
+              <aside className="rounded-2xl bg-white p-6 sm:p-8 border border-nbg-light-gray/50 shadow-[0_4px_20px_rgba(0,0,0,0.06)] flex flex-col h-full">
+                <p className="text-nbg-blue/85 text-[17px] leading-relaxed m-0">Wij adviseren onder andere over:</p>
+                <BulletList items={MORTGAGE_PRODUCTS} />
+                <div className="mt-auto pt-6">
+                  <LeadButton onderwerp="verzekeringen" plek="verzekeringen-hypotheek" className={`${primaryClass} w-full text-center`}>
+                    Bespreek uw hypotheek en verzekeringen
+                  </LeadButton>
                 </div>
               </aside>
+            </div>
+          </div>
+        </section>
+
+        <section className="bg-white py-16 lg:py-20">
+          <div className="max-w-[1140px] mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="max-w-3xl mb-10">
+              <h2 className="text-nbg-blue text-2xl lg:text-3xl font-bold m-0 mb-4">Schadeverzekeringen en risicoverzekeringen</h2>
+              <p className="text-nbg-blue/85 text-[17px] leading-relaxed m-0">
+                Verzekeringen kunnen verschillende doelen hebben. Het is daarom belangrijk om te begrijpen welke risico&apos;s
+                een verzekering afdekt en onder welke voorwaarden u verzekerd bent.
+              </p>
+            </div>
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-10 items-stretch">
+              <article className="rounded-2xl bg-nbg-lighter-green/70 border border-nbg-light-gray/50 p-6 sm:p-8 flex flex-col h-full">
+                <h3 className="text-nbg-blue text-xl font-bold m-0 mb-3">Wat is een schadeverzekering?</h3>
+                <p className="text-nbg-blue/85 text-[17px] leading-relaxed m-0">
+                  Een schadeverzekering biedt binnen de polisvoorwaarden dekking tegen bepaalde financiële schade.
+                </p>
+                <p className="text-nbg-blue/85 text-[17px] leading-relaxed m-0 mt-4">Voorbeelden zijn:</p>
+                <BulletList items={DAMAGE_EXAMPLES} />
+              </article>
+              <article className="rounded-2xl bg-white p-6 sm:p-8 border border-nbg-light-gray/50 shadow-[0_4px_20px_rgba(0,0,0,0.06)] flex flex-col h-full">
+                <h3 className="text-nbg-blue text-xl font-bold m-0 mb-3">Wat is een risicoverzekering?</h3>
+                <p className="text-nbg-blue/85 text-[17px] leading-relaxed m-0 mb-3">
+                  Een risicoverzekering kan financiële bescherming bieden wanneer een vooraf bepaalde gebeurtenis plaatsvindt,
+                  bijvoorbeeld overlijden.
+                </p>
+                <p className="text-nbg-blue/85 text-[17px] leading-relaxed m-0">
+                  Welke risicoverzekering passend is, hangt af van uw inkomen, gezinssituatie, financiële verplichtingen en
+                  bestaande voorzieningen.
+                </p>
+              </article>
+            </div>
+            <p className="text-nbg-blue/85 text-[17px] leading-relaxed m-0 mt-8">
+              Haruna helpt u inzicht te krijgen in de verschillen tussen verzekeringen en welke mogelijkheden aansluiten bij uw
+              situatie.
+            </p>
+            <div className="mt-6">
+              <LeadButton onderwerp="verzekeringen" plek="verzekeringen-schade-risico" className={primaryClass}>
+                Bespreek welke verzekeringen bij u passen
+              </LeadButton>
+            </div>
+          </div>
+        </section>
+
+        <section className="bg-nbg-lighter-green py-16 lg:py-20">
+          <div className="max-w-[1140px] mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1.15fr)_minmax(280px,0.85fr)] gap-8 lg:gap-10 items-stretch">
+              <div>
+                <h2 className="text-nbg-blue text-2xl lg:text-3xl font-bold m-0 mb-4">
+                  Uw verzekeringen in één pakket of afzonderlijk afsluiten
+                </h2>
+                <p className="text-nbg-blue/85 text-[17px] leading-relaxed m-0 mb-3">
+                  Heeft u meerdere particuliere verzekeringen? Dan kunt u ervoor kiezen om deze afzonderlijk of in een
+                  verzekeringspakket af te sluiten.
+                </p>
+                <p className="text-nbg-blue/85 text-[17px] leading-relaxed m-0 mb-3">
+                  Een verzekeringspakket is niet automatisch voordeliger of beter dan afzonderlijke verzekeringen. De dekking,
+                  voorwaarden en totale kosten blijven belangrijk.
+                </p>
+                <p className="text-nbg-blue/85 text-[17px] leading-relaxed m-0">
+                  Bij Haruna adviseren wij over beide mogelijkheden en verzorgen wij het beheer van uw verzekeringen.
+                </p>
+              </div>
+              <aside className="rounded-2xl bg-white p-6 sm:p-8 border border-nbg-light-gray/50 shadow-[0_4px_20px_rgba(0,0,0,0.06)] flex flex-col h-full">
+                <p className="text-nbg-blue/85 text-[17px] leading-relaxed m-0">Een verzekeringspakket kan voordelen bieden, zoals:</p>
+                <BulletList items={PACKAGE_POINTS} />
+                <div className="mt-auto pt-6">
+                  <LeadButton onderwerp="verzekeringen" plek="verzekeringen-pakket" className={`${primaryClass} w-full text-center`}>
+                    Vraag een persoonlijke verzekeringsberekening aan
+                  </LeadButton>
+                </div>
+              </aside>
+            </div>
+          </div>
+        </section>
+
+        <section className="bg-white py-16 lg:py-20">
+          <div className="max-w-[1140px] mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="rounded-2xl bg-nbg-lighter-green/70 border border-nbg-light-gray/50 p-6 sm:p-8 lg:p-10">
+              <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1.15fr)_minmax(280px,0.85fr)] gap-8 lg:gap-10 items-stretch">
+                <div>
+                  <h2 className="text-nbg-blue text-2xl lg:text-3xl font-bold m-0 mb-4">
+                    Waar moet u op letten bij het afsluiten van een verzekering?
+                  </h2>
+                  <p className="text-nbg-blue/85 text-[17px] leading-relaxed m-0 mb-3">
+                    Een passende verzekering draait om meer dan alleen de premie. Ook de dekking, voorwaarden en eventuele
+                    uitsluitingen bepalen welke bescherming u daadwerkelijk heeft.
+                  </p>
+                  <p className="text-nbg-blue/85 text-[17px] leading-relaxed m-0">
+                    Zo krijgt u meer inzicht in welke verzekeringen aansluiten bij uw behoeften.
+                  </p>
+                </div>
+                <aside className="rounded-2xl bg-white p-6 sm:p-7 border border-nbg-light-gray/50 shadow-[0_4px_20px_rgba(0,0,0,0.06)] h-full">
+                  <h3 className="text-nbg-blue text-lg font-bold m-0">Bij verzekeringsadvies kijken wij onder andere naar:</h3>
+                  <BulletList items={ATTENTION_POINTS} />
+                </aside>
+              </div>
+              <div className="mt-6">
+                <LeadButton onderwerp="verzekeringen" plek="verzekeringen-letten" className={primaryClass}>
+                  Laat uw verzekeringen beoordelen
+                </LeadButton>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section className="bg-nbg-blue py-16 lg:py-20">
+          <div className="max-w-[1140px] mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="max-w-3xl mb-10">
+              <h2 className="text-white text-2xl lg:text-3xl font-bold m-0 mb-4">Hoe werkt verzekeringsadvies bij Haruna?</h2>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-5 items-stretch">
+              <ol className="contents list-none p-0 m-0">
+                {STEPS.map((step, index) => (
+                  <li
+                    key={step.title}
+                    className={`rounded-2xl p-6 shadow-[0_4px_20px_rgba(0,0,0,0.08)] h-full ${
+                      index % 2 === 0 ? "bg-white" : "bg-nbg-lighter-green"
+                    }`}
+                  >
+                    <p className="text-nbg-green font-bold text-sm m-0 mb-2">{index + 1}</p>
+                    <h3 className="text-nbg-blue text-lg font-bold m-0 mb-2">{step.title}</h3>
+                    <p className="text-nbg-blue/80 text-[16px] leading-relaxed m-0">{step.text}</p>
+                  </li>
+                ))}
+              </ol>
+            </div>
+            <div className="mt-8">
+              <LeadButton
+                onderwerp="verzekeringen"
+                plek="verzekeringen-stappen"
+                className="inline-flex items-center justify-center gap-2 rounded-lg bg-white text-nbg-blue font-semibold text-[15px] px-6 py-3.5 hover:bg-white/95 transition-colors"
+              >
+                Plan een vrijblijvend verzekeringsgesprek
+              </LeadButton>
+            </div>
+          </div>
+        </section>
+
+        <section id="schade" className="bg-white py-16 lg:py-20 scroll-mt-20">
+          <div className="max-w-[1140px] mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-10 items-stretch">
+              <div>
+                <h2 className="text-nbg-blue text-2xl lg:text-3xl font-bold m-0 mb-4">Schade melden bij Haruna</h2>
+                <p className="text-nbg-blue/85 text-[17px] leading-relaxed m-0 mb-3">
+                  Heeft u schade en loopt uw verzekering via Haruna? Meld uw schade dan zo snel mogelijk bij ons.
+                </p>
+                <p className="text-nbg-blue/85 text-[17px] leading-relaxed m-0">Vermeld in uw e-mail:</p>
+                <BulletList items={CLAIM_POINTS} />
+                <p className="text-nbg-blue/85 text-[17px] leading-relaxed m-0 mt-4">
+                  Wij verwerken uw schademelding en nemen contact met u op. Binnen drie werkdagen ontvangt u een bevestiging
+                  met een schadenummer waarmee u de voortgang kunt volgen.
+                </p>
+              </div>
+              <aside className="rounded-2xl bg-nbg-lighter-green/70 p-6 sm:p-8 border border-nbg-light-gray/50 flex flex-col h-full">
+                <h3 className="text-nbg-blue text-xl font-bold m-0 mb-3">Schade melden</h3>
+                <p className="text-nbg-blue/85 text-[17px] leading-relaxed m-0 mb-3">
+                  Heeft u schade en loopt uw verzekering via Haruna? Meld uw schade dan zo snel mogelijk bij ons.
+                </p>
+                <p className="text-nbg-blue/85 text-[17px] leading-relaxed m-0">
+                  Wij verwerken uw schademelding en nemen contact met u op. Binnen drie werkdagen ontvangt u een bevestiging
+                  met een schadenummer waarmee u de voortgang kunt volgen.
+                </p>
+                <div className="mt-auto pt-6">
+                  <a href="mailto:schade@haruna.nl" className={`${primaryClass} w-full text-center`}>
+                    Meld uw schade via e-mail
+                  </a>
+                  <p className="mt-3 mb-0">
+                    <a href="mailto:schade@haruna.nl" className={textLinkClass}>
+                      schade@haruna.nl
+                    </a>
+                  </p>
+                </div>
+              </aside>
+            </div>
+          </div>
+        </section>
+
+        <section className="bg-nbg-lighter-green py-16 lg:py-20">
+          <div className="max-w-[1140px] mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="grid grid-cols-1 lg:grid-cols-[280px_1fr] gap-10 items-center">
+              <div className="flex flex-col items-center">
+                <div className="w-40 h-40 lg:w-[230px] lg:h-[230px] rounded-full overflow-hidden bg-nbg-light-gray ring-4 ring-white">
+                  <img
+                    src="https://soaacpusdhyxwucjhhpy.supabase.co/storage/v1/object/public/haruna/harmjan%20schouwstra.png"
+                    alt="Harm Jan Schouwstra, financieel adviseur bij Haruna"
+                    width={230}
+                    height={230}
+                    className="w-full h-full object-cover"
+                  />
+                </div>
+              </div>
+              <div>
+                <h2 className="text-nbg-blue text-2xl lg:text-3xl font-bold m-0 mb-4">Maak kennis met uw financieel adviseur</h2>
+                <h3 className="text-nbg-blue text-xl font-bold m-0 mb-4">
+                  <Link href="/over-ons" className="hover:underline">
+                    Harm Jan Schouwstra
+                  </Link>
+                </h3>
+                <p className="text-nbg-blue/85 text-[17px] leading-relaxed m-0 mb-3">
+                  Een passende verzekering begint met inzicht in uw persoonlijke of zakelijke risico&apos;s.
+                </p>
+                <p className="text-nbg-blue/85 text-[17px] leading-relaxed m-0 mb-3">
+                  Harm Jan Schouwstra helpt particulieren en ondernemers bij het beoordelen van hun verzekeringsbehoefte en het
+                  vinden van passende verzekeringsmogelijkheden.
+                </p>
+                <p className="text-nbg-blue/85 text-[17px] leading-relaxed m-0 mb-3">
+                  Bij Haruna heeft u rechtstreeks contact met uw financieel adviseur en ontvangt u advies dat aansluit bij uw
+                  situatie.
+                </p>
+                <BulletList items={ADVISOR_POINTS} />
+                <div className="mt-6 flex flex-wrap gap-4">
+                  <LeadButton onderwerp="verzekeringen" plek="verzekeringen-harmjan" className={primaryClass}>
+                    Maak vrijblijvend kennis met Harm Jan
+                  </LeadButton>
+                  <Link href="/over-ons" className={secondaryClass}>
+                    Meer over Haruna
+                  </Link>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section className="bg-white py-16 lg:py-20">
+          <div className="max-w-[1140px] mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="max-w-5xl mx-auto bg-nbg-lighter-green/60 rounded-2xl p-6 sm:p-8 lg:p-10 border border-nbg-light-gray/50">
+              <h2 className="text-nbg-blue text-2xl lg:text-3xl font-bold m-0 mb-4">Online verzekeringsadvies in heel Nederland</h2>
+              <p className="text-nbg-blue/85 text-[17px] leading-relaxed m-0 mb-3">
+                Bij Haruna bespreekt u uw particuliere of zakelijke verzekeringen eenvoudig via videobellen.
+              </p>
+              <p className="text-nbg-blue/85 text-[17px] leading-relaxed m-0 mb-3">
+                U hoeft hiervoor niet naar een kantoor te reizen. Samen met uw financieel adviseur bekijkt u uw bestaande
+                verzekeringen, gewenste dekking en financiële mogelijkheden.
+              </p>
+              <p className="text-nbg-blue/85 text-[17px] leading-relaxed m-0">
+                Onze dienstverlening is gericht op particulieren en ondernemers in Nederland.
+              </p>
+              <h3 className="text-nbg-blue text-lg font-bold m-0 mt-6">De voordelen van online verzekeringsadvies</h3>
+              <BulletList items={ONLINE_BENEFITS} />
+              <div className="mt-6">
+                <LeadButton onderwerp="verzekeringen" plek="verzekeringen-online" className={primaryClass}>
+                  Vraag vrijblijvend verzekeringsadvies aan
+                </LeadButton>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section className="bg-nbg-lighter-green py-16 lg:py-20">
+          <div className="max-w-[1140px] mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="max-w-5xl mx-auto rounded-2xl bg-white p-6 sm:p-8 lg:p-10 border border-nbg-light-gray/50 shadow-[0_4px_20px_rgba(0,0,0,0.06)]">
+              <h2 className="text-nbg-blue text-2xl lg:text-3xl font-bold m-0 mb-4">Wat kost verzekeringsadvies?</h2>
+              <p className="text-nbg-blue/85 text-[17px] leading-relaxed m-0 mb-3">
+                De kosten zijn afhankelijk van uw verzekeringsvraag en de dienstverlening die u nodig heeft.
+              </p>
+              <p className="text-nbg-blue/85 text-[17px] leading-relaxed m-0 mb-3">
+                Tijdens het vrijblijvende kennismakingsgesprek bespreken wij uw situatie en de mogelijkheden voor verdere
+                dienstverlening.
+              </p>
+              <p className="text-nbg-blue/85 text-[17px] leading-relaxed m-0 mb-6">
+                Voor meer informatie over onze dienstverlening en kosten kunt u onze vergelijkingskaart bekijken.
+              </p>
+              <a href={VERGELIJKINGSKAART_RISICO} target="_blank" rel="noopener noreferrer" className={secondaryClass}>
+                Bekijk de vergelijkingskaart Risico&apos;s Afdekken
+              </a>
+            </div>
+          </div>
+        </section>
+
+        <section className="bg-white py-16 lg:py-20">
+          <div className="max-w-[1140px] mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="max-w-3xl mb-10">
+              <h2 className="text-nbg-blue text-2xl lg:text-3xl font-bold m-0 mb-4">Praktische gidsen over verzekeringen</h2>
+              <p className="text-nbg-blue/85 text-[17px] leading-relaxed m-0">
+                Wilt u meer weten over particuliere verzekeringen, zakelijke risico&apos;s of verzekeringen bij uw hypotheek?
+                Lees onze praktische artikelen.
+              </p>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              {GUIDES.map((guide) => (
+                <article
+                  key={guide.href}
+                  className="rounded-2xl bg-white p-6 border border-nbg-light-gray/50 shadow-[0_4px_20px_rgba(0,0,0,0.06)] flex flex-col h-full"
+                >
+                  <h3 className="text-nbg-blue text-lg font-bold m-0 mb-3">
+                    <Link href={guide.href} className="hover:text-nbg-green">
+                      {guide.title}
+                    </Link>
+                  </h3>
+                  <p className="text-nbg-blue/80 text-[16px] leading-relaxed m-0 flex-1">{guide.text}</p>
+                  <Link href={guide.href} className="mt-4 text-nbg-green font-semibold text-[15px] hover:underline">
+                    Lees meer →
+                  </Link>
+                </article>
+              ))}
+            </div>
+            <div className="mt-8">
+              <Link href="/nieuws" className={secondaryClass}>
+                Bekijk alle financiële artikelen
+              </Link>
+            </div>
+          </div>
+        </section>
+
+        <section className="bg-nbg-lighter-green py-12 lg:py-16" aria-labelledby="faq-heading">
+          <div className="max-w-[800px] mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 id="faq-heading" className="text-nbg-blue text-2xl font-bold mb-6">
+              Veelgestelde vragen over verzekeringsadvies
+            </h2>
+            <div className="border-t border-nbg-light-gray">
+              {FAQS.map((item) => (
+                <details key={item.question} className="group border-b border-nbg-light-gray">
+                  <summary className="flex items-center justify-between gap-4 cursor-pointer list-none py-4 text-nbg-blue font-semibold text-[17px] [&::-webkit-details-marker]:hidden">
+                    <span>{item.question}</span>
+                    <span className="text-nbg-green text-xl leading-none group-open:rotate-45 transition-transform" aria-hidden>
+                      +
+                    </span>
+                  </summary>
+                  <div className="pb-4 text-nbg-blue/85 text-[17px] leading-relaxed">
+                    <p className="m-0">{item.answer}</p>
+                  </div>
+                </details>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section className="bg-nbg-green text-white py-12 lg:py-14">
+          <div className="max-w-[1140px] mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 className="text-white text-2xl lg:text-3xl font-bold m-0 mb-4">Bespreek uw verzekeringen</h2>
+            <p className="text-white/90 text-[17px] leading-relaxed m-0 mb-3">
+              Wilt u weten of uw woning, gezin of onderneming passend verzekerd is? Of wilt u meer inzicht in uw bestaande
+              verzekeringen en verzekeringskosten?
+            </p>
+            <p className="text-white/90 text-[17px] leading-relaxed m-0 mb-6">
+              Bespreek uw situatie met Harm Jan Schouwstra en ontdek welke verzekeringsmogelijkheden bij u passen.
+            </p>
+            <div className="flex flex-wrap gap-4 mb-6">
+              <LeadButton
+                onderwerp="verzekeringen"
+                plek="verzekeringen-slot"
+                className="inline-flex items-center justify-center gap-2 rounded-lg bg-white text-nbg-green font-semibold text-[15px] px-6 py-3 hover:bg-white/95 transition-colors"
+              >
+                Vraag vrijblijvend verzekeringsadvies aan
+              </LeadButton>
+              <a
+                href="tel:0786849331"
+                className="inline-flex items-center justify-center gap-2 rounded-lg border-2 border-white text-white font-semibold text-[15px] px-6 py-3 hover:bg-white hover:text-nbg-green transition-colors"
+              >
+                Bel 078 684 93 31
+              </a>
+            </div>
+            <p className="m-0 mb-2">
+              <a href="mailto:contact@haruna.nl" className="text-white font-medium hover:underline">
+                contact@haruna.nl
+              </a>
+            </p>
+            <p className="text-white/85 text-[15px] m-0">Persoonlijk · Deskundig · Vertrouwelijk</p>
+          </div>
+        </section>
+
+        <section className="bg-white py-16 lg:py-20">
+          <div className="max-w-[1140px] mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="max-w-5xl mx-auto rounded-2xl bg-nbg-lighter-green/60 border border-nbg-light-gray/50 p-6 sm:p-8 lg:p-10">
+              <h2 className="text-nbg-blue text-2xl lg:text-3xl font-bold m-0 mb-4">
+                Vraag een vrijblijvend verzekeringsgesprek aan
+              </h2>
+              <p className="text-nbg-blue/85 text-[17px] leading-relaxed m-0 mb-6">
+                Laat uw gegevens achter. Wij nemen contact met u op om uw verzekeringsvraag te bespreken.
+              </p>
+              <LeadButton onderwerp="verzekeringen" plek="verzekeringen-formulier" className={primaryClass}>
+                Neem vrijblijvend contact met mij op
+              </LeadButton>
+              <p className="text-nbg-blue/70 text-sm m-0 mt-4">Uw gegevens worden vertrouwelijk behandeld.</p>
+              <p className="text-nbg-blue/70 text-sm m-0 mt-1">Het eerste kennismakingsgesprek is gratis en vrijblijvend.</p>
             </div>
           </div>
         </section>

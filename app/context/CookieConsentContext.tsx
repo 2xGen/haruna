@@ -5,6 +5,7 @@ import { COOKIE_CONSENT_KEY, COOKIE_CONSENT_MAX_AGE_DAYS, parseConsent, type Coo
 
 type CookieConsentContextValue = {
   consent: CookieConsent | null;
+  ready: boolean;
   setConsent: (value: CookieConsent) => void;
   openBanner: boolean;
   setOpenBanner: (open: boolean) => void;
@@ -17,7 +18,7 @@ function getStoredConsent(): CookieConsent | null {
   const fromCookie = document.cookie
     .split("; ")
     .find((row) => row.startsWith(`${COOKIE_CONSENT_KEY}=`));
-  const value = fromCookie ? decodeURIComponent(fromCookie.split("=")[1] ?? "") : null;
+  const value = fromCookie ? decodeURIComponent(fromCookie.split("=").slice(1).join("=")) : null;
   const parsed = parseConsent(value);
   if (parsed) return parsed;
   try {
@@ -57,6 +58,7 @@ export function CookieConsentProvider({ children }: { children: React.ReactNode 
 
   const value: CookieConsentContextValue = {
     consent: mounted ? consent : null,
+    ready: mounted,
     setConsent,
     openBanner,
     setOpenBanner,

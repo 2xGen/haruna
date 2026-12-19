@@ -1,9 +1,10 @@
 "use client";
 
-import { FormEvent, useActionState, useEffect, useMemo, useState } from "react";
+import { FormEvent, useActionState, useEffect, useMemo, useRef, useState } from "react";
 
 import type { AfspraakTopicValue } from "@/lib/afspraak-topics";
 import { submitAfspraakForm } from "../contact/actions";
+import { trackHarunaEvent } from "@/app/lib/track-event";
 
 const initialState = { success: false as boolean, error: undefined as string | undefined };
 const TOPIC_OPTIONS = [
@@ -49,6 +50,13 @@ export default function AfspraakMakenForm({ presetOnderwerp }: Props) {
   const [bericht, setBericht] = useState("");
   const [localSpamError, setLocalSpamError] = useState<string | null>(null);
   const [localFormError, setLocalFormError] = useState<string | null>(null);
+  const gesprekTracked = useRef(false);
+
+  useEffect(() => {
+    if (!state.success || gesprekTracked.current) return;
+    gesprekTracked.current = true;
+    trackHarunaEvent("gesprek_completed");
+  }, [state.success]);
 
   useEffect(() => {
     if (!hasPresetOnderwerp) return;

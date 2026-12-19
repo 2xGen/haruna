@@ -25,9 +25,9 @@ export const ARTICLES: Article[] = [
   },
   {
     slug: "samenwonen-wat-moet-u-regelen",
-    title: "Samenwonen: wat moet u regelen? Checklist 2026 — hypotheek, contract en erfenis",
+    title: "Samenwonen in 2027: wat moet u regelen? Complete financiële checklist",
     description:
-      "Gaat u samenwonen? Lees wat u moet regelen rond hypotheek, samenlevingscontract, erfenis en pensioen. Praktische checklist voor samenwonenden in 2026.",
+      "Gaat u samenwonen in 2027? Bekijk de checklist en ontdek wat u moet regelen voor uw hypotheek, samenlevingscontract, verzekeringen, pensioen en belasting.",
     date: "26-02-26",
     image: "https://soaacpusdhyxwucjhhpy.supabase.co/storage/v1/object/public/haruna/samen%20wonen.jpg",
     pillar: "hypotheken",
@@ -35,9 +35,9 @@ export const ARTICLES: Article[] = [
   },
   {
     slug: "huis-kopen-56-plusser",
-    title: "Hypotheek als 56-plusser 2026 — Mogelijkheden, de 57-regel en NHG-seniorenregeling",
+    title: "Hypotheek als 56- of 57-plusser in 2027: mogelijkheden, NHG en pensioeninkomen",
     description:
-      "Wat zijn uw hypotheekmogelijkheden als 56-plusser? De 57-regel uitgelegd, NHG-seniorenregeling, overwaarde en wat u het beste kunt doen vóór uw 57e verjaardag.",
+      "Bijna 57 jaar of met pensioen? Ontdek uw hypotheekmogelijkheden in 2027, de 57-regel, NHG-seniorenregeling, overwaarde en lenen met AOW en pensioen.",
     date: "06-03-26",
     image: "https://soaacpusdhyxwucjhhpy.supabase.co/storage/v1/object/public/haruna/huis%20kopen.jpg",
     pillar: "hypotheken",
@@ -45,10 +45,9 @@ export const ARTICLES: Article[] = [
   },
   {
     slug: "annuitair-vs-lineair-aflossen",
-    title:
-      "Annuïtair of lineair aflossen 2026 — Verschil, rekenvoorbeeld en welke past bij u",
+    title: "Annuïtair of lineair aflossen in 2027: verschillen, voordelen en rekenvoorbeelden",
     description:
-      "Wat is het verschil tussen annuïtair en lineair aflossen? Rekenvoorbeeld met concrete maandlasten, voor- en nadelen en welke hypotheekvorm past bij uw situatie.",
+      "Annuïteitenhypotheek of lineaire hypotheek in 2027? Vergelijk maandlasten, totale rente, voor- en nadelen en bereken welke hypotheekvorm bij u past.",
     date: "08-03-26",
     image:
       "https://soaacpusdhyxwucjhhpy.supabase.co/storage/v1/object/public/haruna/Het%20verschil%20tussen%20annuitair%20en%20lineair%20aflossen..png",

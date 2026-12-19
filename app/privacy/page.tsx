@@ -6,6 +6,7 @@ export const metadata = {
   title: "Privacybeleid | Haruna Hypotheek- en pensioenadvies",
   description:
     "Hoe Haruna B.V. omgaat met uw persoonsgegevens: formulieren, beveiligde opslag, uw rechten en contact.",
+  alternates: { canonical: "https://haruna.nl/privacy" },
 };
 
 export default function PrivacyPage() {

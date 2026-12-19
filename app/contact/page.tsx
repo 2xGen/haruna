@@ -7,6 +7,7 @@ export const metadata = {
   title: "Plan een kort gesprek | Haruna Hypotheek- en pensioenadvies",
   description:
     "Plan een gratis en vrijblijvend kennismakingsgesprek over hypotheek, pensioen of verzekeringen. Kort gesprek via videobellen, ook 's avonds mogelijk.",
+  alternates: { canonical: "https://haruna.nl/contact" },
 };
 
 export default async function ContactPage({
@@ -130,7 +131,6 @@ export default async function ContactPage({
               <div className="flex flex-wrap gap-2">
                 <span className="inline-flex items-center rounded-full bg-nbg-lighter-green/80 text-nbg-blue text-[13px] font-medium px-3 py-1.5">SEH Erkend Financieel Adviseur</span>
                 <span className="inline-flex items-center rounded-full bg-nbg-lighter-green/80 text-nbg-blue text-[13px] font-medium px-3 py-1.5">Vergunninghouder AFM</span>
-                <span className="inline-flex items-center rounded-full bg-nbg-lighter-green/80 text-nbg-blue text-[13px] font-medium px-3 py-1.5">Lid van de NVB</span>
                 <span className="inline-flex items-center rounded-full bg-nbg-lighter-green/80 text-nbg-blue text-[13px] font-medium px-3 py-1.5">Gecertificeerd hypotheekadviseur</span>
               </div>
             </div>

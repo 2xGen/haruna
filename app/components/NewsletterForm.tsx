@@ -11,9 +11,11 @@ type Props = {
   /** "footer" = vertical, compact. "nieuws" = stacked fields, slightly larger tap targets. */
   variant?: "footer" | "nieuws";
   id?: string;
+  buttonClassName?: string;
+  inputClassName?: string;
 };
 
-export default function NewsletterForm({ source = "footer", variant = "footer", id }: Props) {
+export default function NewsletterForm({ source = "footer", variant = "footer", id, buttonClassName, inputClassName }: Props) {
   const [state, formAction, isPending] = useActionState(submitNewsletterForm, initialState);
   const [localSpamError, setLocalSpamError] = useState<string | null>(null);
   const [showSpamCheck, setShowSpamCheck] = useState(false);
@@ -102,7 +104,7 @@ export default function NewsletterForm({ source = "footer", variant = "footer", 
           placeholder="Uw e-mailadres"
           required
           disabled={isPending}
-          className={inputClass}
+          className={inputClassName ?? inputClass}
           onInput={(e) => onEmailInputOrChange(e.currentTarget.value)}
           onChange={(e) => onEmailInputOrChange(e.currentTarget.value)}
           onBlur={onEmailBlur}
@@ -123,13 +125,13 @@ export default function NewsletterForm({ source = "footer", variant = "footer", 
               placeholder="Vul het antwoord in"
               required={showSpamCheck}
               disabled={isPending}
-              className={inputClass}
+              className={inputClassName ?? inputClass}
               onChange={() => setLocalSpamError(null)}
               autoComplete="off"
             />
           </>
         ) : null}
-        <button type="submit" disabled={isPending} className={buttonClass}>
+        <button type="submit" disabled={isPending} className={buttonClassName ?? buttonClass}>
           {isPending ? "Bezig…" : "Inschrijven"}
         </button>
       </form>

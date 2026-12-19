@@ -1,476 +1,938 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import Header from "../components/Header";
+import { LeadButton } from "../components/lead/LeadForm";
 import Footer from "../components/Footer";
-import AfspraakMakenForm from "../components/AfspraakMakenForm";
-import { getArticlesByPillar } from "../nieuws/articles-data";
 
-export const metadata = {
-  title: "Pensioen | Haruna Hypotheek- en pensioenadvies",
-  description:
-    "Pensioenadvies voor werkgevers, werknemers en ondernemers. Is uw pensioen nog op maat? Wij helpen met helder advies – erkend door AFM.",
+const TITLE = "Onafhankelijk pensioenadvies | Particulier & Zakelijk | Haruna";
+const DESCRIPTION =
+  "Persoonlijk pensioenadvies voor particulieren, werkgevers, werknemers en DGA's. Aanvullend pensioen opbouwen of uw pensionering voorbereiden? Haruna helpt u.";
+const PAGE_URL = "https://haruna.nl/pensioen";
+const VERGELIJKINGSKAART_VERMOGEN =
+  "https://soaacpusdhyxwucjhhpy.supabase.co/storage/v1/object/public/haruna/Vergelijkingskaart%202026%20Vermogen%20opbouwen.pdf";
+const VERGELIJKINGSKAART_WERKGEVER =
+  "https://soaacpusdhyxwucjhhpy.supabase.co/storage/v1/object/public/haruna/Vergelijkingskaart%20Pensioenvraag%202026%20werkgever.pdf";
+
+export const metadata: Metadata = {
+  title: { absolute: TITLE },
+  description: DESCRIPTION,
+  alternates: { canonical: PAGE_URL },
+  openGraph: {
+    title: TITLE,
+    description: DESCRIPTION,
+    url: PAGE_URL,
+    type: "website",
+    locale: "nl_NL",
+  },
 };
 
-/** Pensioen guides from articles data (pillar: pensioen) */
-const PENSIOEN_GUIDES = getArticlesByPillar("pensioen").map((a) => ({
-  title: a.title,
-  description: a.description,
-  href: a.href,
-  image: a.image,
-}));
+const primaryClass =
+  "inline-flex items-center justify-center gap-2 rounded-lg bg-nbg-green text-white font-semibold text-[15px] px-6 py-3.5 hover:bg-nbg-green/90 transition-colors shadow-[0_4px_14px_rgba(118,163,72,0.3)]";
+const secondaryClass =
+  "inline-flex items-center justify-center gap-2 rounded-lg border-2 border-nbg-primary text-nbg-primary font-semibold text-[15px] px-6 py-3.5 hover:bg-nbg-primary hover:text-white transition-colors";
+const textLinkClass = "text-nbg-green font-medium hover:underline";
+const cardCtaClass = `${primaryClass} w-full min-h-[4.5rem] text-center`;
+
+const OVERVIEW_ITEMS = [
+  "Aanvullend pensioen opbouwen",
+  "Banksparen en lijfrente",
+  "Pensioen voor werkgevers en werknemers",
+  "Pensioenadvies voor ondernemers en DGA's",
+  "Pensioen- en inkomensplanning",
+  "Second opinion over uw pensioen",
+];
+
+const SERVICES = [
+  {
+    title: "Aanvullend pensioen opbouwen",
+    paragraphs: [
+      "Wilt u naast uw AOW en werkgeverspensioen extra inkomen voor later opbouwen?",
+      "Wij adviseren over banksparen en lijfrente en kijken welke mogelijkheden aansluiten bij uw financiële situatie, fiscale ruimte en toekomstplannen.",
+    ],
+    cta: "Bespreek uw pensioenopbouw",
+    plek: "pensioen-opbouw",
+  },
+  {
+    title: "Pensioenadvies voor werkgevers",
+    paragraphs: [
+      "Wilt u een collectieve pensioenregeling opzetten, verlengen of aanpassen?",
+      "Wij adviseren werkgevers over pensioenregelingen, pensioencommunicatie, administratie en de controle van de pensioenuitvoerder.",
+    ],
+    cta: "Bespreek uw pensioenregeling",
+    plek: "pensioen-werkgevers",
+  },
+  {
+    title: "Pensioenadvies voor werknemers",
+    paragraphs: [
+      "Wilt u meer inzicht in uw huidige pensioenregeling en de gevolgen van veranderingen in uw werksituatie?",
+      "Wij helpen u uw pensioenvoorziening te begrijpen en adviseren over onder andere waardeoverdracht en een second opinion.",
+    ],
+    cta: "Vraag persoonlijk pensioenadvies aan",
+    plek: "pensioen-werknemers",
+  },
+  {
+    title: "Pensioenadvies voor ondernemers en DGA's",
+    paragraphs: [
+      "Als directeur-grootaandeelhouder heeft u specifieke mogelijkheden en aandachtspunten bij het regelen van uw pensioen.",
+      "Wij adviseren over verzekerde pensioenregelingen, pensioenberekeningen, fiscaal-juridische vraagstukken en de Wet toekomst pensioenen.",
+    ],
+    cta: "Bespreek uw pensioen als DGA",
+    plek: "pensioen-dga-kaart",
+  },
+  {
+    title: "Pensioenplanning rond uw pensionering",
+    paragraphs: [
+      "Gaat u binnenkort met pensioen en wilt u weten welk inkomen u kunt verwachten?",
+      "Wij helpen u inzicht te krijgen in uw huidige pensioenvoorzieningen, inkomensplanning en de financiële gevolgen van uw pensioendatum.",
+    ],
+    cta: "Plan een pensioengesprek",
+    plek: "pensioen-planning-kaart",
+  },
+  {
+    title: "Second opinion over uw pensioen",
+    paragraphs: [
+      "Heeft u al een pensioenregeling of pensioenadvies ontvangen, maar wilt u weten of dit nog aansluit bij uw situatie?",
+      "Met een second opinion krijgt u aanvullend inzicht in uw bestaande pensioenvoorziening en de mogelijkheden die u heeft.",
+    ],
+    cta: "Vraag een second opinion aan",
+    plek: "pensioen-second-opinion",
+  },
+];
+
+const ADVICE_POINTS = [
+  "Uw bestaande pensioenvoorzieningen",
+  "Uw gewenste inkomen na pensionering",
+  "Uw beschikbare financiële middelen",
+  "Uw fiscale mogelijkheden",
+  "De voorwaarden en kosten van verschillende pensioenproducten",
+  "De mogelijkheden voor aanvullende pensioenopbouw",
+];
+
+const DGA_POINTS = [
+  "Pensioenberekeningen in het kader van de Wet toekomst pensioenen",
+  "Advies over verzekerde pensioenregelingen",
+  "Fiscaal-juridische pensioenvraagstukken",
+  "Het opstellen van juridische documenten",
+  "Herverzekeren van nabestaandenpensioen",
+  "Verzekeren van arbeidsongeschiktheid",
+];
+
+const WTP_POINTS = [
+  "Veranderingen in bestaande pensioenregelingen",
+  "Toekomstige pensioenopbouw",
+  "Collectieve pensioenvoorzieningen",
+  "Financiële en fiscale aandachtspunten",
+  "Gevolgen voor werkgevers en werknemers",
+  "Relevante keuzes voor uw pensioenregeling",
+];
+
+const PLANNING_POINTS = [
+  "Uw verwachte AOW",
+  "Uw opgebouwde werkgeverspensioen",
+  "Aanvullende pensioenvoorzieningen",
+  "Uw gewenste pensioendatum",
+  "Uw verwachte inkomsten en uitgaven",
+  "Uw financiële situatie na pensionering",
+];
+
+const STEPS = [
+  {
+    title: "Vrijblijvend kennismakingsgesprek",
+    text: "Wij bespreken uw pensioenvraag, huidige situatie en wensen voor de toekomst.",
+  },
+  {
+    title: "Inzicht in uw pensioenvoorziening",
+    text: "Samen kijken wij naar uw bestaande pensioenregelingen, financiële mogelijkheden en relevante aandachtspunten.",
+  },
+  {
+    title: "Persoonlijk pensioenadvies",
+    text: "Wij bespreken de mogelijkheden die aansluiten bij uw persoonlijke of zakelijke situatie en de bijbehorende vervolgstappen.",
+  },
+];
+
+const ADVISOR_POINTS = [
+  "Onafhankelijk financieel advies",
+  "SEH Erkend Financieel Adviseur",
+  "Financiële dienstverlening onder AFM-vergunning",
+  "Pensioenadvies voor particulieren en ondernemers",
+  "Persoonlijk advies via videobellen",
+];
+
+const ONLINE_BENEFITS = [
+  "Rechtstreeks contact met uw financieel adviseur",
+  "Geen reistijd of kantoorbezoek nodig",
+  "Flexibele afspraken",
+  "Persoonlijke uitleg over uw pensioenmogelijkheden",
+  "Advies afgestemd op uw financiële situatie",
+];
+
+const GUIDES = [
+  {
+    title: "Pensioen uitstellen",
+    text: "Ontdek welke gevolgen later met pensioen gaan kan hebben voor uw pensioenuitkering, AOW en financiële situatie.",
+    href: "/nieuws/pensioen-uitstellen",
+    cta: "Lees meer →",
+  },
+  {
+    title: "Pensioen voor werkgevers en werknemers",
+    text: "Lees meer over collectieve pensioenregelingen en de gevolgen van de Wet toekomst pensioenen.",
+    href: "/nieuws/pensioen-voor-werkgevers-en-werknemers",
+    cta: "Lees meer →",
+  },
+  {
+    title: "Pensioen als ondernemer en DGA",
+    text: "Ontdek de mogelijkheden en aandachtspunten bij het regelen van uw pensioen als directeur-grootaandeelhouder.",
+    href: "/nieuws/pensioen-als-ondernemer-dga",
+    cta: "Lees meer →",
+  },
+  {
+    title: "Een huis kopen richting uw pensioen",
+    text: "Lees welke rol uw toekomstige pensioeninkomen speelt bij het afsluiten of aanpassen van een hypotheek.",
+    href: "/nieuws/huis-kopen-56-plusser",
+    cta: "Lees meer →",
+  },
+];
+
+const FAQS = [
+  {
+    question: "Wat doet een pensioenadviseur?",
+    answer:
+      "Een pensioenadviseur helpt u inzicht te krijgen in uw bestaande pensioenvoorzieningen, toekomstige inkomen en mogelijkheden voor aanvullende pensioenopbouw. Ook werkgevers en ondernemers kunnen advies krijgen over pensioenregelingen.",
+  },
+  {
+    question: "Wanneer is pensioenadvies verstandig?",
+    answer:
+      "Pensioenadvies kan nuttig zijn wanneer u extra pensioen wilt opbouwen, van baan verandert, ondernemer wordt of richting uw pensionering gaat. Ook bij veranderingen in uw persoonlijke of zakelijke situatie kan pensioenadvies inzicht bieden.",
+  },
+  {
+    question: "Hoe weet ik of ik voldoende pensioen opbouw?",
+    answer:
+      "Dat hangt af van uw verwachte pensioeninkomen, gewenste levensstandaard en toekomstige uitgaven. Met pensioenplanning kunt u inzicht krijgen in het verschil tussen uw verwachte inkomen en uw financiële wensen.",
+  },
+  {
+    question: "Hoe kan ik aanvullend pensioen opbouwen?",
+    answer:
+      "Aanvullend pensioen opbouwen kan onder andere via banksparen of een lijfrente. Welke mogelijkheid passend is, hangt af van uw financiële situatie, fiscale ruimte en wensen voor later.",
+  },
+  {
+    question: "Is mijn pensioeninleg fiscaal aftrekbaar?",
+    answer:
+      "Onder bepaalde voorwaarden kan inleg voor een lijfrente fiscaal aftrekbaar zijn. Dit hangt onder andere af van uw beschikbare jaarruimte en reserveringsruimte.",
+  },
+  {
+    question: "Wat is het verschil tussen AOW en aanvullend pensioen?",
+    answer:
+      "AOW is de wettelijke basisvoorziening voor ouderen in Nederland. Aanvullend pensioen kan bestaan uit pensioen dat u via uw werkgever heeft opgebouwd en pensioenvoorzieningen die u zelf heeft geregeld.",
+  },
+  {
+    question: "Kan ik als DGA aanvullend pensioen opbouwen?",
+    answer:
+      "Ja, voor directeur-grootaandeelhouders bestaan verschillende mogelijkheden voor pensioenopbouw. Welke mogelijkheden passend zijn, hangt af van uw persoonlijke en zakelijke financiële situatie.",
+  },
+  {
+    question: "Adviseert Haruna over collectieve pensioenregelingen?",
+    answer:
+      "Ja. Haruna adviseert werkgevers en werknemers over het opzetten, verlengen en aanpassen van collectieve pensioenregelingen, pensioencommunicatie en pensioenbeheer.",
+  },
+  {
+    question: "Kan ik mijn pensioen uitstellen?",
+    answer:
+      "Afhankelijk van de voorwaarden van uw pensioenregeling kunt u mogelijk uw pensioeningangsdatum uitstellen. Het is belangrijk om vooraf inzicht te krijgen in de financiële en fiscale gevolgen.",
+  },
+  {
+    question: "Heeft mijn pensioen invloed op mijn hypotheek?",
+    answer:
+      "Ja. Wanneer uw pensionering dichterbij komt, kan uw toekomstige pensioeninkomen een rol spelen bij het bepalen van uw hypotheekmogelijkheden.",
+  },
+  {
+    question: "Kan ik een second opinion over mijn pensioen aanvragen?",
+    answer:
+      "Ja. Haruna biedt een second opinion over uw bestaande pensioenvoorziening of pensioenadvies, zodat u meer inzicht krijgt in uw mogelijkheden.",
+  },
+  {
+    question: "Wat kost onafhankelijk pensioenadvies?",
+    answer:
+      "De kosten hangen af van uw pensioenvraag en de benodigde dienstverlening. Tijdens een vrijblijvend kennismakingsgesprek bespreken wij uw situatie en de mogelijkheden voor verdere advisering.",
+  },
+  {
+    question: "Kan ik online pensioenadvies krijgen?",
+    answer: "Ja. Bij Haruna kunt u op afspraak een persoonlijk pensioengesprek voeren via videobellen.",
+  },
+  {
+    question: "Is het eerste pensioengesprek vrijblijvend?",
+    answer:
+      "Ja. Het eerste kennismakingsgesprek is vrijblijvend. U beslist daarna of u gebruik wilt maken van verdere dienstverlening.",
+  },
+];
+
+const structuredData = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "@id": `${PAGE_URL}#breadcrumb`,
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Home", item: "https://haruna.nl" },
+        { "@type": "ListItem", position: 2, name: "Pensioen", item: PAGE_URL },
+      ],
+    },
+    {
+      "@type": "Service",
+      "@id": `${PAGE_URL}#service`,
+      name: "Onafhankelijk pensioenadvies",
+      serviceType: "Pensioenadvies",
+      description: DESCRIPTION,
+      provider: { "@id": "https://haruna.nl/#organization" },
+      areaServed: { "@type": "Country", name: "Netherlands" },
+      url: PAGE_URL,
+    },
+    {
+      "@type": "FAQPage",
+      "@id": `${PAGE_URL}#faq`,
+      mainEntity: FAQS.map((item) => ({
+        "@type": "Question",
+        name: item.question,
+        acceptedAnswer: { "@type": "Answer", text: item.answer },
+      })),
+    },
+  ],
+};
+
+function BulletList({ items }: { items: string[] }) {
+  return (
+    <ul className="mt-4 space-y-2 list-none p-0 m-0">
+      {items.map((item) => (
+        <li key={item} className="flex items-start gap-3 text-nbg-blue/85 text-[16px]">
+          <span className="w-1.5 h-1.5 rounded-full bg-nbg-green shrink-0 mt-2.5" aria-hidden />
+          <span>{item}</span>
+        </li>
+      ))}
+    </ul>
+  );
+}
 
 export default function PensioenPage() {
   return (
     <>
       <Header />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
 
       <main>
-        {/* Hero */}
-        <section className="bg-nbg-lighter-green pt-12 lg:pt-20 pb-14 lg:pb-20">
+        <section className="bg-nbg-lighter-green pt-5 sm:pt-6 lg:pt-7 pb-10 lg:pb-12">
           <div className="max-w-[1140px] mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="grid grid-cols-1 lg:grid-cols-[1fr_420px] gap-10 lg:gap-14 items-start">
-              <div>
-                <p className="text-nbg-primary font-semibold text-sm uppercase tracking-wider mb-3">Pensioen</p>
-                <h1 className="text-nbg-blue text-3xl sm:text-4xl lg:text-5xl xl:text-[3rem] font-bold tracking-tight max-w-2xl">
-                  Aanvullend pensioen – advies voor uw inkomen later
-                </h1>
-                <p className="mt-5 text-nbg-blue/80 text-[17px] lg:text-lg leading-relaxed max-w-xl">
-                  Past uw wettelijk en aanvullend pensioen nog bij uw plannen? Is uw voorziening voldoende? Goede verzorging voor de oude dag begint bij een passende pensioenvoorziening. Wij helpen u graag in de complexiteit van pensioen – voor werkgevers, werknemers en ondernemers. Vergunninghouder AFM voor pensioenadvisering.
-                </p>
-                <div className="mt-8 flex flex-wrap gap-4">
-                  <Link
-                    href="/contact"
-                    className="inline-flex items-center gap-2 rounded-lg bg-nbg-green text-white font-semibold text-[15px] px-6 py-3.5 hover:bg-nbg-green/90 transition-colors shadow-[0_4px_14px_rgba(118,163,72,0.3)]"
-                  >
-                    Vraag pensioengesprek aan
-                    <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" /></svg>
+            <nav aria-label="Breadcrumb" className="mb-3 text-sm text-nbg-blue/70">
+              <ol className="flex flex-wrap items-center gap-2 list-none p-0 m-0">
+                <li>
+                  <Link href="/" className="hover:underline">
+                    Home
                   </Link>
+                </li>
+                <li aria-hidden>/</li>
+                <li className="text-nbg-blue font-medium">Pensioen</li>
+              </ol>
+            </nav>
+            <div className="grid grid-cols-1 lg:grid-cols-[3fr_2fr] gap-8 lg:gap-10 items-start">
+              <div>
+                <p className="text-nbg-primary font-semibold text-sm uppercase tracking-wider mb-2">
+                  Onafhankelijk · Persoonlijk · Deskundig
+                </p>
+                <h1 className="text-nbg-blue text-[1.85rem] sm:text-4xl lg:text-[2.5rem] font-bold tracking-tight leading-[1.15] max-w-2xl">
+                  Onafhankelijk pensioenadvies in Nederland
+                </h1>
+                <p className="mt-3 text-nbg-blue/80 text-[17px] leading-relaxed max-w-xl">
+                  Extra pensioen opbouwen, een pensioenregeling voor uw medewerkers organiseren of uw pensionering
+                  voorbereiden? Bij Haruna krijgt u persoonlijk pensioenadvies dat aansluit bij uw financiële situatie en
+                  toekomstplannen.
+                </p>
+                <p className="mt-2 text-nbg-blue/80 text-[17px] leading-relaxed max-w-xl">
+                  Online pensioenadvies voor particulieren, werkgevers, werknemers en ondernemers in heel Nederland.
+                </p>
+                <div className="mt-5 flex flex-wrap lg:flex-nowrap gap-3">
+                  <LeadButton
+                    onderwerp="pensioen"
+                    plek="pensioen-hero"
+                    className="inline-flex items-center justify-center gap-2 rounded-lg bg-nbg-green text-white font-semibold text-[15px] px-5 py-3 hover:bg-nbg-green/90 transition-colors shadow-[0_4px_14px_rgba(118,163,72,0.3)]"
+                  >
+                    Vraag vrijblijvend pensioenadvies aan
+                  </LeadButton>
                 </div>
-                <p className="mt-8 text-nbg-blue/70 text-sm">
-                  Snel naar:{" "}
-                  <Link href="#extra-opbouwen" className="text-nbg-green font-medium hover:underline">Extra opbouwen</Link>
-                  {" · "}
-                  <Link href="#werkgevers" className="text-nbg-green font-medium hover:underline">Werkgevers & werknemers</Link>
-                  {" · "}
-                  <Link href="#dga" className="text-nbg-green font-medium hover:underline">Ondernemers (DGA)</Link>
-                  {" · "}
-                  <Link href="#pensionering" className="text-nbg-green font-medium hover:underline">Rond pensionering</Link>
-                </p>
+                <p className="mt-2 text-nbg-blue/70 text-sm">Het eerste kennismakingsgesprek is vrijblijvend.</p>
               </div>
-              <div className="p-6 sm:p-7 rounded-2xl bg-white border border-nbg-light-gray/60 shadow-[0_4px_20px_rgba(0,0,0,0.08)]">
-                <h3 className="text-nbg-blue font-bold text-lg m-0 mb-2">Pensioengesprek</h3>
-                <p className="text-nbg-blue/80 text-[15px] m-0 mb-4">
-                  Is uw pensioen nog op koers? In een kort pensioengesprek van 20 minuten ziet u waar u staat en welke keuzes logisch zijn.
-                </p>
-                <ul className="space-y-1.5 mb-5 text-nbg-blue/85 text-sm">
-                  <li className="flex items-center gap-2">
-                    <span className="w-1.5 h-1.5 rounded-full bg-nbg-green shrink-0" aria-hidden />
-                    Extra opbouwen – banksparen, nieuwe lijfrente
-                  </li>
-                  <li className="flex items-center gap-2">
-                    <span className="w-1.5 h-1.5 rounded-full bg-nbg-green shrink-0" aria-hidden />
-                    Werkgevers & werknemers – collectieve regelingen
-                  </li>
-                  <li className="flex items-center gap-2">
-                    <span className="w-1.5 h-1.5 rounded-full bg-nbg-green shrink-0" aria-hidden />
-                    Ondernemers (DGA) – WTP-pensioenregeling volgens de nieuwe Wet Toekomst Pensioenen
-                  </li>
-                  <li className="flex items-center gap-2">
-                    <span className="w-1.5 h-1.5 rounded-full bg-nbg-green shrink-0" aria-hidden />
-                    Rond pensionering – inkomensplanning, second opinion
-                  </li>
+              <div className="p-5 sm:p-6 rounded-2xl bg-white border border-nbg-light-gray/60 shadow-[0_4px_20px_rgba(0,0,0,0.08)]">
+                <h3 className="text-nbg-blue font-bold text-lg m-0 mb-3">Waar kunnen wij u mee helpen?</h3>
+                <ul className="space-y-1.5 mb-5 text-nbg-blue/85 text-sm list-none p-0 m-0">
+                  {OVERVIEW_ITEMS.map((item) => (
+                    <li key={item} className="flex items-center gap-2">
+                      <span className="w-1.5 h-1.5 rounded-full bg-nbg-green shrink-0" aria-hidden />
+                      {item}
+                    </li>
+                  ))}
                 </ul>
-                <Link
-                  href="/contact"
+                <LeadButton
+                  onderwerp="pensioen"
+                  plek="pensioen-overzicht"
                   className="inline-flex items-center justify-center gap-2 rounded-lg bg-nbg-green text-white font-semibold text-[15px] px-5 py-3 w-full hover:bg-nbg-green/90 transition-colors"
                 >
-                  Vraag pensioengesprek aan
-                </Link>
+                  Plan een pensioengesprek
+                </LeadButton>
               </div>
             </div>
           </div>
         </section>
 
-        {/* USP strip */}
         <section className="bg-nbg-green text-white py-4 px-4">
           <div className="max-w-[1140px] mx-auto">
             <div className="flex flex-wrap justify-evenly items-center gap-y-3 gap-x-2">
-              <p className="text-[17px] m-0">Onafhankelijk hypotheekadvies</p>
-              <span className="w-1.5 h-1.5 rounded-full bg-white/70 shrink-0 hidden sm:block" aria-hidden />
-              <p className="text-[17px] m-0">WFT pensioen – erkend door AFM</p>
-              <span className="w-1.5 h-1.5 rounded-full bg-white/70 shrink-0 hidden sm:block" aria-hidden />
-              <p className="text-[17px] m-0">Online & videobellen</p>
-              <span className="w-1.5 h-1.5 rounded-full bg-white/70 shrink-0 hidden sm:block" aria-hidden />
-              <p className="text-[17px] m-0">Volledige transparantie over kosten.</p>
-            </div>
-          </div>
-        </section>
-
-        {/* Extra pensioen opbouwen – banksparen, nieuwe lijfrente */}
-        <section id="extra-opbouwen" className="py-14 lg:py-20 bg-white scroll-mt-20">
-          <div className="max-w-[1140px] mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14">
-              <div className="lg:col-span-7">
-                <div className="border-l-4 border-nbg-green pl-5 mb-6">
-                  <h2 className="text-nbg-blue text-2xl lg:text-3xl font-bold m-0">Extra pensioen opbouwen</h2>
-                </div>
-                <p className="text-nbg-blue/85 text-[17px] leading-relaxed mb-6">
-                  Wilt u naast uw werk- en AOW-pensioen extra opbouwen voor later? Wij richten ons graag op iedereen die bewust wil sparen voor aanvullend pensioen. Dat kan via <strong className="text-nbg-blue">banksparen</strong> of de <strong className="text-nbg-blue">nieuwe lijfrente</strong>: uw inleg is binnen de fiscale kaders aftrekbaar, zodat u belastingvoordeel hebt terwijl u opbouwt.
-                </p>
-                <p className="text-nbg-blue/85 text-[17px] leading-relaxed mb-6">
-                  Haruna is adviseur voor de grote spelers op de markt. Wij adviseren over producten van onder meer <strong className="text-nbg-blue">Brand New Day</strong>, <strong className="text-nbg-blue">Nationale Nederlanden</strong> en <strong className="text-nbg-blue">ASR</strong>. We kijken met u mee welk aanbod het beste past bij uw situatie en uw wensen voor later.
-                </p>
-                <ul className="space-y-2 text-nbg-blue/85 text-[17px]">
-                  <li className="flex items-start gap-2">
-                    <span className="w-1.5 h-1.5 rounded-full bg-nbg-green shrink-0 mt-2" aria-hidden />
-                    Banksparen en nieuwe lijfrente – fiscaal aftrekbare inleg
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <span className="w-1.5 h-1.5 rounded-full bg-nbg-green shrink-0 mt-2" aria-hidden />
-                    Advies bij aanbieders zoals Brand New Day, Nationale Nederlanden, ASR
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <span className="w-1.5 h-1.5 rounded-full bg-nbg-green shrink-0 mt-2" aria-hidden />
-                    Keuze en inrichting van een regeling op maat
-                  </li>
-                </ul>
-              </div>
-              <div className="lg:col-span-5 flex items-start">
-                <div className="bg-nbg-lighter-green/60 rounded-2xl p-6 border border-nbg-light-gray/50 w-full">
-                  <p className="text-nbg-blue font-semibold text-[15px] m-0 mb-2">Advies op maat</p>
-                  <p className="text-nbg-blue/80 text-[15px] m-0 mb-4">
-                    Wilt u weten hoe u fiscaal voordelig extra kunt opbouwen? Plan een gesprek – we rekenen het graag met u door. Een berekening is zo gemaakt via een afspraak, of vraag informatie aan via mail of de app.
-                  </p>
-                  <Link
-                    href="/contact"
-                    className="inline-flex items-center justify-center gap-2 rounded-lg border-2 border-nbg-primary text-nbg-primary font-semibold text-[15px] px-5 py-3 w-full hover:bg-nbg-primary hover:text-white transition-colors"
-                  >
-                    Vraag pensioengesprek aan
-                  </Link>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* Voor werkgevers en werknemers */}
-        <section id="werkgevers" className="py-14 lg:py-20 bg-nbg-lighter-green scroll-mt-20">
-          <div className="max-w-[1140px] mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14">
-              <div className="lg:col-span-7">
-                <div className="border-l-4 border-nbg-green pl-5 mb-6">
-                  <h2 className="text-nbg-blue text-2xl lg:text-3xl font-bold m-0">Voor werkgevers en werknemers</h2>
-                </div>
-                <p className="text-nbg-blue/85 text-[17px] leading-relaxed mb-6">
-                  Wij adviseren werkgevers en werknemers over pensioen. Van het opzetten of verlengen van een collectieve pensioenregeling tot communicatie naar uw medewerkers en het beheer van de administratie. We controleren de pensioenuitvoerder en informeren over waardeoverdrachten en actuariële berekeningen.
-                </p>
-                <ul className="space-y-2 text-nbg-blue/85 text-[17px]">
-                  <li className="flex items-start gap-2">
-                    <span className="w-1.5 h-1.5 rounded-full bg-nbg-green shrink-0 mt-2" aria-hidden />
-                    Opzetten of verlengen van uw collectieve pensioenregeling
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <span className="w-1.5 h-1.5 rounded-full bg-nbg-green shrink-0 mt-2" aria-hidden />
-                    Pensioencommunicatie naar werknemers
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <span className="w-1.5 h-1.5 rounded-full bg-nbg-green shrink-0 mt-2" aria-hidden />
-                    Pensioenadministratie en -beheer, controle uitvoerder
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <span className="w-1.5 h-1.5 rounded-full bg-nbg-green shrink-0 mt-2" aria-hidden />
-                    Informatie over waardeoverdrachten en second opinion
-                  </li>
-                </ul>
-              </div>
-              <div className="lg:col-span-5 flex items-start">
-                <div className="bg-nbg-lighter-green/60 rounded-2xl p-6 border border-nbg-light-gray/50 w-full">
-                  <p className="text-nbg-blue font-semibold text-[15px] m-0 mb-2">Advies op maat</p>
-                  <p className="text-nbg-blue/80 text-[15px] m-0 mb-4">
-                    Past uw huidige regeling nog bij uw organisatie? In een korte intake krijgt u direct aandachtspunten en vervolgstappen.
-                  </p>
-                  <Link
-                    href="/contact"
-                    className="inline-flex items-center justify-center gap-2 rounded-lg border-2 border-nbg-primary text-nbg-primary font-semibold text-[15px] px-5 py-3 w-full hover:bg-nbg-primary hover:text-white transition-colors"
-                  >
-                    Krijg inzicht in mijn pensioen
-                  </Link>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* Voor ondernemers (DGA) */}
-        <section id="dga" className="py-14 lg:py-20 bg-white scroll-mt-20">
-          <div className="max-w-[1140px] mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14">
-              <div className="lg:col-span-7">
-                <div className="border-l-4 border-nbg-green pl-5 mb-6">
-                  <h2 className="text-nbg-blue text-2xl lg:text-3xl font-bold m-0">Voor ondernemers (DGA)</h2>
-                </div>
-                <p className="text-nbg-blue/85 text-[17px] leading-relaxed mb-6">
-                  Bent u directeur-grootaandeelhouder? Dan zijn er specifieke mogelijkheden voor uw pensioen. Wij adviseren over de WTP-pensioenregeling, verzekerde pensioenregelingen, fiscaal-juridische vraagstukken en het opstellen van juridische documenten.
-                </p>
-                <ul className="space-y-2 text-nbg-blue/85 text-[17px]">
-                  <li className="flex items-start gap-2">
-                    <span className="w-1.5 h-1.5 rounded-full bg-nbg-green shrink-0 mt-2" aria-hidden />
-                    WTP-pensioenberekeningen en verzekerde regelingen
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <span className="w-1.5 h-1.5 rounded-full bg-nbg-green shrink-0 mt-2" aria-hidden />
-                    Fiscaal-juridisch advies en opstellen van documenten
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <span className="w-1.5 h-1.5 rounded-full bg-nbg-green shrink-0 mt-2" aria-hidden />
-                    Herverzekeren van nabestaandenpensioen
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <span className="w-1.5 h-1.5 rounded-full bg-nbg-green shrink-0 mt-2" aria-hidden />
-                    Verzekeren van arbeidsongeschiktheid
-                  </li>
-                </ul>
-              </div>
-              <div className="lg:col-span-5 flex items-start">
-                <div className="bg-white/80 rounded-2xl p-6 border border-nbg-light-gray/50 w-full shadow-[0_4px_20px_rgba(0,0,0,0.06)]">
-                  <p className="text-nbg-blue font-semibold text-[15px] m-0 mb-2">Advies op maat</p>
-                  <p className="text-nbg-blue/80 text-[15px] m-0 mb-4">
-                    Wilt u weten welke pensioenkeuzes nu slim zijn voor u als DGA? In een kort gesprek brengen we het helder in kaart.
-                  </p>
-                  <Link
-                    href="/contact"
-                    className="inline-flex items-center justify-center gap-2 rounded-lg border-2 border-nbg-primary text-nbg-primary font-semibold text-[15px] px-5 py-3 w-full hover:bg-nbg-primary hover:text-white transition-colors"
-                  >
-                    Bespreek mijn pensioenopties
-                  </Link>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* Rond pensionering */}
-        <section id="pensionering" className="py-14 lg:py-20 bg-nbg-lighter-green scroll-mt-20">
-          <div className="max-w-[1140px] mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14">
-              <div className="lg:col-span-7">
-                <div className="border-l-4 border-nbg-green pl-5 mb-6">
-                  <h2 className="text-nbg-blue text-2xl lg:text-3xl font-bold m-0">Rond uw pensionering</h2>
-                </div>
-                <p className="text-nbg-blue/85 text-[17px] leading-relaxed mb-6">
-                  Komt uw pensioen binnenkort in gang of wilt u uw situatie laten doorrekenen? Wij adviseren u graag over inkomensplanning, het in kaart brengen van uw huidige regeling en een second opinion. Ook bij ontslagvergoeding of begeleiding bij ontslag denken we met u mee.
-                </p>
-                <ul className="space-y-2 text-nbg-blue/85 text-[17px]">
-                  <li className="flex items-start gap-2">
-                    <span className="w-1.5 h-1.5 rounded-full bg-nbg-green shrink-0 mt-2" aria-hidden />
-                    Uw pensioen rond de ingangsdatum van uw oudedagsvoorziening
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <span className="w-1.5 h-1.5 rounded-full bg-nbg-green shrink-0 mt-2" aria-hidden />
-                    Pensioen- en inkomensplanning, second opinion
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <span className="w-1.5 h-1.5 rounded-full bg-nbg-green shrink-0 mt-2" aria-hidden />
-                    Ontslagvergoeding en begeleiding bij ontslag
-                  </li>
-                </ul>
-              </div>
-              <div className="lg:col-span-5 flex items-start">
-                <div className="bg-nbg-lighter-green/60 rounded-2xl p-6 border border-nbg-light-gray/50 w-full">
-                  <p className="text-nbg-blue font-semibold text-[15px] m-0 mb-2">Advies op maat</p>
-                  <p className="text-nbg-blue/80 text-[15px] m-0 mb-4">
-                    Twijfelt u over uw pensioendatum of inkomensplanning? In een kort gesprek krijgt u snel duidelijkheid.
-                  </p>
-                  <Link
-                    href="/contact"
-                    className="inline-flex items-center justify-center gap-2 rounded-lg border-2 border-nbg-primary text-nbg-primary font-semibold text-[15px] px-5 py-3 w-full hover:bg-nbg-primary hover:text-white transition-colors"
-                  >
-                    Plan een pensioengesprek
-                  </Link>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* Erkend */}
-        <section className="bg-white py-6 border-b border-nbg-light-gray">
-          <div className="max-w-[1140px] mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="flex flex-wrap justify-center items-center gap-3">
-              <span className="inline-flex items-center gap-2 py-2 px-4 rounded-full bg-nbg-lighter-green/80 text-nbg-blue text-[14px] font-medium">
-                <svg className="w-4 h-4 text-nbg-green" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M5 13l4 4L19 7" /></svg>
-                Vergunninghouder AFM
-              </span>
-              <span className="inline-flex items-center gap-2 py-2 px-4 rounded-full bg-nbg-lighter-green/80 text-nbg-blue text-[14px] font-medium">
-                <svg className="w-4 h-4 text-nbg-green" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M5 13l4 4L19 7" /></svg>
-                WFT pensioenadvisering
-              </span>
-              <span className="inline-flex items-center gap-2 py-2 px-4 rounded-full bg-nbg-lighter-green/80 text-nbg-blue text-[14px] font-medium">
-                <svg className="w-4 h-4 text-nbg-green" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M5 13l4 4L19 7" /></svg>
-                Groot-aanbieders pensioenadvies
-              </span>
-            </div>
-          </div>
-        </section>
-
-        {/* Handige gidsen */}
-        <section className="bg-nbg-lighter-green py-12 lg:py-16">
-          <div className="max-w-[1140px] mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="flex flex-wrap justify-between items-end gap-4 mb-8">
-              <h2 className="text-nbg-blue text-2xl font-bold m-0">Handige gidsen over pensioen</h2>
-              <Link href="/nieuws" className="text-nbg-primary font-medium text-[17px] hover:underline inline-flex items-center gap-1">
-                Meer artikelen
-                <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 320 512"><path d="M305 239c9.4 9.4 9.4 24.6 0 33.9L113 465c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9l175-175L79 81c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0L305 239z" /></svg>
-              </Link>
-            </div>
-            <ul className="grid grid-cols-1 md:grid-cols-3 gap-6 list-none p-0 m-0 items-stretch">
-              {PENSIOEN_GUIDES.map((guide) => (
-                <li key={guide.title} className="flex">
-                  <article className="bg-white rounded-2xl overflow-hidden shadow-[0_4px_20px_rgba(0,0,0,0.06)] border border-nbg-light-gray/50 hover:shadow-[0_6px_24px_rgba(0,0,0,0.08)] transition-shadow flex flex-col w-full">
-                    <div className="aspect-[2/1] shrink-0 overflow-hidden bg-nbg-lighter-green/80">
-                      {guide.image ? (
-                        <img src={guide.image} alt="" className="w-full h-full object-cover" />
-                      ) : (
-                        <div className="w-full h-full flex items-center justify-center">
-                          <svg className="w-12 h-12 text-nbg-green/50" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" /></svg>
-                        </div>
-                      )}
-                    </div>
-                    <div className="p-6 flex flex-col flex-1">
-                      <h3 className="text-nbg-blue text-lg font-bold leading-snug">
-                        <Link href={guide.href} className="text-nbg-blue hover:text-nbg-green">
-                          {guide.title}
-                        </Link>
-                      </h3>
-                      <p className="mt-2 text-nbg-blue/80 text-[15px] line-clamp-2 flex-1">{guide.description}</p>
-                      <Link href={guide.href} className="inline-block mt-3 text-nbg-green font-medium text-[15px] hover:underline shrink-0">
-                        Lees meer →
-                      </Link>
-                    </div>
-                  </article>
-                </li>
+              {[
+                "Onafhankelijk pensioenadvies",
+                "AFM-vergunninghouder",
+                "Online via videobellen",
+                "Duidelijkheid over kosten",
+              ].map((item, index) => (
+                <span key={item} className="contents">
+                  {index > 0 ? <span className="w-1.5 h-1.5 rounded-full bg-white/70 shrink-0 hidden sm:block" aria-hidden /> : null}
+                  <p className="text-[17px] m-0">{item}</p>
+                </span>
               ))}
-            </ul>
+            </div>
           </div>
         </section>
 
-        {/* Contact – Harm Jan Schouwstra */}
-        <section className="pt-12 pb-6 lg:pt-14 lg:pb-8 bg-white">
+        <section className="bg-white py-16 lg:py-20">
           <div className="max-w-[1140px] mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="flex flex-col lg:flex-row gap-6 lg:gap-10 items-center">
-              <div className="flex flex-shrink-0 flex-col items-center gap-3 lg:items-end">
-                <div className="flex flex-col items-center gap-3">
-                  <div className="w-40 h-40 lg:w-[230px] lg:h-[230px] rounded-full overflow-hidden bg-nbg-light-gray ring-4 ring-nbg-lighter-green/50">
-                    <img
-                      src="https://soaacpusdhyxwucjhhpy.supabase.co/storage/v1/object/public/haruna/harmjan%20schouwstra.png"
-                      alt="Harm Jan Schouwstra – adviseur"
-                      width={230}
-                      height={230}
-                      className="w-full h-full object-cover"
-                    />
+            <div className="max-w-3xl mb-10">
+              <h2 className="text-nbg-blue text-2xl lg:text-3xl font-bold m-0 mb-4">Pensioenadvies voor iedere levensfase</h2>
+              <p className="text-nbg-blue/85 text-[17px] leading-relaxed m-0">
+                Een passende pensioenvoorziening begint met inzicht in uw huidige situatie en uw wensen voor later. Of u nog
+                jarenlang pensioen wilt opbouwen of binnenkort met pensioen gaat: Haruna helpt u uw mogelijkheden te
+                onderzoeken.
+              </p>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch">
+              {SERVICES.map((service) => (
+                <article
+                  key={service.title}
+                  className="rounded-2xl p-6 sm:p-7 flex flex-col h-full shadow-[0_4px_20px_rgba(0,0,0,0.06)] border border-nbg-light-gray/50 bg-white"
+                >
+                  <h3 className="text-nbg-blue text-xl font-bold m-0 mb-3">{service.title}</h3>
+                  {service.paragraphs.map((paragraph) => (
+                    <p key={paragraph} className="text-nbg-blue/85 text-[16px] leading-relaxed m-0 mb-3">
+                      {paragraph}
+                    </p>
+                  ))}
+                  <div className="mt-auto pt-4">
+                    <LeadButton onderwerp="pensioen" plek={service.plek} className={cardCtaClass}>
+                      {service.cta}
+                    </LeadButton>
                   </div>
-                  <span className="text-nbg-blue font-medium text-[17px]">Harm Jan Schouwstra</span>
-                </div>
-              </div>
-              <div className="flex-1">
-                <h2 className="text-nbg-blue text-2xl lg:text-3xl font-bold mb-4">
-                  Wilt u weten of uw pensioen nog op koers ligt?<br />
-                  Plan een pensioengesprek en ontvang gericht inzicht.
-                </h2>
-                <div className="flex flex-wrap gap-3 mb-3">
-                  <Link
-                    href="/contact"
-                    className="inline-flex items-center gap-2 rounded-lg border-2 border-nbg-primary text-nbg-primary font-semibold text-[15px] px-6 py-3.5 hover:bg-nbg-primary hover:text-white transition-colors"
-                  >
-                    Vraag pensioengesprek aan
-                  </Link>
-                </div>
-                <p className="text-nbg-blue/80 text-[17px] m-0 mb-1">
-                  Videobellen, e-mail of telefoon – kies wat u het prettigst vindt. Ook buiten kantoortijden bereikbaar.
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section className="bg-nbg-lighter-green py-16 lg:py-20">
+          <div className="max-w-[1140px] mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="max-w-3xl mb-10">
+              <h2 className="text-nbg-blue text-2xl lg:text-3xl font-bold m-0 mb-4">
+                Extra pensioen opbouwen met banksparen of lijfrente
+              </h2>
+              <p className="text-nbg-blue/85 text-[17px] leading-relaxed m-0 mb-3">
+                Uw AOW en eventuele werkgeverspensioen zijn niet altijd voldoende om uw gewenste levensstandaard na
+                pensionering te behouden.
+              </p>
+              <p className="text-nbg-blue/85 text-[17px] leading-relaxed m-0">
+                Door aanvullend pensioen op te bouwen, kunt u extra inkomen voor later reserveren.
+              </p>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
+              <article className="rounded-2xl bg-white p-6 border border-nbg-light-gray/50 shadow-[0_4px_20px_rgba(0,0,0,0.06)] h-full">
+                <h3 className="text-nbg-blue text-xl font-bold m-0 mb-3">Pensioen opbouwen met banksparen</h3>
+                <p className="text-nbg-blue/85 text-[16px] leading-relaxed m-0">
+                  Met banksparen kunt u binnen de geldende fiscale voorwaarden vermogen opbouwen voor uw pensioen. Afhankelijk
+                  van uw beschikbare fiscale ruimte kan uw inleg aftrekbaar zijn.
                 </p>
-                <div className="mt-4 pt-4 border-t border-nbg-light-gray flex flex-wrap gap-3">
-                  <span className="inline-flex items-center gap-2 rounded-full bg-nbg-lighter-green/80 text-nbg-blue px-4 py-2 text-[15px] font-medium">
-                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-nbg-green/15 text-nbg-green">
-                      <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" /></svg>
-                    </span>
-                    Veilig & vertrouwd
-                  </span>
-                  <span className="inline-flex items-center gap-2 rounded-full bg-nbg-lighter-green/80 text-nbg-blue px-4 py-2 text-[15px] font-medium">
-                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-nbg-green/15 text-nbg-green">
-                      <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" /></svg>
-                    </span>
-                    Uw gegevens worden vertrouwelijk behandeld
-                  </span>
-                </div>
-              </div>
+              </article>
+              <article className="rounded-2xl bg-white p-6 border border-nbg-light-gray/50 shadow-[0_4px_20px_rgba(0,0,0,0.06)] h-full">
+                <h3 className="text-nbg-blue text-xl font-bold m-0 mb-3">Pensioen opbouwen met lijfrente</h3>
+                <p className="text-nbg-blue/85 text-[16px] leading-relaxed m-0">
+                  Een lijfrente biedt mogelijkheden om aanvullend inkomen voor later op te bouwen. De fiscale behandeling,
+                  voorwaarden en mogelijkheden hangen af van uw persoonlijke situatie en het gekozen product.
+                </p>
+              </article>
+              <article className="rounded-2xl bg-white p-6 border border-nbg-light-gray/50 shadow-[0_4px_20px_rgba(0,0,0,0.06)] h-full">
+                <h3 className="text-nbg-blue text-xl font-bold m-0 mb-3">Persoonlijk advies over uw aanvullende pensioen</h3>
+                <p className="text-nbg-blue/85 text-[16px] leading-relaxed m-0">
+                  Haruna adviseert over pensioenproducten van onder andere Brand New Day, Nationale Nederlanden en ASR.
+                </p>
+              </article>
             </div>
-          </div>
-        </section>
-
-        {/* Trust strip */}
-        <section className="bg-nbg-lighter-green py-8 lg:py-10">
-          <div className="max-w-[1140px] mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="flex flex-wrap justify-center items-center gap-6 lg:gap-10 text-nbg-blue/90">
-              <span className="inline-flex items-center gap-2 text-[15px] font-medium">
-                <svg className="w-5 h-5 text-nbg-green shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" /></svg>
-                Plan een pensioengesprek van 20 minuten
-              </span>
-              <span className="inline-flex items-center gap-2 text-[15px] font-medium">
-                <svg className="w-5 h-5 text-nbg-green shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" /></svg>
-                Online via videobellen
-              </span>
-              <span className="inline-flex items-center gap-2 text-[15px] font-medium">
-                <svg className="w-5 h-5 text-nbg-green shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
-                Ook &apos;s avonds mogelijk
-              </span>
-            </div>
-          </div>
-        </section>
-
-        {/* Contact / Afspraak form */}
-        <section className="py-12 lg:py-16 bg-white">
-          <div className="max-w-[1140px] mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
-              <div className="lg:col-span-7">
-                <div className="bg-nbg-lighter-green/60 rounded-2xl p-6 sm:p-8 lg:p-10 border border-nbg-light-gray/50">
-                  <div className="border-l-4 border-nbg-green pl-5 mb-6">
-                    <h2 className="text-nbg-blue text-xl font-bold m-0">Contact of afspraak</h2>
-                  </div>
-                  <p className="text-nbg-blue/80 text-[17px] mb-6">
-                    Werkt u aan wonen of hypotheek? Probeer de{" "}
-                    <Link href="/situatieschets" className="text-nbg-primary font-semibold hover:underline">
-                      gratis situatiecheck
-                    </Link>
-                    . Heeft u vragen over pensioen? Vraag een pensioengesprek aan via het formulier — wij nemen zo snel mogelijk contact met u op.
-                  </p>
-                  <AfspraakMakenForm presetOnderwerp="pensioen" />
-                </div>
-              </div>
-              <aside className="lg:col-span-5 space-y-6">
-                <div className="bg-nbg-blue text-white rounded-2xl p-6 lg:p-8">
-                  <h3 className="text-lg font-bold m-0">Direct contact</h3>
-                  <p className="mt-3 text-white/85 text-[15px] leading-relaxed m-0">
-                    Ook bereikbaar via telefoon of e-mail voor spoedvragen.
-                  </p>
-                  <ul className="mt-6 space-y-4 list-none p-0 m-0">
-                    <li>
-                      <a href="tel:0786849331" className="flex items-center gap-3 text-white/95 hover:text-white transition-colors">
-                        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white/15 text-nbg-green">
-                          <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
-                        </span>
-                        <span className="font-medium">078 684 93 31</span>
-                      </a>
-                    </li>
-                    <li>
-                      <a href="mailto:contact@haruna.nl" className="flex items-center gap-3 text-white/95 hover:text-white transition-colors">
-                        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white/15 text-nbg-green">
-                          <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" /></svg>
-                        </span>
-                        <span className="font-medium">contact@haruna.nl</span>
-                      </a>
-                    </li>
+            <div className="mt-8">
+              <p className="text-nbg-blue/85 text-[17px] leading-relaxed m-0">Wij kijken samen met u naar:</p>
+              <div className="mt-4 grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-2">
+                {[ADVICE_POINTS.slice(0, 3), ADVICE_POINTS.slice(3)].map((column) => (
+                  <ul key={column[0]} className="space-y-2 list-none p-0 m-0">
+                    {column.map((item) => (
+                      <li key={item} className="flex items-start gap-3 text-nbg-blue/85 text-[16px]">
+                        <span className="w-1.5 h-1.5 rounded-full bg-nbg-green shrink-0 mt-2.5" aria-hidden />
+                        <span>{item}</span>
+                      </li>
+                    ))}
                   </ul>
+                ))}
+              </div>
+              <div className="mt-6">
+                <LeadButton onderwerp="pensioen" plek="pensioen-aanvullend" className={primaryClass}>
+                  Ontdek uw mogelijkheden voor aanvullend pensioen
+                </LeadButton>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section className="bg-white py-16 lg:py-20">
+          <div className="max-w-[1140px] mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="max-w-3xl mb-10">
+              <h2 className="text-nbg-blue text-2xl lg:text-3xl font-bold m-0 mb-4">
+                Pensioenadvies voor werkgevers en werknemers
+              </h2>
+              <p className="text-nbg-blue/85 text-[17px] leading-relaxed m-0 mb-3">
+                Een collectieve pensioenregeling is een belangrijke arbeidsvoorwaarde. Voor werkgevers brengt een
+                pensioenregeling bovendien administratieve, financiële en juridische aandachtspunten met zich mee.
+              </p>
+              <p className="text-nbg-blue/85 text-[17px] leading-relaxed m-0">
+                Haruna adviseert werkgevers en werknemers over bestaande en nieuwe pensioenregelingen.
+              </p>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
+              <article className="rounded-2xl bg-nbg-lighter-green/70 p-6 border border-nbg-light-gray/50 h-full">
+                <h3 className="text-nbg-blue text-xl font-bold m-0 mb-3">Collectieve pensioenregelingen</h3>
+                <p className="text-nbg-blue/85 text-[16px] leading-relaxed m-0">
+                  Wij adviseren over het opzetten, verlengen en aanpassen van collectieve pensioenregelingen.
+                </p>
+              </article>
+              <article className="rounded-2xl bg-white p-6 border border-nbg-light-gray/50 shadow-[0_4px_20px_rgba(0,0,0,0.06)] h-full">
+                <h3 className="text-nbg-blue text-xl font-bold m-0 mb-3">Pensioencommunicatie</h3>
+                <p className="text-nbg-blue/85 text-[16px] leading-relaxed m-0">
+                  Wij helpen werkgevers bij het informeren van medewerkers over hun pensioenregeling en relevante
+                  veranderingen.
+                </p>
+              </article>
+              <article className="rounded-2xl bg-white p-6 border border-nbg-light-gray/50 shadow-[0_4px_20px_rgba(0,0,0,0.06)] h-full">
+                <h3 className="text-nbg-blue text-xl font-bold m-0 mb-3">Pensioenadministratie en pensioenbeheer</h3>
+                <p className="text-nbg-blue/85 text-[16px] leading-relaxed m-0">
+                  Wij ondersteunen bij pensioenadministratie, beheer en de controle van de pensioenuitvoerder.
+                </p>
+              </article>
+              <article className="rounded-2xl bg-nbg-lighter-green/70 p-6 border border-nbg-light-gray/50 h-full">
+                <h3 className="text-nbg-blue text-xl font-bold m-0 mb-3">Waardeoverdracht en pensioenberekeningen</h3>
+                <p className="text-nbg-blue/85 text-[16px] leading-relaxed m-0">
+                  Wij informeren over waardeoverdrachten, actuariële berekeningen en de mogelijkheden voor een second opinion.
+                </p>
+              </article>
+            </div>
+            <div className="mt-8">
+              <LeadButton onderwerp="pensioen" plek="pensioen-collectief" className={primaryClass}>
+                Vraag advies over uw collectieve pensioenregeling
+              </LeadButton>
+            </div>
+          </div>
+        </section>
+
+        <section className="bg-nbg-lighter-green py-16 lg:py-20">
+          <div className="max-w-[1140px] mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1.35fr)_minmax(300px,0.85fr)] gap-8 lg:gap-10 items-stretch">
+              <div>
+                <h2 className="text-nbg-blue text-2xl lg:text-3xl font-bold m-0 mb-4">Pensioenadvies voor DGA&apos;s en ondernemers</h2>
+                <p className="text-nbg-blue/85 text-[17px] leading-relaxed m-0 mb-3">
+                  Als directeur-grootaandeelhouder regelt u uw pensioen anders dan veel werknemers. Uw persoonlijke financiële
+                  situatie en de financiële positie van uw onderneming spelen hierbij een belangrijke rol.
+                </p>
+                <p className="text-nbg-blue/85 text-[17px] leading-relaxed m-0">
+                  Haruna adviseert DGA&apos;s over pensioenvoorzieningen en de bijbehorende financiële en fiscaal-juridische
+                  vraagstukken.
+                </p>
+                <p className="text-nbg-blue/85 text-[17px] leading-relaxed m-0 mt-4">
+                  Wilt u meer weten over de mogelijkheden om als directeur-grootaandeelhouder pensioen op te bouwen? Lees ook
+                  onze gids over{" "}
+                  <Link href="/nieuws/pensioen-als-ondernemer-dga" className={textLinkClass}>
+                    pensioen als ondernemer en DGA
+                  </Link>
+                  .
+                </p>
+              </div>
+              <aside className="rounded-2xl bg-white p-6 sm:p-8 border border-nbg-light-gray/50 shadow-[0_4px_20px_rgba(0,0,0,0.06)] flex flex-col h-full">
+                <p className="text-nbg-blue/85 text-[17px] leading-relaxed m-0">Onze dienstverlening omvat onder andere:</p>
+                <BulletList items={DGA_POINTS} />
+                <div className="mt-auto pt-6">
+                  <LeadButton onderwerp="pensioen" plek="pensioen-dga" className={`${primaryClass} w-full text-center`}>
+                    Vraag pensioenadvies als DGA aan
+                  </LeadButton>
                 </div>
               </aside>
+            </div>
+          </div>
+        </section>
+
+        <section className="bg-white py-16 lg:py-20">
+          <div className="max-w-[1140px] mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-10 items-stretch">
+              <div className="rounded-2xl bg-nbg-lighter-green/70 border border-nbg-light-gray/50 p-6 sm:p-8 flex flex-col h-full">
+                <h2 className="text-nbg-blue text-2xl lg:text-3xl font-bold m-0 mb-4">
+                  Wat betekent de Wet toekomst pensioenen voor u?
+                </h2>
+                <p className="text-nbg-blue/85 text-[17px] leading-relaxed m-0">
+                  De Wet toekomst pensioenen brengt veranderingen met zich mee voor het Nederlandse pensioenstelsel. Dit kan
+                  gevolgen hebben voor uw bestaande pensioenregeling en toekomstige pensioenopbouw.
+                </p>
+                <p className="text-nbg-blue/85 text-[17px] leading-relaxed m-0 mt-4">
+                  Wij helpen werkgevers, werknemers en DGA&apos;s inzicht te krijgen in:
+                </p>
+                <BulletList items={WTP_POINTS} />
+                <p className="text-nbg-blue/85 text-[17px] leading-relaxed m-0 mt-4">
+                  Haruna helpt u begrijpen welke veranderingen relevant zijn voor uw persoonlijke of zakelijke situatie.
+                </p>
+                <p className="text-nbg-blue/85 text-[17px] leading-relaxed m-0 mt-3 mb-6">
+                  Lees meer over{" "}
+                  <Link href="/nieuws/pensioen-voor-werkgevers-en-werknemers" className={textLinkClass}>
+                    pensioen voor werkgevers en werknemers
+                  </Link>
+                  .
+                </p>
+                <div className="mt-auto">
+                  <LeadButton onderwerp="pensioen" plek="pensioen-wtp" className={primaryClass}>
+                    Bespreek uw pensioenregeling
+                  </LeadButton>
+                </div>
+              </div>
+              <div className="rounded-2xl bg-white p-6 sm:p-8 border border-nbg-light-gray/50 shadow-[0_4px_20px_rgba(0,0,0,0.06)] flex flex-col h-full">
+                <h2 className="text-nbg-blue text-2xl lg:text-3xl font-bold m-0 mb-4">
+                  Pensioenplanning: welk inkomen heeft u later?
+                </h2>
+                <p className="text-nbg-blue/85 text-[17px] leading-relaxed m-0">
+                  Wanneer uw pensioenleeftijd dichterbij komt, wordt het steeds belangrijker om inzicht te krijgen in uw
+                  toekomstige inkomsten, uitgaven en financiële mogelijkheden.
+                </p>
+                <p className="text-nbg-blue/85 text-[17px] leading-relaxed m-0 mt-4">
+                  Bij pensioen- en inkomensplanning kijken wij onder andere naar:
+                </p>
+                <BulletList items={PLANNING_POINTS} />
+                <p className="text-nbg-blue/85 text-[17px] leading-relaxed m-0 mt-4">
+                  Haruna helpt u uw pensioenvoorzieningen in kaart te brengen en de financiële gevolgen van uw keuzes te
+                  begrijpen.
+                </p>
+                <p className="text-nbg-blue/85 text-[17px] leading-relaxed m-0 mt-3 mb-6">
+                  Ook bij ontslagvergoedingen en begeleiding bij ontslag denken wij met u mee.
+                </p>
+                <div className="mt-auto">
+                  <LeadButton onderwerp="pensioen" plek="pensioen-planning" className={primaryClass}>
+                    Vraag advies over uw pensioenplanning
+                  </LeadButton>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section className="bg-nbg-lighter-green py-16 lg:py-20">
+          <div className="max-w-[1140px] mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-10 items-stretch">
+              <div className="rounded-2xl bg-white p-6 sm:p-8 border border-nbg-light-gray/50 shadow-[0_4px_20px_rgba(0,0,0,0.06)] flex flex-col h-full">
+                <h2 className="text-nbg-blue text-2xl lg:text-3xl font-bold m-0 mb-4">Eerder of later met pensioen gaan</h2>
+                <p className="text-nbg-blue/85 text-[17px] leading-relaxed m-0 mb-3">
+                  Wilt u eerder stoppen met werken of juist langer doorwerken? Uw pensioendatum kan invloed hebben op uw
+                  pensioenuitkering, toekomstige inkomen en financiële situatie.
+                </p>
+                <p className="text-nbg-blue/85 text-[17px] leading-relaxed m-0 mb-3">
+                  Het is daarom belangrijk om vooraf inzicht te krijgen in de financiële en fiscale gevolgen van uw keuze.
+                </p>
+                <p className="text-nbg-blue/85 text-[17px] leading-relaxed m-0 mb-3">
+                  Bij Haruna helpen wij u uw pensioenmogelijkheden in kaart te brengen en uw gewenste pensioendatum af te
+                  stemmen op uw financiële situatie.
+                </p>
+                <p className="text-nbg-blue/85 text-[17px] leading-relaxed m-0 mb-6">
+                  Lees meer over{" "}
+                  <Link href="/nieuws/pensioen-uitstellen" className={textLinkClass}>
+                    pensioen uitstellen
+                  </Link>{" "}
+                  en bespreek uw persoonlijke mogelijkheden met uw pensioenadviseur.
+                </p>
+                <div className="mt-auto">
+                  <LeadButton onderwerp="pensioen" plek="pensioen-datum" className={primaryClass}>
+                    Bespreek uw gewenste pensioendatum
+                  </LeadButton>
+                </div>
+              </div>
+              <div className="rounded-2xl bg-white p-6 sm:p-8 border border-nbg-light-gray/50 shadow-[0_4px_20px_rgba(0,0,0,0.06)] flex flex-col h-full">
+                <h2 className="text-nbg-blue text-2xl lg:text-3xl font-bold m-0 mb-4">Pensioen en hypotheek</h2>
+                <p className="text-nbg-blue/85 text-[17px] leading-relaxed m-0 mb-3">
+                  Wilt u richting uw pensionering een woning kopen, verhuizen of uw hypotheek aanpassen? Uw toekomstige
+                  pensioeninkomen kan invloed hebben op uw hypotheekmogelijkheden en maandlasten.
+                </p>
+                <p className="text-nbg-blue/85 text-[17px] leading-relaxed m-0 mb-3">
+                  Het is daarom belangrijk om uw hypotheek en pensioenvoorziening in samenhang te bekijken.
+                </p>
+                <p className="text-nbg-blue/85 text-[17px] leading-relaxed m-0 mb-3">
+                  Bij Haruna kunt u terecht voor persoonlijk pensioenadvies en{" "}
+                  <Link href="/hypotheken" className={textLinkClass}>
+                    onafhankelijk hypotheekadvies
+                  </Link>
+                  , afgestemd op uw huidige en toekomstige financiële situatie.
+                </p>
+                <p className="text-nbg-blue/85 text-[17px] leading-relaxed m-0 mb-6">
+                  Lees meer over{" "}
+                  <Link href="/nieuws/huis-kopen-56-plusser" className={textLinkClass}>
+                    een hypotheek afsluiten als 56- of 57-plusser
+                  </Link>{" "}
+                  en ontdek uw mogelijkheden.
+                </p>
+                <div className="mt-auto">
+                  <LeadButton onderwerp="pensioen" plek="pensioen-hypotheek" className={primaryClass}>
+                    Bespreek uw pensioen en hypotheek
+                  </LeadButton>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section className="bg-nbg-blue py-16 lg:py-20">
+          <div className="max-w-[1140px] mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="max-w-3xl mb-10">
+              <h2 className="text-white text-2xl lg:text-3xl font-bold m-0 mb-4">Hoe werkt pensioenadvies bij Haruna?</h2>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-5 items-stretch">
+              <ol className="contents list-none p-0 m-0">
+                {STEPS.map((step, index) => (
+                  <li
+                    key={step.title}
+                    className={`rounded-2xl p-6 shadow-[0_4px_20px_rgba(0,0,0,0.08)] h-full ${
+                      index % 2 === 0 ? "bg-white" : "bg-nbg-lighter-green"
+                    }`}
+                  >
+                    <p className="text-nbg-green font-bold text-sm m-0 mb-2">{index + 1}</p>
+                    <h3 className="text-nbg-blue text-lg font-bold m-0 mb-2">{step.title}</h3>
+                    <p className="text-nbg-blue/80 text-[16px] leading-relaxed m-0">{step.text}</p>
+                  </li>
+                ))}
+              </ol>
+            </div>
+            <div className="mt-8">
+              <LeadButton
+                onderwerp="pensioen"
+                plek="pensioen-stappen"
+                className="inline-flex items-center justify-center gap-2 rounded-lg bg-white text-nbg-blue font-semibold text-[15px] px-6 py-3.5 hover:bg-white/95 transition-colors"
+              >
+                Plan een vrijblijvend pensioengesprek
+              </LeadButton>
+            </div>
+          </div>
+        </section>
+
+        <section className="bg-white py-16 lg:py-20">
+          <div className="max-w-[1140px] mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="rounded-2xl bg-nbg-lighter-green/70 border border-nbg-light-gray/50 p-6 sm:p-8 lg:p-10">
+              <h2 className="text-nbg-blue text-2xl lg:text-3xl font-bold m-0 mb-4">Wat kost pensioenadvies?</h2>
+              <p className="text-nbg-blue/85 text-[17px] leading-relaxed m-0 mb-3">
+                De kosten van pensioenadvies zijn afhankelijk van uw situatie, de complexiteit van uw pensioenvraag en de
+                dienstverlening die u nodig heeft.
+              </p>
+              <p className="text-nbg-blue/85 text-[17px] leading-relaxed m-0 mb-3">
+                Tijdens het vrijblijvende kennismakingsgesprek bespreken wij uw vraag en de mogelijkheden voor verdere
+                dienstverlening.
+              </p>
+              <p className="text-nbg-blue/85 text-[17px] leading-relaxed m-0 mb-6">
+                Voor meer informatie over onze dienstverlening en kosten kunt u onze vergelijkingskaarten bekijken.
+              </p>
+              <div className="flex flex-wrap gap-4">
+                <a href={VERGELIJKINGSKAART_VERMOGEN} target="_blank" rel="noopener noreferrer" className={secondaryClass}>
+                  Bekijk de vergelijkingskaart Vermogen Opbouwen
+                </a>
+                <a href={VERGELIJKINGSKAART_WERKGEVER} target="_blank" rel="noopener noreferrer" className={secondaryClass}>
+                  Bekijk de vergelijkingskaart Pensioenvraag Werkgever
+                </a>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section className="bg-nbg-lighter-green py-16 lg:py-20">
+          <div className="max-w-[1140px] mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="grid grid-cols-1 lg:grid-cols-[280px_1fr] gap-10 items-center">
+              <div className="flex flex-col items-center">
+                <div className="w-40 h-40 lg:w-[230px] lg:h-[230px] rounded-full overflow-hidden bg-nbg-light-gray ring-4 ring-white">
+                  <img
+                    src="https://soaacpusdhyxwucjhhpy.supabase.co/storage/v1/object/public/haruna/harmjan%20schouwstra.png"
+                    alt="Harm Jan Schouwstra, pensioenadviseur bij Haruna"
+                    width={230}
+                    height={230}
+                    className="w-full h-full object-cover"
+                  />
+                </div>
+              </div>
+              <div>
+                <h2 className="text-nbg-blue text-2xl lg:text-3xl font-bold m-0 mb-4">Maak kennis met uw pensioenadviseur</h2>
+                <h3 className="text-nbg-blue text-xl font-bold m-0 mb-4">
+                  <Link href="/over-ons" className="hover:underline">
+                    Harm Jan Schouwstra
+                  </Link>
+                </h3>
+                <p className="text-nbg-blue/85 text-[17px] leading-relaxed m-0 mb-3">
+                  Pensioen is een belangrijk onderdeel van uw financiële toekomst. Tegelijkertijd kunnen pensioenregelingen,
+                  fiscale voorwaarden en veranderende wetgeving ingewikkeld zijn.
+                </p>
+                <p className="text-nbg-blue/85 text-[17px] leading-relaxed m-0 mb-3">
+                  Harm Jan Schouwstra helpt particulieren, werkgevers, werknemers en ondernemers inzicht te krijgen in hun
+                  pensioenmogelijkheden.
+                </p>
+                <p className="text-nbg-blue/85 text-[17px] leading-relaxed m-0 mb-3">
+                  Bij Haruna heeft u rechtstreeks contact met uw financieel adviseur en ontvangt u persoonlijk advies dat
+                  aansluit bij uw situatie.
+                </p>
+                <BulletList items={ADVISOR_POINTS} />
+                <div className="mt-6 flex flex-wrap gap-4">
+                  <LeadButton onderwerp="pensioen" plek="pensioen-harmjan" className={primaryClass}>
+                    Maak vrijblijvend kennis met Harm Jan
+                  </LeadButton>
+                  <Link href="/over-ons" className={secondaryClass}>
+                    Meer over Haruna
+                  </Link>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section className="bg-white py-16 lg:py-20">
+          <div className="max-w-[1140px] mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="max-w-5xl mx-auto bg-nbg-lighter-green/60 rounded-2xl p-6 sm:p-8 lg:p-10 border border-nbg-light-gray/50">
+              <h2 className="text-nbg-blue text-2xl lg:text-3xl font-bold m-0 mb-4">Online pensioenadvies in heel Nederland</h2>
+              <p className="text-nbg-blue/85 text-[17px] leading-relaxed m-0 mb-3">
+                Bij Haruna ontvangt u persoonlijk pensioenadvies via videobellen. U hoeft hiervoor niet naar een kantoor te
+                reizen.
+              </p>
+              <p className="text-nbg-blue/85 text-[17px] leading-relaxed m-0 mb-3">
+                Samen met uw financieel adviseur bespreekt u uw pensioenvoorzieningen, financiële wensen en de mogelijkheden
+                voor uw toekomst.
+              </p>
+              <p className="text-nbg-blue/85 text-[17px] leading-relaxed m-0">
+                Onze dienstverlening is gericht op particulieren, werkgevers, werknemers en ondernemers in Nederland.
+              </p>
+              <h3 className="text-nbg-blue text-lg font-bold m-0 mt-6">De voordelen van online pensioenadvies</h3>
+              <BulletList items={ONLINE_BENEFITS} />
+              <div className="mt-6">
+                <LeadButton onderwerp="pensioen" plek="pensioen-online" className={primaryClass}>
+                  Vraag vrijblijvend pensioenadvies aan
+                </LeadButton>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section className="bg-nbg-lighter-green py-16 lg:py-20">
+          <div className="max-w-[1140px] mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="max-w-3xl mb-10">
+              <h2 className="text-nbg-blue text-2xl lg:text-3xl font-bold m-0 mb-4">Praktische gidsen over pensioen</h2>
+              <p className="text-nbg-blue/85 text-[17px] leading-relaxed m-0">
+                Verdiep u in pensioenopbouw, pensioenregelingen en de financiële keuzes rondom uw pensionering.
+              </p>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              {GUIDES.map((guide) => (
+                <article
+                  key={guide.href}
+                  className="rounded-2xl bg-white p-6 border border-nbg-light-gray/50 shadow-[0_4px_20px_rgba(0,0,0,0.06)] flex flex-col h-full"
+                >
+                  <h3 className="text-nbg-blue text-lg font-bold m-0 mb-3">
+                    <Link href={guide.href} className="hover:text-nbg-green">
+                      {guide.title}
+                    </Link>
+                  </h3>
+                  <p className="text-nbg-blue/80 text-[16px] leading-relaxed m-0 flex-1">{guide.text}</p>
+                  <Link href={guide.href} className="mt-4 text-nbg-green font-semibold text-[15px] hover:underline">
+                    {guide.cta}
+                  </Link>
+                </article>
+              ))}
+            </div>
+            <div className="mt-8">
+              <Link href="/nieuws" className={secondaryClass}>
+                Bekijk alle financiële artikelen
+              </Link>
+            </div>
+          </div>
+        </section>
+
+        <section className="bg-white py-12 lg:py-16" aria-labelledby="faq-heading">
+          <div className="max-w-[800px] mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 id="faq-heading" className="text-nbg-blue text-2xl font-bold mb-6">
+              Veelgestelde vragen over pensioenadvies
+            </h2>
+            <div className="border-t border-nbg-light-gray">
+              {FAQS.map((item) => (
+                <details key={item.question} className="group border-b border-nbg-light-gray">
+                  <summary className="flex items-center justify-between gap-4 cursor-pointer list-none py-4 text-nbg-blue font-semibold text-[17px] [&::-webkit-details-marker]:hidden">
+                    <span>{item.question}</span>
+                    <span className="text-nbg-green text-xl leading-none group-open:rotate-45 transition-transform" aria-hidden>
+                      +
+                    </span>
+                  </summary>
+                  <div className="pb-4 text-nbg-blue/85 text-[17px] leading-relaxed">
+                    <p className="m-0">{item.answer}</p>
+                  </div>
+                </details>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section className="bg-nbg-green text-white py-12 lg:py-14">
+          <div className="max-w-[1140px] mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 className="text-white text-2xl lg:text-3xl font-bold m-0 mb-4">Krijg inzicht in uw pensioenmogelijkheden</h2>
+            <p className="text-white/90 text-[17px] leading-relaxed m-0 mb-3">
+              Wilt u aanvullend pensioen opbouwen, uw bestaande pensioenregeling laten beoordelen of uw pensionering
+              voorbereiden?
+            </p>
+            <p className="text-white/90 text-[17px] leading-relaxed m-0 mb-6">
+              Bespreek uw wensen en financiële situatie met Harm Jan Schouwstra en ontdek welke mogelijkheden aansluiten bij uw
+              toekomstplannen.
+            </p>
+            <div className="flex flex-wrap gap-4 mb-6">
+              <LeadButton
+                onderwerp="pensioen"
+                plek="pensioen-slot"
+                className="inline-flex items-center justify-center gap-2 rounded-lg bg-white text-nbg-green font-semibold text-[15px] px-6 py-3 hover:bg-white/95 transition-colors"
+              >
+                Vraag vrijblijvend pensioenadvies aan
+              </LeadButton>
+              <a
+                href="tel:0786849331"
+                className="inline-flex items-center justify-center gap-2 rounded-lg border-2 border-white text-white font-semibold text-[15px] px-6 py-3 hover:bg-white hover:text-nbg-green transition-colors"
+              >
+                Bel 078 684 93 31
+              </a>
+            </div>
+            <p className="m-0 mb-2">
+              <a href="mailto:contact@haruna.nl" className="text-white font-medium hover:underline">
+                contact@haruna.nl
+              </a>
+            </p>
+            <p className="text-white/85 text-[15px] m-0">Persoonlijk · Deskundig · Vertrouwelijk</p>
+          </div>
+        </section>
+
+        <section className="bg-white py-16 lg:py-20">
+          <div className="max-w-[1140px] mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="max-w-5xl mx-auto rounded-2xl bg-nbg-lighter-green/60 border border-nbg-light-gray/50 p-6 sm:p-8 lg:p-10">
+              <h2 className="text-nbg-blue text-2xl lg:text-3xl font-bold m-0 mb-4">Vraag een vrijblijvend pensioengesprek aan</h2>
+              <p className="text-nbg-blue/85 text-[17px] leading-relaxed m-0 mb-6">
+                Laat uw gegevens achter. Wij nemen contact met u op om uw pensioenvraag te bespreken.
+              </p>
+              <LeadButton onderwerp="pensioen" plek="pensioen-formulier" className={primaryClass}>
+                Neem vrijblijvend contact met mij op
+              </LeadButton>
+              <p className="text-nbg-blue/70 text-sm m-0 mt-4">Uw gegevens worden vertrouwelijk behandeld.</p>
+              <p className="text-nbg-blue/70 text-sm m-0 mt-1">Het eerste kennismakingsgesprek is gratis en vrijblijvend.</p>
             </div>
           </div>
         </section>
